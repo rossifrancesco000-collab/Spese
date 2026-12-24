@@ -1,6 +1,8 @@
 // Le mie spese: tiene una copia dell'app sul telefono, così si apre anche senza Internet.
 // Con la rete prova sempre a prendere la versione più recente; i dati delle spese non passano di qui.
 const CACHE = 'le-mie-spese-1', PAGINA = './', FILE = [PAGINA, 'apple-touch-icon.png'];
+// si conserva solo il manuale che l'app chiede, quello della lingua in uso
+const MANUALI = ['it', 'en', 'fr', 'de', 'es'].map(l => `manuale-${l}.pdf`);
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILE.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
@@ -35,5 +37,7 @@ self.addEventListener('fetch', e => {
   } else if (FILE.includes(resto) && resto) {
     e.respondWith(caches.match(resto).then(c => c || fetch(r)));
     e.waitUntil(aggiorna(resto).catch(() => {}));
+  } else if (MANUALI.includes(resto)) {
+    e.respondWith(aggiorna(resto).catch(async () => (await caches.match(resto)) || Response.error()));
   }
 });
