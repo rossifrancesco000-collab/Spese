@@ -133,6 +133,7 @@ details{interpolate-size:allow-keywords}details::details-content{height:0;overfl
 <p id="xc" aria-live="polite"></p><button id="xgo" class="p">Esporta in Excel</button></section>
 <section><h2>Categorie</h2><p class="m" style="margin:0 0 12px">Attiva quelle da proporre quando inserisci una spesa. Tocca un nome per cambiarlo: si aggiorna in tutte le spese.</p>
 <form class="b" id="cf" style="flex-wrap:nowrap"><input id="cn" maxlength="30" placeholder="Nuova categoria" aria-label="Nuova categoria"><button class="p" style="flex:none">Aggiungi</button></form><div id="cl"></div></section>
+<section id="ofs" hidden><h2>Uso offline</h2><p id="oft" style="margin:0" aria-live="polite"></p></section>
 <section><h2>Dati e backup</h2><p>I dati sono salvati solo in questo browser, su questo dispositivo. Fai un backup ogni tanto: serve anche per spostarli altrove, e comprende entrate, categorie e colori.</p>
 <div class="b"><button id="copy" class="p">Copia backup</button><button id="dl">Scarica backup</button></div>
 <label>Importa un file Excel delle spese o un backup<input id="file" type="file" accept=".xlsx,.json,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
@@ -192,7 +193,11 @@ dialog form{display:grid;gap:14px}dialog label{font-weight:600;font-size:15px}.s
 <script>
 {
 // ----- lingua: i testi sono scritti in italiano, EN contiene la traduzione
-const EN={"Obbligatoria":"Required",
+const EN={"Uso offline":"Offline use",
+"Preparo la copia per l'uso senza Internet…":"Preparing the copy for use without Internet…",
+"Pronta: l'app si apre anche senza Internet.":"Ready: the app opens even without Internet.",
+"Copia offline non riuscita. Riapri l'app con Internet attivo.":"Offline copy failed. Reopen the app with Internet on.",
+"Obbligatoria":"Required",
 "Scrivi una descrizione.":"Enter a description.",
 "Conferma la data":"Confirm the date",
 "Torna alle categorie più costose":"Back to the most expensive categories",
@@ -658,7 +663,7 @@ const drawX=()=>{const l=inRange();$('xc').textContent=!db.exp.length?_t('Non ci
 const range=k=>{const t=today(),ds=db.exp.map(e=>e.d).sort(),m=t.slice(0,7),end=k=>{const[y,n]=k.split('-').map(Number);return k+'-'+p2(new Date(y,n,0).getDate())};
  [$('xa').value,$('xb').value]=k==='m'?[m+'-01',end(m)]:k==='y'?[t.slice(0,4)+'-01-01',t.slice(0,4)+'-12-31']:k==='12'?[shift(m,-11)+'-01',end(m)]:[ds[0]||t,ds[ds.length-1]||t];drawX()};
 $('lng').onclick=ev=>{const l=ev.target.dataset.l;if(l&&l!==db.lang){db.lang=l;save()}};
-const drawS=()=>{document.querySelectorAll('#lng button').forEach(b=>{const on=b.dataset.l===db.lang;b.setAttribute('aria-pressed',on);b.className=on?'p':''});const sw=(id,L,cur)=>$(id).innerHTML=L.map(([c,n])=>`<button data-k="${c}" class="${c||id!=='sb'?'':'auto'}" ${c||id!=='sb'?`style="background:${c||DEF}"`:''} aria-label="${_t(n)}" title="${_t(n)}" aria-pressed="${c===cur}"></button>`).join('');
+const drawS=()=>{drawOff();document.querySelectorAll('#lng button').forEach(b=>{const on=b.dataset.l===db.lang;b.setAttribute('aria-pressed',on);b.className=on?'p':''});const sw=(id,L,cur)=>$(id).innerHTML=L.map(([c,n])=>`<button data-k="${c}" class="${c||id!=='sb'?'':'auto'}" ${c||id!=='sb'?`style="background:${c||DEF}"`:''} aria-label="${_t(n)}" title="${_t(n)}" aria-pressed="${c===cur}"></button>`).join('');
  sw('sb',BG,db.ui.bg);sw('sh',HD,db.ui.hd);$('kb').value=db.ui.bg||(isDark()?'#000000':'#f2f2f7');$('kh').value=db.ui.hd||DEF;
  if(!$('xa').value&&!$('xb').value&&db.exp.length)range('all');drawX();
  $('cl').innerHTML=db.cats.map(c=>{const n=db.exp.filter(e=>e.c===c).length,x=esc(c),xn=esc(cn(c)),on=!db.off.includes(c);return`<div class="cr${on?'':' of'}"><input type="checkbox" data-o="${x}" ${on?'checked':''} aria-label="${_t(_t('Proponi'))} ${xn}"><input type="text" data-r="${x}" maxlength="30" value="${xn}" aria-label="${_t(_t('Nome di'))} ${xn}"><small>${n} ${n===1?_t('voce'):_t('voci')}</small><button data-x="${x}" aria-label="${_t(_t('Elimina'))} ${xn}" title="${_t(_t('Elimina'))}">×</button></div>`}).join('')};
@@ -926,6 +931,10 @@ $('rd').innerHTML=Array.from({length:28},(_,i)=>`<option>${i+1}</option>`).join(
 $('rg').onclick=()=>{const d=+$('rd').value,t=/^\d\d:\d\d$/.test($('rt').value)?$('rt').value:'09:00',n=new Date,at=new Date(n.getFullYear(),n.getMonth(),d,+t.slice(0,2),+t.slice(3));if(at<=n)at.setMonth(at.getMonth()+1);const f=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate())+'T'+p2(x.getHours())+p2(x.getMinutes())+'00',end=new Date(+at+9e5);
  dl(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Le mie spese//IT','BEGIN:VEVENT','UID:'+uid()+'@le-mie-spese','DTSTAMP:'+n.toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+f(at),'DTEND:'+f(end),`RRULE:FREQ=MONTHLY;BYMONTHDAY=${d}`,_t('SUMMARY:Inserisci i rendimenti degli investimenti'),_t('DESCRIPTION:Apri Le mie spese\\, sezione Investimenti\\, e inserisci il rendimento del mese appena finito.'),'BEGIN:VALARM','ACTION:DISPLAY',_t('DESCRIPTION:Inserisci i rendimenti degli investimenti'),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n')],{type:'text/calendar'}),'promemoria-rendimenti.ics')};
 
+// copia dell'app per l'uso senza Internet: solo nella versione online, non dentro Claude
+let offS='';const drawOff=()=>{$('ofs').hidden=!offS;$('oft').textContent=offS?_t(offS):''};
+if(!framed&&'serviceWorker'in navigator&&location.protocol.startsWith('http')){offS='Preparo la copia per l\'uso senza Internet…';
+ (async()=>{try{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;offS=await caches.match('./')?'Pronta: l\'app si apre anche senza Internet.':'Copia offline non riuscita. Riapri l\'app con Internet attivo.'}catch(e){offS=navigator.onLine===false&&navigator.serviceWorker.controller?'Pronta: l\'app si apre anche senza Internet.':'Copia offline non riuscita. Riapri l\'app con Internet attivo.'}drawOff()})()}
 const F=['a','d','c','nc','n'],start=s=>{load();s=s||{};if(s.ym)ym=s.ym;if(s.tab)tab=s.tab;fm=s.fm||'';fcat=s.fcat||'';if(s.q)$('q').value=s.q;if(s.x)[$('xa').value,$('xb').value]=s.x;if(s.cn)$('cn').value=s.cn;render();showSel();
  if(s.v){open(byId(s.edit),false,s.kind);F.forEach((k,i)=>$(k).value=s.v[i]);form()}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({ym,tab,fm,fcat,q:$('q').value,x:[$('xa').value,$('xb').value],cn:$('cn').value,edit,kind,v:$('dlg').open?F.map(k=>$(k).value):null}));
