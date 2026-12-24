@@ -29,14 +29,14 @@ body::before{content:"";position:absolute;inset:0 0 auto;height:460px;z-index:-1
 
 <style>
 header{padding:calc(12px + env(safe-area-inset-top,0px)) 0 0}
-.tb{display:flex;justify-content:space-between;align-items:center}.grp{display:flex;border-radius:24px;padding:2px}.grp:has([style*=hidden]){visibility:hidden}
-.tb button{width:46px;height:44px;padding:0;display:grid;place-content:center;color:var(--ink)}.tb .grp button{background:none}#gear{width:48px;height:48px;border-radius:50%}#gear[aria-current]{color:var(--acc)}
-h1{margin:14px 0 0}#mese{background:none;padding:0;font-size:34px;font-weight:700;letter-spacing:-.8px;line-height:1.15;text-align:left}#mese:disabled{color:inherit;cursor:default}#mese:disabled::after{display:none}#mese::after{content:"";display:inline-block;width:9px;height:9px;border:solid var(--acc);border-width:0 3px 3px 0;border-radius:1px;transform:translateY(-6px) rotate(45deg);margin-left:12px}
-#wt{font-size:17px;font-weight:600;letter-spacing:0;color:var(--mute);margin:2px 0 0!important;text-align:left!important}
+.tb{display:flex;justify-content:space-between;align-items:center}.mv{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}.mv>button{flex:none;width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-content:center}.mv>[style*=hidden]{display:none}
+.tb button{width:46px;height:44px;padding:0;display:grid;place-content:center;color:var(--ink)}#gear{width:48px;height:48px;border-radius:50%}#gear[aria-current]{color:var(--acc)}
+h1{margin:0}#mese{background:none;padding:0;font-size:clamp(24px,7.2vw,30px);white-space:nowrap;font-weight:700;letter-spacing:-.8px;line-height:1.15;text-align:left}#mese:disabled{font-size:34px;color:inherit;cursor:default}#mese:disabled::after{display:none}#mese::after{content:"";display:inline-block;width:9px;height:9px;border:solid var(--acc);border-width:0 3px 3px 0;border-radius:1px;transform:translateY(-6px) rotate(45deg);margin-left:12px}
+#wt{font-size:17px;font-weight:600;letter-spacing:0;color:var(--mute);margin:0}#an{font-size:17px;font-weight:600;color:var(--mute)}#wt:not([hidden])~#an{display:none}
 #hm{display:grid;gap:14px;margin-top:14px;background:var(--bg);border-radius:26px;padding:18px 16px 12px}#don{position:relative;width:min(280px,100%);margin:auto}#don svg{display:block;width:100%}#don path:focus{outline:none}#don path:focus-visible{stroke:var(--ink)}#don path{cursor:pointer;stroke:var(--bg);stroke-width:2}#don path.off{opacity:.3}#don text{font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 #don div{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none}#tot{font-size:27px;font-weight:700;letter-spacing:-.8px;line-height:1.1}#dl0{font-size:14px;color:var(--mute);max-width:130px;line-height:1.25}
-#top{list-style:none;margin:8px 0 0;padding:0}#top button::after{content:"›";grid-column:4;grid-row:1;color:var(--mute);font-size:22px;line-height:1}#top button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:14px minmax(0,1fr) auto auto;gap:0 10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule);font-size:17px}
-#top button:focus-visible{outline:3px solid var(--acc)}#top i{width:14px;height:14px;border-radius:50%}#top b{font-weight:600;overflow-wrap:anywhere}#top small{grid-column:2/-1;color:var(--mute)}
+#top{list-style:none;margin:8px 0 0;padding:0}#top button::after{content:"›";grid-column:4;grid-row:1;color:var(--mute);font-size:22px;line-height:1}#top button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:14px minmax(0,1fr) auto auto;gap:0 10px;align-items:center;padding:8px 0;min-height:46px;border-top:1px solid var(--rule);font-size:17px}
+.tl{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:36px}.tl button{flex:none;width:36px;min-height:36px;padding:0;font-size:22px;line-height:1;color:var(--mute)}#top .ex{grid-template-columns:minmax(0,1fr) auto auto}#top .ex::after{grid-column:3}#top .ex small{grid-column:1/-1}#delta div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--rule);font-size:15px;color:var(--mute)}#delta b{color:var(--ink);font-weight:600}#top button:focus-visible{outline:3px solid var(--acc)}#top i{width:14px;height:14px;border-radius:50%}#top b{font-weight:600;overflow-wrap:anywhere}#top small{grid-column:2/-1;color:var(--mute)}
 .k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .k>*{all:unset;box-sizing:border-box;background:var(--bg);border-radius:20px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.k button{cursor:pointer}.k button:focus-visible{outline:3px solid var(--acc)}.k button span{color:var(--acc);font-weight:600}
 .k span{font-size:13px;line-height:1.25;color:var(--mute)}.k b{font-size:clamp(14px,4.1vw,20px);font-weight:700;letter-spacing:-.4px;margin-top:4px}
@@ -45,11 +45,11 @@ h1{margin:14px 0 0}#mese{background:none;padding:0;font-size:34px;font-weight:70
 @media(min-width:700px){#hm{grid-template-columns:270px minmax(0,1fr);gap:40px;align-items:center}}
 </style>
 <header><div class="w">
-<div class="tb"><div class="grp gl"><button id="prev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button id="gear" class="gl" data-t="s" aria-label="Impostazioni" title="Impostazioni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 2.5h3.4l.5 2.7 1.9 1.1 2.6-.9 1.7 2.9-2.1 1.8v2.2l2.1 1.8-1.7 2.9-2.6-.9-1.9 1.1-.5 2.7h-3.4l-.5-2.7-1.9-1.1-2.6.9-1.7-2.9 2.1-1.8v-2.2L3.600 8.300l1.700-2.900 2.600.9 1.900-1.100z"/><circle cx="12" cy="11.200" r="3"/></svg></button></div>
-<h1><button id="mese" aria-haspopup="dialog" title="Scegli mese e anno"></button></h1>
+<div class="tb"><div><h2 id="wt">Ultimi 12 mesi</h2><span id="an">Le mie spese</span></div><button id="gear" class="gl" data-t="s" aria-label="Impostazioni" title="Impostazioni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 2.5h3.4l.5 2.7 1.9 1.1 2.6-.9 1.7 2.9-2.1 1.8v2.2l2.1 1.8-1.7 2.9-2.6-.9-1.9 1.1-.5 2.7h-3.4l-.5-2.7-1.9-1.1-2.6.9-1.7-2.9 2.1-1.8v-2.2L3.600 8.300l1.700-2.900 2.600.9 1.900-1.100z"/><circle cx="12" cy="11.200" r="3"/></svg></button></div>
+<div class="mv"><button class="gl" id="prev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1><button id="mese" aria-haspopup="dialog" title="Scegli mese e anno"></button></h1><button class="gl" id="next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div id="hm"><div id="don"><svg viewBox="0 0 200 200" role="group" aria-label="Uscite del mese per categoria"></svg><div aria-live="polite"><span id="tot" class="n"></span><span id="dl0"></span></div></div>
-<div><b style="font-weight:600" id="tt"></b><ol id="top"></ol><p id="delta" style="margin:8px 0 0;color:var(--mute);font-size:15px"></p></div></div>
-<div class="k" id="km"></div><h2 id="wt" style="text-align:center;margin:14px 0 0">Ultimi 12 mesi</h2><div id="ha"></div>
+<div><div class="tl"><b style="font-weight:600" id="tt"></b><button id="tx0" aria-label="Torna alle categorie più costose" title="Torna alle categorie più costose" hidden>×</button></div><ol id="top"></ol><div id="delta"></div></div></div>
+<div class="k" id="km"></div><div id="ha"></div>
 </div></header>
 <div class="note" id="demo" hidden><div class="w"><span>Questi sono dati di esempio. Spariscono quando importi il tuo file o aggiungi la prima spesa.</span><div class="b"><button id="imp0" class="p">Importa il tuo Excel</button><button id="zero">Inizia da zero</button></div></div></div>
 <div class="note" id="nosave" role="alert" hidden><div class="w"><span><b>Attenzione:</b> qui il salvataggio non è disponibile. I dati andranno persi alla chiusura, a meno che tu non copi un backup.</span></div></div>
@@ -71,7 +71,7 @@ h1{margin:14px 0 0}#mese{background:none;padding:0;font-size:34px;font-weight:70
 .two{display:grid;gap:28px 40px}.cap{min-height:24px;margin:2px 0 8px}.key{display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:6px}
 #mini{display:grid;gap:28px 32px}#mini .ch{height:110px;margin-top:8px}#mini .hd{display:flex;justify-content:space-between;gap:12px}
 #par{position:relative;height:270px;margin:22px 44px 0 0;display:grid}#par .ch u span{right:auto;left:100%;padding:0 0 0 6px}
-#par .bs{display:grid;height:100%;position:relative}#par .bs i{bottom:0;left:6%;right:6%;background:var(--pb)}#par .bs .s i{background:var(--pb)}#par .ov{position:absolute;inset:0;pointer-events:none;z-index:2}#par .ov span{position:absolute;transform:translateX(-50%);font-size:11px;letter-spacing:-.4px;font-weight:600;line-height:1.2;background:var(--bg);border-radius:3px;padding:0 1px;white-space:nowrap}#par .ov b{position:absolute;width:7px;height:7px;margin:0 0 -3.5px -3.5px;border-radius:50%;background:var(--pl);box-shadow:0 0 0 1.5px var(--bg)}@media(min-width:760px){#par .ov span{font-size:14px}}#par svg{z-index:1;pointer-events:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#par .bs{display:grid;height:100%;position:relative}#par .bs>div{position:relative}#par .bs i{bottom:0;left:6%;right:6%;background:var(--pb)}#par .bs .s i{background:var(--pb)}#par .ov{position:absolute;inset:0;pointer-events:none;z-index:2}#par .ov span{position:absolute;transform:translateX(-50%);font-size:11px;letter-spacing:-.4px;font-weight:600;line-height:1.2;background:var(--bg);border-radius:3px;padding:0 1px;white-space:nowrap}#par .ov b{position:absolute;width:7px;height:7px;margin:0 0 -3.5px -3.5px;border-radius:50%;background:var(--pl);box-shadow:0 0 0 1.5px var(--bg)}@media(min-width:760px){#par .ov span{font-size:14px}}#par svg{z-index:1;pointer-events:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #pax{display:grid;margin-right:44px;padding-top:4px;font-size:13px}#pax span{writing-mode:vertical-rl;transform:rotate(180deg);align-self:start;justify-self:center;padding-bottom:6px;white-space:nowrap}
 @media(min-width:760px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}#mini{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:520px) and (max-width:759px){#mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .scroll{overflow-x:auto;margin:0 -16px;padding:0 16px}#tab table{border-collapse:separate;border-spacing:2px;font-size:14px;width:100%}
@@ -82,7 +82,7 @@ h1{margin:14px 0 0}#mese{background:none;padding:0;font-size:34px;font-weight:70
 <div id="va"><section class="two">
 <div><h2>Entrate e uscite</h2><div class="m cap" id="c1"></div><div class="big" id="g1"></div></div>
 <div><h2>Risparmi</h2><div class="m cap" id="c2"></div><div class="big" id="g2"></div></div></section>
-<section><h2>Dove va la maggior parte dei soldi</h2><p class="m" id="pt" style="margin:0"></p><div id="par"></div><div id="pax"></div><p id="pd" aria-live="polite" style="margin:10px 0 0"></p></section>
+<section><h2>Pareto delle spese</h2><p class="m" id="pt" style="margin:0"></p><div id="par"></div><div id="pax"></div></section>
 <section><h2>Spese per categoria</h2><p class="m" style="margin:0 0 16px">Ogni grafico ha la sua scala. Tocca un mese per leggerne l'importo.</p><div id="mini"></div></section>
 <section><h2>Mese per mese</h2><p class="m" style="margin:0 0 8px">Importi in euro, arrotondati. I colori confrontano i totali per categoria (rosso: spesa più alta) e i risparmi dei mesi (verde: risparmio più alto). Scorri di lato per vedere tutti i mesi.</p><div class="scroll" id="tab" tabindex="0" role="region" aria-label="Riepilogo per categoria e mese"></div></section></div>
 
@@ -146,21 +146,21 @@ details summary{cursor:pointer;min-height:36px;padding-top:8px}.ir{border-top:1p
 #add{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(10px + var(--sb)*.72);z-index:5;width:62px;height:62px;padding:0;border-radius:50%;display:grid;place-content:center;background:color-mix(in srgb,var(--acc) 88%,transparent);color:var(--on)}
 @media(min-width:700px){#bar{right:0;left:0}#add{right:calc(50% - 304px)}}
 dialog{border:0;border-radius:34px;background:var(--bg);color:var(--ink);width:min(480px,calc(100% - 16px));padding:26px 20px 20px;margin:auto auto calc(8px + var(--kb,0px));max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - var(--kb,0px));overflow:auto;overscroll-behavior:contain;box-shadow:inset 0 1px 0 light-dark(#fff,#ffffff33),0 20px 60px #0006}dialog::before{content:"";position:absolute;top:8px;left:calc(50% - 18px);width:36px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 24%,transparent)}dialog::backdrop{background:#0000005c}
-dialog[open]{animation:up .32s cubic-bezier(.2,.9,.3,1)}@keyframes up{from{transform:translateY(60px);opacity:0}}dialog .b button{min-height:50px;border-radius:25px}dialog label>input,dialog label>select{margin-top:5px;font-weight:400;font-size:17px}dialog #n1,dialog #n2{font-size:22px}.ir input,.ir select{font-size:17px}#as{margin-top:8px}@media(min-width:700px){dialog{margin:auto}dialog::before{display:none}}
+dialog[open]{animation:up .32s cubic-bezier(.2,.9,.3,1)}@keyframes up{from{transform:translateY(60px);opacity:0}}.ft{position:sticky;bottom:-20px;margin:0 -20px -20px;padding:10px 20px 20px;background:var(--bg);z-index:1;flex-wrap:nowrap;gap:8px}.ft button{padding:8px 16px}dialog .b button{min-height:50px;border-radius:25px}dialog label>input,dialog label>select{margin-top:5px;font-weight:400;font-size:17px}dialog #n1,dialog #n2{font-size:22px}.ir input,.ir select{font-size:17px}#as{margin-top:8px}@media(min-width:700px){dialog{margin:auto}dialog::before{display:none}}
 dialog form{display:grid;gap:14px}dialog label{font-weight:600;font-size:15px}.sg{display:grid;grid-template-columns:1fr 1fr;padding:3px;background:var(--soft);border-radius:22px}.sg button{background:none;min-height:40px}.sg button[aria-pressed=true]{background:light-dark(#fff,#636366);box-shadow:0 2px 8px #0002,inset 0 0 0 .5px #0001;color:light-dark(#000,#fff);font-weight:600}.am{display:flex;gap:8px}.am input{font-size:26px}.am button{width:56px;font-size:24px;padding:0;flex:none}.err{color:var(--bad);margin:0;font-weight:600}.ck{display:flex;gap:10px;align-items:center}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(88px + var(--sb));z-index:6;margin:auto;width:fit-content;max-width:min(460px,calc(100% - 32px));padding:12px 20px;border-radius:26px;font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:14px;background:color-mix(in srgb,var(--bg) 86%,transparent)}#toast button{background:none;padding:0;min-height:32px;font-weight:600;color:var(--acc)}
 </style>
 <nav id="bar" class="gl" aria-label="Sezioni"><div class="w"><button data-t="m"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M16 3.600a9 9 0 0 1 4.400 4.400H16z"/></svg>Mese</button><button data-t="a"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>12 mesi</button><button data-t="d"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg>Dettaglio</button><button data-t="i"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Investimenti</button></div></nav>
 <button id="add" class="gl" aria-label="Aggiungi spesa o entrata" title="Aggiungi spesa o entrata"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
 <dialog id="dlg" aria-labelledby="ft"><form id="f" novalidate><h2 id="ft" style="margin:0"></h2><div class="sg" id="kd" role="group" aria-label="Tipo di voce"><button type="button" data-k="out">Spesa</button><button type="button" data-k="in">Entrata</button></div>
-<div><label for="a">Importo in euro</label><div class="am"><input id="a" inputmode="decimal" autocomplete="off" placeholder="0,00"><button type="button" data-plus="a" aria-label="Somma un altro importo">+</button></div><div class="m" id="as" aria-live="polite">Puoi sommare più importi, per esempio 6,99+3+2,99</div></div>
+<div><label for="a">Importo in euro</label><div class="am"><input id="a" enterkeyhint="next" inputmode="decimal" autocomplete="off" placeholder="0,00"><button type="button" data-plus="a" aria-label="Somma un altro importo">+</button></div><div class="m" id="as" aria-live="polite">Puoi sommare più importi, per esempio 6,99+3+2,99</div></div>
 <label>Data<input id="d" type="date"></label>
-<label>Descrizione<input id="n" maxlength="120" placeholder="Facoltativa" autocomplete="off" list="dsc"></label><datalist id="dsc"></datalist>
+<label>Descrizione<input id="n" enterkeyhint="next" maxlength="120" placeholder="Facoltativa" autocomplete="off" list="dsc"></label><datalist id="dsc"></datalist>
 <label id="cl0">Categoria<select id="c"></select></label>
-<label id="ncl" hidden>Nome della nuova categoria<input id="nc" maxlength="30"></label>
+<label id="ncl" hidden>Nome della nuova categoria<input id="nc" enterkeyhint="done" maxlength="30"></label>
 <p class="err" id="err" role="alert" hidden></p>
-<div class="b" style="margin:0"><button class="p" style="flex:1">Salva</button><button type="button" id="no">Annulla</button></div>
-<div class="b" style="margin:0" id="ed"><button type="button" id="dup">Ripeti con data di oggi</button><button type="button" id="del" style="color:var(--bad)">Elimina</button></div></form></dialog>
+<div class="b" style="margin:0" id="ed"><button type="button" id="dup">Ripeti con data di oggi</button><button type="button" id="del" style="color:var(--bad)">Elimina</button></div>
+<div class="b ft"><button class="p" style="flex:1">Salva</button><button type="button" id="no">Annulla</button></div></form></dialog>
 
 <style>
 .wh{position:relative;display:grid;grid-template-columns:3fr 2fr;gap:12px;margin:14px 0}.wh::before{content:"";position:absolute;left:0;right:0;top:88px;height:44px;background:var(--soft);border-radius:22px}
@@ -186,7 +186,11 @@ dialog form{display:grid;gap:14px}dialog label{font-weight:600;font-size:15px}.s
 <script>
 {
 // ----- lingua: i testi sono scritti in italiano, EN contiene la traduzione
-const EN={"Ultimi 12 mesi":"Last 12 months",
+const EN={"Torna alle categorie più costose":"Back to the most expensive categories",
+"Media mensile ({0} mesi)":"Monthly average ({0} months)",
+"Media mensile (1 mese)":"Monthly average (1 month)",
+"Differenza":"Difference",
+"Ultimi 12 mesi":"Last 12 months",
 "Questi sono dati di esempio. Spariscono quando importi il tuo file o aggiungi la prima spesa.":"This is sample data. It disappears when you import your file or add your first expense.",
 "Importa il tuo Excel":"Import your Excel file",
 "Inizia da zero":"Start from scratch",
@@ -195,7 +199,7 @@ const EN={"Ultimi 12 mesi":"Last 12 months",
 "Vedi le spese del mese":"See this month's expenses",
 "Entrate e uscite":"Income and spending",
 "Risparmi":"Savings",
-"Dove va la maggior parte dei soldi":"Where most of the money goes",
+"Pareto delle spese":"Pareto of expenses",
 "Spese per categoria":"Spending by category",
 "Ogni grafico ha la sua scala. Tocca un mese per leggerne l'importo.":"Each chart has its own scale. Tap a month to read its amount.",
 "Mese per mese":"Month by month",
@@ -324,24 +328,15 @@ const EN={"Ultimi 12 mesi":"Last 12 months",
 "Le categorie più costose":"The most expensive categories",
 "Nessuna spesa in questo mese":"No expenses this month",
 "Nessuna spesa in questo mese.":"No expenses this month.",
-"del mese":"of the month",
 "dei 12 mesi precedenti":"of the previous 12 months",
 "dell'unico mese precedente con spese":"of the only previous month with expenses",
 "{0} {1} mesi precedenti con spese":"{0} {1} previous months with expenses",
 "degli":"of the",
 "dei":"of the",
-"Nessuna spesa nei 12 mesi precedenti con cui fare il confronto":"No expenses in the previous 12 months to compare with",
-"Finora ":"So far ",
-"{0} in {1} della media {2} ({3})":"{0} {1} than the average {2} ({3})",
-"più":"more",
-"meno":"less",
-"in linea con la media {0}":"in line with the average {0}",
 "Confronto con la media mensile {0}.":"Compared with the monthly average {0}.",
 "Tasso di risparmio":"Savings rate",
 "{0} per categoria":"{0} by category",
 "{0}{1} sulla media di {2}":"{0}{1} vs average of {2}",
-"in linea con la media":"in line with the average",
-"mai nei mesi precedenti":"never in previous months",
 "Totale":"Total",
 "Media mese":"Monthly avg",
 "Media giorno":"Daily avg",
@@ -354,9 +349,6 @@ const EN={"Ultimi 12 mesi":"Last 12 months",
 "Spesa in euro":"Spending in euros",
 "Percentuale cumulata":"Cumulative percentage",
 "Nessuna spesa in questi mesi.":"No expenses in these months.",
-"delle uscite.":"of spending.",
-"Con le categorie alla sua sinistra si arriva al {0}.":"Together with the categories to its left it reaches {0}.",
-"È la categoria più costosa.":"It's the most expensive category.",
 "Nessuna spesa in questi 12 mesi":"No expenses in these 12 months",
 "Tutto l'anno":"Whole year",
 "voce":"item",
@@ -534,7 +526,7 @@ const EN={"Ultimi 12 mesi":"Last 12 months",
 "Solo entrate":"Income only",
 ", {0} di entrate":", {0} received",
 "Nessuna voce trovata.":"Nothing found.",
-"Movimenti ":"Transactions ",
+"Movimenti ":"Activity ",
 "{0} {1}, {2} di uscite":"{0} {1}, {2} spent",
 "Nuova entrata":"New income",
 "Modifica entrata":"Edit income",
@@ -605,17 +597,16 @@ const slice=(a,b)=>{if(b-a>.9999)b=a+.9999;const q=(t,r)=>{const g=t*2*Math.PI-M
 let pick='';
 const drawM=()=>{const s=stat(ym),o=base12(ym),bc=byCat(s.l),om=o.cat,mi=+ym.slice(5)-1,t=s.out;let at=0;
  if(!bc.some(x=>x[0]===pick))pick='';const pk=bc.find(x=>x[0]===pick);$('tot').textContent=eur(pk?pk[1]:t);$('dl0').textContent=pk?`${cn(pk[0])}, ${pct(pk[1]/t)}`:_t('di uscite');
- $('don').firstElementChild.innerHTML=t?bc.map(([c,a])=>{const p=a/t,k=color(c),m=(at+p/2)*2*Math.PI-Math.PI/2,x=`<path d="${slice(at,at+p)}" fill="${k}" data-p="${esc(c)}" class="${pk&&c!==pick?'off':''}" tabindex="0" role="button" aria-label="${esc(cn(c))}: ${eur(a)}, ${pct(p)}"><title>${esc(cn(c))}: ${eur(a)}</title></path>${p>=.06?`<text x="${(100+77.5*Math.cos(m)).toFixed(1)}" y="${(100+77.5*Math.sin(m)).toFixed(1)}" fill="${inkOn(k)}">${Math.round(p*100)}%</text>`:''}`;at+=p;return x}).join(''):'<circle cx="100" cy="100" r="77.500" fill="none" style="stroke:var(--rule)" stroke-width="39"/>';
- $('tt').textContent=bc.length>2?_t('Le tre categorie più costose'):bc.length?_t('Le categorie più costose'):_t('Nessuna spesa in questo mese');
- $('top').innerHTML=bc.slice(0,3).map(([c,a])=>`<li><button data-c="${esc(c)}"><i style="background:${color(c)}"></i><b>${esc(cn(c))}</b><span class="n">${eur(a)}</span><small>${pct(a/t)} ${_t("del mese")}</small></button></li>`).join('');
- const g=t-o.out,per=o.n===12?_t('dei 12 mesi precedenti'):o.n===1?_t("dell'unico mese precedente con spese"):_L`${o.n===8||o.n===11?_t('degli'):_t('dei')} ${o.n} mesi precedenti con spese`;$('delta').textContent=!t?'':!o.n?_t('Nessuna spesa nei 12 mesi precedenti con cui fare il confronto'):(ym===today().slice(0,7)?_t('Finora '):'')+(g?_L`${eur(Math.abs(g))} in ${g>0?_t('più'):_t('meno')} della media ${per} (${eur(o.out)})`:_L`in linea con la media ${per}`);
+ $('don').firstElementChild.innerHTML=t?bc.map(([c,a])=>{const p=a/t,k=color(c),m=(at+p/2)*2*Math.PI-Math.PI/2,x=`<path d="${slice(at,at+p)}" fill="${k}" data-p="${esc(c)}" class="${pk&&c!==pick?'off':''}" tabindex="0" role="button" aria-label="${esc(cn(c))}: ${eur(a)}, ${pct(p)}"><title>${esc(cn(c))}: ${eur(a)}</title></path>${p>=.06?`<text x="${(100+77.5*Math.cos(m)).toFixed(1)}" y="${(100+77.5*Math.sin(m)).toFixed(1)}" style="fill:${pk&&c!==pick?'var(--mute)':inkOn(k)}">${Math.round(p*100)}%</text>`:''}`;at+=p;return x}).join(''):'<circle cx="100" cy="100" r="77.500" fill="none" style="stroke:var(--rule)" stroke-width="39"/>';
+ $('tx0').hidden=!pk;$('tt').textContent=pk?cn(pk[0]):bc.length>2?_t('Le tre categorie più costose'):bc.length?_t('Le categorie più costose'):_t('Nessuna spesa in questo mese');
+ $('top').innerHTML=pk?s.l.filter(e=>e.c===pick).sort((a,b)=>b.a-a.a||(a.d<b.d?1:-1)).map(e=>`<li><button class="ex" data-e="${esc(e.id)}"><b>${e.n?esc(db.started?e.n:_t(e.n)):_t('Senza descrizione')}</b><span class="n">${eur(e.a)}</span><small>${+e.d.slice(8)} ${M[+e.d.slice(5,7)-1].slice(0,3)}</small></button></li>`).join(''):bc.slice(0,3).map(([c,a])=>`<li><button data-c="${esc(c)}"><i style="background:${color(c)}"></i><b>${esc(cn(c))}</b><span class="n">${eur(a)}</span></button></li>`).join('');
+ const g=t-o.out,per=o.n===12?_t('dei 12 mesi precedenti'):o.n===1?_t("dell'unico mese precedente con spese"):_L`${o.n===8||o.n===11?_t('degli'):_t('dei')} ${o.n} mesi precedenti con spese`;$('delta').innerHTML=t&&o.n&&!pk?[[o.n===1?_t('Media mensile (1 mese)'):_L`Media mensile (${o.n} mesi)`,eur(o.out)],[_t('Differenza'),(g>0?'+':g<0?'−':'')+eur(Math.abs(g))]].map(([a,b])=>`<div><span>${a}</span><b class="n">${b}</b></div>`).join(''):'';
  $('cm').textContent=bc.length&&o.n?_L`Confronto con la media mensile ${per}.`:'';
  $('km').innerHTML=`<button id="ie"><span>${_t("Entrate")} ›</span><b class="n">${s.inc?eur(s.inc):_t('Aggiungi')}</b></button><div><span>${_t("Risparmi")}</span><b class="n">${s.inc?eur(s.sav):'–'}</b></div><div><span>${_t("Tasso di risparmio")}</span><b class="n">${s.inc?pct(s.rate):'–'}</b></div>`;
  $('ct').textContent=_L`${cap(M[mi])} per categoria`;
- $('cats').innerHTML=(bc.map(([c,a])=>{const x=om.get(c)||0,g=a-x;return`<button class="row" data-c="${esc(c)}"><span class="l"><b>${esc(cn(c))}</b><b class="n">${eur(a)}</b></span><span class="t"><i style="width:${a/bc[0][1]*100}%;background:${color(c)}"></i></span><span class="l m"><span>${pct(a/t)}</span><span>${!o.n?'':x?(g?_L`${g>0?'+':'−'}${eur(Math.abs(g))} sulla media di ${eur(x)}`:_t('in linea con la media')):_t('mai nei mesi precedenti')}</span></span></button>`}).join('')||`<p class="m">${_t("Nessuna spesa in questo mese.")}</p>`)};
+ $('cats').innerHTML=(bc.map(([c,a])=>{const x=om.get(c)||0,g=a-x;return`<button class="row" data-c="${esc(c)}"><span class="l"><b>${esc(cn(c))}</b><b class="n">${eur(a)}</b></span><span class="t"><i style="width:${a/bc[0][1]*100}%;background:${color(c)}"></i></span><span class="l m"><span>${pct(a/t)}</span><span>${o.n?_L`${g>0?'+':g<0?'−':''}${eur(Math.abs(g))} sulla media di ${eur(x)}`:''}</span></span></button>`}).join('')||`<p class="m">${_t("Nessuna spesa in questo mese.")}</p>`)};
 // scala a tre colori come nel foglio: minimo, mediana, massimo
 const G3=['#63be7b','#ffeb84','#f8696b'],heat=(v,rev)=>{const x=v.filter(Boolean).sort((a,b)=>a-b),n=x.length,lo=x[0],hi=x[n-1],md=n%2?x[(n-1)/2]:(x[n/2-1]+x[n/2])/2,c=rev?[...G3].reverse():G3;return a=>!a||!n?'':`background:${hi===lo?c[1]:a<=md?mix(c[0],c[1],md===lo?1:(a-lo)/(md-lo)):mix(c[1],c[2],(a-md)/(hi-md))};color:#14161a`};
-let pc='';
 const drawA=()=>{const K=win();if(!K.includes(am))am=ym;const mi=K.indexOf(am),S=K.map(stat),col=k=>S.map(s=>s[k]),tot=k=>col(k).reduce((a,b)=>a+b,0),utc=d=>Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+(d.slice(8)||1))/864e5,
  st=K.find((_,i)=>S[i].l.length||S[i].inc)||K[0],days=Math.max(1,Math.min(utc(today()),utc(shift(ym,1)))-utc(st));
  $('ha').innerHTML=`<table><thead><tr><th></th><th>${_t("Totale")}</th><th>${_t("Media mese")}</th><th>${_t("Media giorno")}</th></tr></thead><tbody>${[[_t('Uscite'),'out'],[_t('Entrate'),'inc'],[_t('Risparmi'),'sav']].map(([n,k])=>`<tr><th scope="row">${n}</th><td class="n">${eur(tot(k))}</td><td class="n">${eur(avg(col(k)))}</td><td class="n">${eur(tot(k)/days)}</td></tr>`).join('')}<tr><th scope="row" colspan="2">${_t("Tasso di risparmio")}</th><td class="n" style="font-weight:600">${pct(avg(col('rate')))}</td><td></td></tr></tbody></table>`;
@@ -624,11 +615,10 @@ const drawA=()=>{const K=win();if(!K.includes(am))am=ym;const mi=K.indexOf(am),S
  $('g1').innerHTML=bars([{v:col('inc'),c:'var(--in)'},{v:col('out'),c:'var(--out)'}],i=>_L`entrate ${eur(S[i].inc)}, uscite ${eur(S[i].out)}`,1);
  $('c2').innerHTML=s.inc?`${eur(s.sav)}${_t(", il")} ${pct(s.rate)} ${_t("delle entrate")}<br>${nm}`:`${_t("Mancano le entrate")}<br>${nm}`;$('g2').innerHTML=bars([{v:col('sav')}],i=>eur(S[i].sav),1);
  const yr=S.flatMap(x=>x.l),P=byCat(yr),T=tot('out')||1,L=P.length,cum=[];let k=0;P.forEach(([,a])=>cum.push((k+=a)/T*100));
- const top=L?P[0][1]*1.12:1,gc=`grid-template-columns:repeat(${L||1},minmax(0,1fr))`;if(!P.some(x=>x[0]===pc))pc=L?P[0][0]:'';const pi=P.findIndex(x=>x[0]===pc);
+ const top=L?P[0][1]*1.12:1,gc=`grid-template-columns:repeat(${L||1},minmax(0,1fr))`;
  $('pt').innerHTML=L?`<span class="key" style="background:var(--pb)"></span>${_t(_t('Spesa in euro'))} &nbsp; <span class="key" style="background:var(--pl);height:3px;vertical-align:middle"></span>${_t("Percentuale cumulata")}`:_t('Nessuna spesa in questi mesi.');
- $('par').hidden=$('pax').hidden=$('pd').hidden=!L;
- $('pd').innerHTML=L?`<b style="font-weight:600">${esc(cn(pc))}</b>: ${eur(P[pi][1])}${_t(", il")} ${pct(P[pi][1]/T)} ${_t("delle uscite.")} ${pi?_L`Con le categorie alla sua sinistra si arriva al ${pct(cum[pi]/100)}.`:_t('È la categoria più costosa.')}`:'';
- $('par').innerHTML=`<div class="bs ch" style="${gc}">${[0,20,40,60,80,100].map(t=>`<u class="${t?'':'z'}" style="bottom:${t}%"><span>${t}%</span></u>`).join('')}${P.map(([c,a],i)=>`<button data-pc="${esc(c)}" class="${c===pc?'s':''}" aria-label="${esc(cn(c))}: ${eur(a)}, ${pct(a/T)}, ${_t(_t('cumulata'))} ${pct(cum[i]/100)}"><i style="height:max(2px,${a/top*100}%)"></i></button>`).join('')}</div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${cum.map((c,i)=>`${(i+.5)/L*100},${100-c}`).join(' ')}" fill="none" stroke="var(--pl)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div class="ov">${P.map(([,a],i)=>`<b style="left:${(i+.5)/L*100}%;bottom:${cum[i]}%"></b><span style="left:${(i+.5)/L*100}%;bottom:calc(${a/top*100}% + 3px)">${eu0(a)}</span>`).join('')}</div>`;
+ $('par').hidden=$('pax').hidden=!L;
+ $('par').innerHTML=`<div class="bs ch" style="${gc}">${[0,20,40,60,80,100].map(t=>`<u class="${t?'':'z'}" style="bottom:${t}%"><span>${t}%</span></u>`).join('')}${P.map(([c,a],i)=>`<div role="img" aria-label="${esc(cn(c))}: ${eur(a)}, ${pct(a/T)}, ${_t(_t('cumulata'))} ${pct(cum[i]/100)}"><i style="height:max(2px,${a/top*100}%)"></i></div>`).join('')}</div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${cum.map((c,i)=>`${(i+.5)/L*100},${100-c}`).join(' ')}" fill="none" stroke="var(--pl)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div class="ov">${P.map(([,a],i)=>`<b style="left:${(i+.5)/L*100}%;bottom:${cum[i]}%"></b><span style="left:${(i+.5)/L*100}%;bottom:calc(${a/top*100}% + 3px)">${eu0(a)}</span>`).join('')}</div>`;
  $('pax').style=gc;$('pax').innerHTML=P.map(([c])=>`<span>${esc(cn(c))}</span>`).join('');
  const all=order([...(db.started?live():BASE),...yr.map(e=>e.c)]),G=all.map(c=>{const v=S.map(x=>sum(x.l.filter(e=>e.c===c)));return[c,v,v.reduce((a,b)=>a+b,0)]});
  $('mini').innerHTML=G.map(([c,v,a])=>`<div><div class="hd"><h3>${esc(cn(c))}</h3><b class="n" style="font-weight:600">${eur(a)}</b></div><div class="m">${a?`${nm}: ${eur(v[mi])}`:_t('Nessuna spesa in questi 12 mesi')}</div>${bars([{v}],i=>eur(v[i]))}</div>`).join('');
@@ -677,11 +667,16 @@ let kind='out';const form=()=>{const inn=kind==='in';$('cl0').hidden=inn;$('ncl'
  $('dsc').innerHTML=[...new Set(db[inn?'ent':'exp'].map(x=>x.n).filter(n=>n&&n!==TM).reverse())].slice(0,200).map(n=>`<option value="${esc(n)}">`).join('');const t=cents($('a').value);$('as').textContent=/\d\s*[+-]/.test($('a').value)&&t>0?_t('Totale: ')+eur(t):_t('Puoi sommare più importi, per esempio 6,99+3+2,99')};
 const open=(e,copy,k,day)=>{edit=e&&!copy?e.id:null;kind=k||(e&&!e.c?'in':'out');touched=!!e;$('a').value=e?money(e.a):'';$('d').value=edit?e.d:day||today();$('nc').value='';$('n').value=e?(e.n===TM?_t(TM):e.n):'';
  const last=db.exp[db.exp.length-1];opts(e?.c||last?.c||db.cats[0]);$('ed').hidden=!edit;$('err').hidden=true;if(!$('dlg').open)$('dlg').showModal();$('a').focus()};
-$('kd').onclick=ev=>{const k=ev.target.dataset.k;if(k){kind=k;$('err').hidden=true;form()}};
+let at0='a';const steps=()=>['a','d','n',...(kind==='in'?[]:['c',...($('c').value===''?['nc']:[])])],
+nxt=()=>{const l=steps(),k=l[l.indexOf(at0)+1];if(!k)return false;const x=$(k);x.focus();x.scrollIntoView({block:'nearest'});if(k==='d'||k==='c')try{x.showPicker?.()}catch(e){}else if(x.value)x.select();return true};
+$('f').addEventListener('focusin',ev=>{if(steps().includes(ev.target.id)){at0=ev.target.id}});
+$('f').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing&&['a','n','d'].includes(ev.target.id)){at0=ev.target.id;if(nxt())ev.preventDefault()}});
+$('kd').onclick=ev=>{const k=ev.target.dataset.k;if(k){kind=k;$('err').hidden=true;form();if(!steps().includes(at0))at0='n'}};
 const addCat=s=>{s=s.trim();const x=db.cats.find(c=>[c,cn(c)].some(x=>x.toLowerCase()===s.toLowerCase()));if(x){db.off=db.off.filter(c=>c!==x);return x}db.cats=order([...db.cats,s]);return s};
 $('add').onclick=()=>open(null,false,tab==='d'&&fcat===INS?'in':'out');$('no').onclick=()=>$('dlg').close();
 document.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.plus);if(/\d$/.test(i.value))i.value+='+';i.focus();i.setSelectionRange(i.value.length,i.value.length)});
-$('a').oninput=form;$('c').onchange=()=>{touched=true;form();if(!$('ncl').hidden)$('nc').focus()};
+// al secondo decimale digitato si passa al campo dopo; cancellando o correggendo a metà numero no
+$('a').oninput=ev=>{form();const i=$('a'),v=i.value;if(ev.inputType==='insertText'&&i.selectionStart===v.length&&(isEn()?/\d[.,]\d\d$/:/\d,\d\d$/).test(v)&&cents(v)>0){at0='a';nxt()}};$('c').onchange=()=>{touched=true;form();if(!$('ncl').hidden)$('nc').focus()};
 $('n').oninput=()=>{if(touched||kind==='in')return;const k=$('n').value.trim().toLowerCase(),e=k&&[...db.exp].reverse().find(x=>x.n.trim().toLowerCase()===k);if(e&&!db.off.includes(e.c)){$('c').value=e.c;form()}};
 $('f').onsubmit=ev=>{ev.preventDefault();const a=cents($('a').value),bad=(m,i)=>{$('err').textContent=m;$('err').hidden=false;$(i).focus()};
  if(!(a>0))return bad(_t('Scrivi un importo valido, per esempio 12,50.'),'a');if(!okDate($('d').value))return bad(_t('Scegli una data valida.'),'d');
@@ -710,8 +705,8 @@ $('mese').onclick=()=>{$('pi').textContent=tab==='a'?_t('Ultimo dei 12 mesi'):_t
 $('pnow').onclick=()=>setP(today().slice(5,7),today().slice(0,4));$('pno').onclick=()=>$('dlp').close();
 $('pgo').onclick=()=>{const m=$('wm').children[at($('wm'))].dataset.v,y=$('wy').children[at($('wy'))].dataset.v;if(tab==='d')fm=m;ym=y+'-'+(m||ym.slice(5));am='';$('dlp').close();render();showSel()};
 const step=k=>{ym=shift(ym,tab==='d'?k*12:k);am='';render();showSel()};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-$('va').onclick=ev=>{const p=ev.target.closest('[data-pc]');if(p){pc=p.dataset.pc;render();showSel();[...document.querySelectorAll('[data-pc]')].find(x=>x.dataset.pc===pc)?.focus({preventScroll:true});return}const b=ev.target.closest('[data-m]');if(!b)return;const box=b.closest('#g1,#g2,#mini'),n=[...box.querySelectorAll('[data-m]')].indexOf(b);am=win()[+b.dataset.m];render();showSel();box.querySelectorAll('[data-m]')[n]?.focus({preventScroll:true})};
-const detail=c=>{fm=ym.slice(5);fcat=c;$('qs').value=c&&c!==OUTS&&c!==INS?'a':'d';$('q').value='';goTab('d')};$('top').onclick=$('cats').onclick=ev=>{const b=ev.target.closest('[data-c]');if(b)detail(b.dataset.c)};$('seeall').onclick=()=>detail(OUTS);
+$('va').onclick=ev=>{const b=ev.target.closest('[data-m]');if(!b)return;const box=b.closest('#g1,#g2,#mini'),n=[...box.querySelectorAll('[data-m]')].indexOf(b);am=win()[+b.dataset.m];render();showSel();box.querySelectorAll('[data-m]')[n]?.focus({preventScroll:true})};
+const detail=c=>{fm=ym.slice(5);fcat=c;$('qs').value=c&&c!==OUTS&&c!==INS?'a':'d';$('q').value='';goTab('d')};$('tx0').onclick=()=>{pick='';drawM()};$('top').onclick=$('cats').onclick=ev=>{const x=ev.target.closest('[data-e]');if(x){const e=byId(x.dataset.e);return db.started&&e?open(e):toast(_t('È una voce di esempio'))}const b=ev.target.closest('[data-c]');if(!b)return;if(ev.currentTarget.id==='top'){pick=b.dataset.c;drawM();$('tx0').focus({preventScroll:true})}else detail(b.dataset.c)};$('seeall').onclick=()=>detail(OUTS);
 $('q').oninput=$('qs').onchange=drawD;$('qm').onchange=()=>{fm=$('qm').value;drawD()};$('qc').onchange=()=>{fcat=$('qc').value;drawD()};
 $('zero').onclick=()=>{db.started=true;save()};$('imp0').onclick=()=>$('file').click();
 $('cf').onsubmit=ev=>{ev.preventDefault();const n=$('cn').value.trim();if(!n)return $('cn').focus();const had=db.cats.length,c=addCat(n);$('cn').value='';save();toast(db.cats.length>had?_L`Aggiunta: ${cn(c)}`:_L`"${cn(c)}" c'è già`)};
