@@ -2,7 +2,7 @@
 // Con la rete prova sempre a prendere la versione più recente; i dati delle spese non passano di qui.
 const CACHE = 'le-mie-spese-1', PAGINA = './', FILE = [PAGINA, 'apple-touch-icon.png'];
 // si conserva solo il manuale che l'app chiede, quello della lingua in uso
-const MANUALI = ['it', 'en', 'fr', 'de', 'es'].map(l => `manuale-${l}.pdf`);
+const MANUALI = ['it', 'en', 'fr', 'de', 'es'].map(l => `manuale-${l}.json`);
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILE.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
@@ -11,6 +11,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
     .then(k => Promise.all(k.filter(x => x.startsWith('le-mie-spese-') && x !== CACHE).map(x => caches.delete(x))))
+    .then(async () => { const c = await caches.open(CACHE); for (const r of await c.keys()) if (r.url.endsWith('.pdf')) await c.delete(r); })
     .then(() => self.clients.claim()));
 });
 
@@ -38,6 +39,12 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.match(resto).then(c => c || fetch(r)));
     e.waitUntil(aggiorna(resto).catch(() => {}));
   } else if (MANUALI.includes(resto)) {
-    e.respondWith(aggiorna(resto).catch(async () => (await caches.match(resto)) || Response.error()));
+    const rete = aggiorna(resto);
+    e.waitUntil(rete.catch(() => {}));
+    e.respondWith((async () => {
+      const copia = await caches.match(resto);
+      if (!copia) return rete;
+      return Promise.race([rete.then(x => x.ok ? x : copia, () => copia), new Promise(f => setTimeout(f, 3000, copia.clone()))]);
+    })());
   }
 });
