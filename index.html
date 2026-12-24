@@ -828,8 +828,9 @@ roll=(w,i)=>w.scrollTo({top:Math.max(0,Math.min(w.children.length-1,i))*44,behav
 const setP=(m,y)=>{const now=+today().slice(0,4),ys=[now-5,now+5,+y,...rows().map(e=>+e.d.slice(0,4))],a=Math.min(...ys),b=Math.max(...ys);
  wheel('wm',[...(tab==='d'?[['',_t('Tutto l\'anno')]]:[]),...M.map((t,i)=>[p2(i+1),cap(t)])],m);wheel('wy',Array.from({length:b-a+1},(_,i)=>[String(a+i),a+i]),y)};
 $('mese').onclick=()=>{$('pi').textContent=tab==='a'?_t('Ultimo dei 12 mesi'):_t('Scegli mese e anno');$('dlp').showModal();setP(tab==='d'?fm:ym.slice(5),ym.slice(0,4));$('wm').focus()};
-$('pnow').onclick=()=>setP(today().slice(5,7),today().slice(0,4));$('pno').onclick=()=>$('dlp').close();
-$('pgo').onclick=()=>{const m=$('wm').children[at($('wm'))].dataset.v,y=$('wy').children[at($('wy'))].dataset.v;const n=y+'-'+(m||ym.slice(5)),dir=n>ym?1:-1,f=()=>{if(tab==='d')fm=m;ym=n;am='';render();showSel()};$('dlp').close();n!==ym&&tab==='m'?push(dir,f):f()};
+$('pnow').onclick=()=>goP(today().slice(5,7),today().slice(0,4));$('pno').onclick=()=>$('dlp').close();
+const goP=(m,y)=>{const n=y+'-'+(m||ym.slice(5)),dir=n>ym?1:-1,f=()=>{if(tab==='d')fm=m;ym=n;am='';render();showSel()};$('dlp').close();n!==ym&&tab==='m'?push(dir,f):f()};
+$('pgo').onclick=()=>goP($('wm').children[at($('wm'))].dataset.v,$('wy').children[at($('wy'))].dataset.v);
 // cambio mese: la pagina di prima esce da un lato mentre quella nuova entra dall'altro, un pezzo dopo l'altro
 const PG=()=>[document.querySelector('.mv h1'),$('hm'),$('km'),$('vm')],
 push=(dir,change,x0=0)=>{document.querySelectorAll('.gh').forEach(e=>e.remove());if(tab!=='m'||calm.matches){change();return}
