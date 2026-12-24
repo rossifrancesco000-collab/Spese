@@ -180,7 +180,9 @@ dialog form{display:grid;gap:14px}dialog label{font-weight:600;font-size:15px}.s
 </style>
 <dialog id="dlp" aria-labelledby="pi"><h2 id="pi" style="margin:0">Scegli mese e anno</h2><div class="wh"><div id="wm" role="listbox" aria-label="Mese" tabindex="0"></div><div id="wy" role="listbox" aria-label="Anno" tabindex="0"></div></div>
 <div class="b" style="margin:0"><button class="p" id="pgo" style="flex:1">Vai</button><button id="pnow">Oggi</button><button id="pno">Annulla</button></div></dialog>
-<dialog id="dlc" aria-labelledby="ci"><form id="fc2"><h2 id="ci" style="margin:0"></h2><p id="cx" style="margin:0"></p><label>Sposta le spese in<select id="cm2"></select></label><div class="b" style="margin:0"><button class="p" style="flex:1">Sposta ed elimina</button><button type="button" id="cno">Annulla</button></div><p class="m" style="margin:0">Se vuoi solo non vederla più tra le scelte, annulla e disattivala: le spese passate restano dove sono.</p></form></dialog>
+<dialog id="dlc" aria-labelledby="ci"><form id="fc2"><h2 id="ci" style="margin:0"></h2><p id="cx" style="margin:0"></p>
+<div><button type="button" class="p" id="cky" style="width:100%;min-height:50px;border-radius:25px">Conserva spese e grafici</button><p class="m" style="margin:6px 0 0">Non compare più tra le scelte, ma lo storico resta com'è. Puoi riattivarla quando vuoi.</p></div>
+<div style="border-top:1px solid var(--rule);padding-top:14px"><label>Oppure sposta le spese in<select id="cm2"></select></label><div class="b" style="margin:10px 0 0"><button style="flex:1">Sposta ed elimina</button><button type="button" id="cno">Annulla</button></div><p class="m" style="margin:6px 0 0">I suoi grafici passati si uniscono a quelli della categoria scelta.</p></div></form></dialog>
 <dialog id="din" aria-labelledby="dit"><form id="df" novalidate><h2 id="dit" style="margin:0"></h2>
 <label>Nome<input id="fn" maxlength="60" autocomplete="off" placeholder="Per esempio, ETF mondo"></label><label>Tipo di investimento<select id="ft2"></select></label>
 <label>Come versi<select id="fm2"><option value="once">Solo cifra iniziale</option><option value="monthly">Solo cifra mensile</option><option value="both">Cifra iniziale e cifra mensile</option></select></label>
@@ -199,7 +201,16 @@ dialog form{display:grid;gap:14px}dialog label{font-weight:600;font-size:15px}.s
 <script>
 {
 // ----- lingua: i testi sono scritti in italiano, EN contiene la traduzione
-const EN={"Cosa vuoi modificare?":"What do you want to change?",
+const EN={"Conserva spese e grafici":"Keep expenses and charts",
+"Non compare più tra le scelte, ma lo storico resta com'è. Puoi riattivarla quando vuoi.":"It no longer appears among the choices, but its history stays as it is. You can turn it back on whenever you like.",
+"Oppure sposta le spese in":"Or move the expenses to",
+"I suoi grafici passati si uniscono a quelli della categoria scelta.":"Its past charts are merged with those of the chosen category.",
+"Contiene {0} {1}.":"It contains {0} {1}.",
+"{0}: tolta dalle scelte, storico conservato":"{0}: removed from the choices, history kept",
+"Fondo azionario":"Equity fund",
+"Fondo obbligazionario":"Bond fund",
+"Piano d'accumulo":"Savings plan",
+"Cosa vuoi modificare?":"What do you want to change?",
 "Eliminare questa spesa?":"Delete this expense?",
 "Eliminare questa entrata?":"Delete this income?",
 "Ricorrenza":"Recurrence",
@@ -322,9 +333,7 @@ const EN={"Cosa vuoi modificare?":"What do you want to change?",
 "Scegli mese e anno":"Choose month and year",
 "Vai":"Go",
 "Oggi":"Today",
-"Sposta le spese in":"Move the expenses to",
 "Sposta ed elimina":"Move and delete",
-"Se vuoi solo non vederla più tra le scelte, annulla e disattivala: le spese passate restano dove sono.":"If you only want to stop seeing it among the choices, cancel and turn it off: past expenses stay where they are.",
 "Nome":"Name",
 "Tipo di investimento":"Type of investment",
 "Come versi":"How you pay in",
@@ -446,7 +455,6 @@ const EN={"Cosa vuoi modificare?":"What do you want to change?",
 "Il nome non può essere vuoto":"The name can't be empty",
 "Eliminata: {0}":"Deleted: {0}",
 "Eliminare {0}?":"Delete {0}?",
-"Contiene {0} {1}. Scegli dove spostarle prima di eliminarla.":"It contains {0} {1}. Choose where to move them before deleting it.",
 "spesa":"expense",
 "spese":"expenses",
 "Colori originali ripristinati":"Original colours restored",
@@ -674,13 +682,13 @@ const drawA=()=>{const K=win();if(!K.includes(am))am=ym;const mi=K.indexOf(am),S
  $('par').hidden=$('pax').hidden=!L;
  $('par').innerHTML=`<div class="bs ch" style="${gc}">${[0,20,40,60,80,100].map(t=>`<u class="${t?'':'z'}" style="bottom:${t}%"><span>${t}%</span></u>`).join('')}${P.map(([c,a],i)=>`<div role="img" aria-label="${esc(cn(c))}: ${eur(a)}, ${pct(a/T)}, ${_t(_t('cumulata'))} ${pct(cum[i]/100)}"><i style="height:max(2px,${a/top*100}%)"></i></div>`).join('')}</div><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${cum.map((c,i)=>`${(i+.5)/L*100},${100-c}`).join(' ')}" fill="none" stroke="var(--pl)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div class="ov">${P.map(([,a],i)=>`<b style="left:${(i+.5)/L*100}%;bottom:${cum[i]}%"></b><span style="left:${(i+.5)/L*100}%;bottom:calc(${a/top*100}% + 3px)">${eu0(a)}</span>`).join('')}</div>`;
  $('pax').style=gc;$('pax').innerHTML=P.map(([c])=>`<span>${esc(cn(c))}</span>`).join('');
- const all=order([...(db.started?live():BASE),...yr.map(e=>e.c)]),G=all.map(c=>{const v=S.map(x=>sum(x.l.filter(e=>e.c===c)));return[c,v,v.reduce((a,b)=>a+b,0)]});
+ const all=catsOf(yr),G=all.map(c=>{const v=S.map(x=>sum(x.l.filter(e=>e.c===c)));return[c,v,v.reduce((a,b)=>a+b,0)]});
  $('mini').innerHTML=G.map(([c,v,a])=>`<div><div class="hd"><h3>${esc(cn(c))}</h3><b class="n" style="font-weight:600">${eur(a)}</b></div><div class="m">${a?`${nm}: ${eur(v[mi])}`:_t('Nessuna spesa in questi 12 mesi')}</div>${bars([{v}],i=>eur(v[i]))}</div>`).join('');
  const GG=G,ht=heat(GG.map(g=>g[2])),hs=heat(col('sav'),1),two=K[0].slice(0,4)!==ym.slice(0,4),cl=i=>i===mi?' class="sel"':'',c0=x=>x?eu0(x):'–',line=(n,v,t,f=c0,h=()=>'')=>`<tr><th scope="row">${n}</th>${v.map((x,i)=>`<td${cl(i)} style="${h(x)}">${f(x)}</td>`).join('')}<td>${f(t)}</td></tr>`;
  $('tab').innerHTML=`<table><thead><tr><th>${_t("Categoria")}</th>${K.map((m,i)=>`<th${cl(i)}>${cap(M[+m.slice(5)-1].slice(0,3))}${two?' '+m.slice(2,4):''}</th>`).join('')}<th>${_t("Totale")}</th></tr></thead><tbody>${GG.map(([c,r,a])=>`<tr><th scope="row">${esc(cn(c))}</th>${r.map((x,i)=>`<td${cl(i)}>${c0(x)}</td>`).join('')}<td style="${ht(a)}">${c0(a)}</td></tr>`).join('')}</tbody><tfoot>${line(_t('Uscite'),col('out'),tot('out'))+line(_t('Entrate'),col('inc'),tot('inc'))+line(_t('Risparmi'),col('sav'),tot('sav'),c0,hs)+line(_t('Tasso di risparmio'),col('rate'),avg(col('rate')),x=>x?Math.round(x*100)+'%':'–')}</tfoot></table>`};
 let fm='',fcat='';
 const INS='§in',OUTS='§out';
-const drawD=()=>{const y=ym.slice(0,4),q=$('q').value.trim().toLowerCase(),yr=rows().filter(e=>e.d.startsWith(y+'-')),cats=order([...(db.started?live():BASE),...yr.map(e=>e.c)]);if(fcat&&fcat!==INS&&fcat!==OUTS&&!cats.includes(fcat))fcat='';const cc=e=>e.inn?_t('Entrata'):cn(e.c),ay=[...yr,...src().ent.filter(e=>e.d.startsWith(y+'-')).map(e=>({...e,inn:1}))];
+const drawD=()=>{const y=ym.slice(0,4),q=$('q').value.trim().toLowerCase(),yr=rows().filter(e=>e.d.startsWith(y+'-')),cats=catsOf(yr);if(fcat&&fcat!==INS&&fcat!==OUTS&&!cats.includes(fcat))fcat='';const cc=e=>e.inn?_t('Entrata'):cn(e.c),ay=[...yr,...src().ent.filter(e=>e.d.startsWith(y+'-')).map(e=>({...e,inn:1}))];
  $('qm').innerHTML=`<option value="">${_t("Tutto l'anno")}</option>`+M.map((m,i)=>`<option value="${p2(i+1)}"${fm===p2(i+1)?' selected':''}>${cap(m)}</option>`).join('');
  $('qc').innerHTML=[['','Spese ed entrate'],[OUTS,'Solo spese'],[INS,'Solo entrate']].map(([v,t])=>`<option value="${v}"${v===fcat?' selected':''}>${_t(t)}</option>`).join('')+cats.map(c=>`<option value="${esc(c)}"${c===fcat?' selected':''}>${esc(cn(c))}</option>`).join('');
  const o=$('qs').value,ds=(a,b)=>a.d<b.d?1:a.d>b.d?-1:0,l=ay.filter(e=>(!fm||e.d.slice(5,7)===fm)&&(!fcat||(fcat===INS?e.inn:fcat===OUTS?!e.inn:e.c===fcat))&&(!q||(e.n+' '+(e.c||'')+' '+cc(e)).toLowerCase().includes(q))).sort(o==='a'?(a,b)=>b.a-a.a:o==='b'?(a,b)=>a.a-b.a:o==='o'?(a,b)=>-ds(a,b):o==='c'?(a,b)=>cc(a).localeCompare(cc(b))||ds(a,b):ds);
@@ -726,6 +734,7 @@ const morph=f=>{document.querySelectorAll('.gh').forEach(e=>e.remove());const bo
  document.querySelectorAll('#don path').forEach(p=>{const o=old.get(p.dataset.p);if(o)p.animate([{opacity:o[0],transform:o[1]},{}],{duration:530,easing:'ease-out'})});
  [...document.querySelectorAll('#tt,#top li,#delta div')].forEach((e,i)=>go1(e,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:530,delay:Math.min(i,9)*42}));go1($('tot').parentNode,[{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:460})};
 const toast=(s,u,lab='Annulla')=>{$('tx').textContent=s;$('undo').textContent=_t(lab);undoFn=u||null;$('undo').hidden=!u;$('toast').hidden=false;go1($('toast'),[{opacity:0,transform:'translateY(16px) scale(.96)'},{opacity:1,transform:'none'}],{duration:500});clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,u?9000:4500)};
+const catsOf=l=>{const h=new Set(l.map(e=>e.c));return order([...(db.started?db.cats.filter(c=>!db.off.includes(c)||h.has(c)):BASE),...h])};
 const live=()=>db.cats.filter(c=>!db.off.includes(c));
 const opts=v=>{const l=live();if(v&&!l.includes(v)&&edit)l.push(v);if(!l.includes(v))v=l[0]||'';$('c').innerHTML=l.map(c=>`<option value="${esc(c)}">${esc(cn(c))}</option>`).join('')+`<option value="">${_t("+ Nuova categoria")}</option>`;$('c').value=v;form()};
 let kind='out';const form=()=>{const inn=kind==='in';$('cl0').hidden=inn;$('ncl').hidden=inn||$('c').value!=='';document.querySelectorAll('#kd button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));$('rcw').hidden=inn;drawR();$('n').placeholder=_t(inn?'Facoltativa':'Obbligatoria');flds();$('ft').textContent=_t(edit?(inn?'Modifica entrata':'Modifica spesa'):inn?'Nuova entrata':'Nuova spesa');
@@ -848,7 +857,8 @@ $('cl').onchange=ev=>{const t=ev.target,k=t.dataset.o,o=t.dataset.r;
  const sw=c=>c===o?s:c;db.col[s]=colIdx(o);delete db.col[o];db.cats=db.cats.map(sw);db.off=db.off.map(sw);[...db.exp,...db.rec].forEach(e=>{e.c=sw(e.c)});fcat=sw(fcat);save()};
 let gone='';const drop=(c,to)=>{const u=keep();if(to)[...db.exp,...db.rec].forEach(e=>{if(e.c===c)e.c=to});db.cats=db.cats.filter(x=>x!==c);db.off=db.off.filter(x=>x!==c);delete db.col[c];save();toast(_L`Eliminata: ${cn(c)}`,u)};
 $('cl').onclick=ev=>{const c=ev.target.dataset.x;if(c==null)return;const rest=db.cats.filter(x=>x!==c),n=[...db.exp,...db.rec].filter(e=>e.c===c).length;if(!rest.some(x=>!db.off.includes(x)))return toast(_t('Deve restare almeno una categoria'));if(!n)return drop(c);
- gone=c;$('ci').textContent=_L`Eliminare ${cn(c)}?`;$('cx').textContent=_L`Contiene ${n} ${n===1?_t('spesa'):_t('spese')}. Scegli dove spostarle prima di eliminarla.`;$('cm2').innerHTML=rest.map(x=>`<option value="${esc(x)}">${esc(cn(x))}</option>`).join('');if(rest.includes('Varie'))$('cm2').value='Varie';$('dlc').showModal()};
+ gone=c;$('ci').textContent=_L`Eliminare ${cn(c)}?`;$('cx').textContent=_L`Contiene ${n} ${n===1?_t('spesa'):_t('spese')}.`;$('cm2').innerHTML=rest.map(x=>`<option value="${esc(x)}">${esc(cn(x))}</option>`).join('');if(rest.includes('Varie'))$('cm2').value='Varie';$('dlc').showModal()};
+$('cky').onclick=()=>{const u=keep();if(!db.off.includes(gone))db.off.push(gone);$('dlc').close();save();toast(_L`${cn(gone)}: tolta dalle scelte, storico conservato`,u)};
 $('fc2').onsubmit=ev=>{ev.preventDefault();$('dlc').close();drop(gone,$('cm2').value)};$('cno').onclick=()=>$('dlc').close();
 [['sb','kb','bg'],['sh','kh','hd']].forEach(([w,k,p])=>{$(w).onclick=ev=>{const c=ev.target.dataset.k;if(c==null)return;db.ui[p]=c;save();$(w).querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};$(k).oninput=()=>theme({...db.ui,[p]:$(k).value});$(k).onchange=()=>{db.ui[p]=$(k).value;save()}});
 $('kr').onclick=()=>{const u=keep();db.ui={bg:'',hd:''};save();toast(_t('Colori originali ripristinati'),u)};
@@ -907,7 +917,7 @@ const xl=async buf=>{const get=await unzip(buf),T=(n,t)=>[...n.getElementsByTagN
 $('file').onchange=async()=>{const f=$('file').files[0];$('file').disabled=true;try{if(f){const b=await f.arrayBuffer(),h=new Uint8Array(b);if(h[0]===80&&h[1]===75){toast(_t('Leggo il file…'));const r=await xl(b);merge(r.o,r.bad?_L` ${r.bad} voci incomplete saltate.`:'')}else restore(new TextDecoder().decode(b))}}catch(e){toast(e===1?_t('Nel file non trovo le righe Data, Importo e Categoria'):_t('Non riesco a leggere questo file'))}$('file').disabled=false;$('file').value=''};
 addEventListener('storage',e=>{if(e.key===KEY){const was=db.inv?.data.ct;load();if(db.inv?.data.ct!==was)lock();render()}});
 // ===== Investimenti: dati cifrati con AES-GCM. La chiave è casuale, protetta dal codice e, se attivato, da Face ID o impronta (WebAuthn PRF)
-const TY=['ETF','Azioni','Fondo comune','Obbligazioni','Titoli di Stato','Fondo pensione','Conto deposito','Buoni postali','Polizza','Criptovalute','Oro e materie prime','Immobili','Altro'];
+const TY=['ETF','Azioni','Fondo comune','Fondo azionario','Fondo obbligazionario','Piano d\'accumulo','Obbligazioni','Titoli di Stato','Fondo pensione','Conto deposito','Buoni postali','Polizza','Criptovalute','Oro e materie prime','Immobili','Altro'];
 let IK=null,RAW=null,INV=[],fails=0,waitTo=0,hideAt=0,iq=Promise.resolve(),isel=null;
 const rnd=n=>crypto.getRandomValues(new Uint8Array(n)),b64=b=>{let t='';for(const x of new Uint8Array(b))t+=String.fromCharCode(x);return btoa(t)},un64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),
 aes=k=>crypto.subtle.importKey('raw',k,'AES-GCM',false,['encrypt','decrypt']),enc=async(k,b)=>{const iv=rnd(12);return{iv:b64(iv),ct:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,b))}},dec=async(k,o)=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(o.iv)},k,un64(o.ct))),
@@ -969,7 +979,7 @@ const drawI=()=>{const has=!!db.inv,on=!!IK,can=!!crypto.subtle;$('lk').hidden=o
  $('q2').innerHTML=grid(b,eu0)+band+P.map((p,i)=>p.ret?`<i style="left:${(i+.12)/n*100}%;width:${76/n}%;bottom:${b.y(Math.min(p.ret,0))}%;height:max(2px,${Math.abs(b.y(p.ret)-b.y(0))}%);background:var(--${p.ret<0?'out':'in'})"></i>`:'').join('');axis('x2',K);
  [['q1',_L`${full(z.k)}: valore ${eur(z.val)}, versato ${eur(z.paid)}`],['q2',_L`${full(z.k)}: rendimento ${sg(z.ret)}`]].forEach(([q,t],i)=>{const o=$(q);o.ariaLabel=i?_t('Rendimento mese per mese'):_t('Valore e versamenti');o.ariaValueMin=1;o.ariaValueMax=n;o.ariaValueNow=si+1;o.ariaValueText=t;
   o.onclick=ev=>{const c=o.getBoundingClientRect();isel=K[Math.max(0,Math.min(n-1,Math.floor((ev.clientX-c.left)/c.width*n)))];keepD(drawI)};o.onkeydown=ev=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[ev.key];if(d){ev.preventDefault();isel=K[Math.max(0,Math.min(n-1,si+d))];keepD(drawI)}}});
- const T=new Map;L.forEach(c=>T.set(c.v.type,(T.get(c.v.type)||0)+last(c).val));const tl=[...T].filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]),tt=tl.reduce((x,y)=>x+y[1],0),bg=bgNow(),tc=t=>fit(PAL[[0,1,5,8,10,9,3,11,2,6,12,7,4][Math.max(0,TY.indexOf(t))]],bg,inkOn(bg)==='#ffffff'?2.2:1.5);let at=0;$('its').hidden=!tt;
+ const T=new Map;L.forEach(c=>T.set(c.v.type,(T.get(c.v.type)||0)+last(c).val));const tl=[...T].filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]),tt=tl.reduce((x,y)=>x+y[1],0),bg=bgNow(),tc=t=>fit(PAL[[0,1,5,13,14,15,8,10,9,3,11,2,6,12,7,4][Math.max(0,TY.indexOf(t))]],bg,inkOn(bg)==='#ffffff'?2.2:1.5);let at=0;$('its').hidden=!tt;
  $('ty').innerHTML=`<svg viewBox="0 0 200 200" aria-hidden="true">${tl.map(([t,x])=>{const q=x/tt,o=`<path d="${slice(at,at+q)}" fill="${tc(t)}"/>`;at+=q;return o}).join('')}</svg><ul>${tl.map(([t,x])=>`<li><i style="background:${tc(t)}"></i><b style="font-weight:600">${esc(_t(t))}</b><span class="n">${eur(x)} <span class="m">${pct(x/tt)}</span></span></li>`).join('')}</ul>`};
 // ridisegna lasciando aperte le tabelle dei mesi
 const keepD=f=>{const o=[...document.querySelectorAll('#il details[open]')].map(d=>d.dataset.d);f();document.querySelectorAll('#il details').forEach(d=>{if(o.includes(d.dataset.d))d.open=true})};
@@ -977,6 +987,7 @@ $('iw').onchange=$('ip').onchange=()=>{isel=null;keepD(drawI)};
 // ----- investimento
 let ie=null;const fshow=()=>{const m=$('fm2').value;$('g1a').hidden=m==='monthly';$('g2a').hidden=$('g3a').hidden=m==='once'};
 const invDlg=v=>{ie=v?v.id:null;$('dit').textContent=v?_t('Modifica investimento'):_t('Nuovo investimento');$('ft2').innerHTML=TY.map(t=>`<option value="${t}">${_t(t)}</option>`).join('');$('fn').value=v?.name||'';$('ft2').value=v?.type||TY[0];$('fm2').value=v?.mode||'once';$('fs').value=v?.start||nowM();$('fa').value=v?.init?money(v.init):'';$('fp').value=v?.monthly?money(v.monthly):'';$('ff').value=v?.from||'';$('fe2').value=v?.end||'';$('fd').hidden=!v;$('fr').hidden=true;fshow();$('din').showModal()};
+$('ft2').onchange=()=>{if(!ie&&$('ft2').value==='Piano d\'accumulo'&&$('fm2').value==='once'){$('fm2').value='monthly';$('fm2').onchange()}};
 $('fm2').onchange=()=>{fshow();if($('fm2').value!=='once'&&!$('ff').value&&okM($('fs').value))$('ff').value=$('fm2').value==='both'?shift($('fs').value,1):$('fs').value};
 $('ia0').onclick=()=>invDlg();
 $('df').onsubmit=ev=>{ev.preventDefault();const bad=(t,i)=>{$('fr').textContent=t;$('fr').hidden=false;$(i).focus()},mode=$('fm2').value,n=$('fn').value.trim(),s=$('fs').value,a=mode==='monthly'?0:cents($('fa').value),m=mode==='once'?0:cents($('fp').value),f=mode==='once'?'':$('ff').value||s,e=$('fe2').value;
