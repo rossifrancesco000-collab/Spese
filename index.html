@@ -51,8 +51,8 @@ h1{margin:0}#mese{background:none;padding:0;font-size:clamp(24px,7.2vw,30px);whi
 <div><div class="tl"><b style="font-weight:600" id="tt"></b><button id="tx0" aria-label="Torna alle categorie più costose" title="Torna alle categorie più costose" hidden>×</button></div><ol id="top"></ol><div id="delta"></div></div></div>
 <div class="k" id="km"></div><div id="ha"></div>
 </div></header>
-<div class="note" id="demo" hidden><div class="w"><span>Questi sono dati di esempio. Spariscono quando importi il tuo file o aggiungi la prima spesa.</span><div class="b"><button id="imp0" class="p">Importa il tuo Excel</button><button id="zero">Inizia da zero</button></div></div></div>
-<div class="note" id="nosave" role="alert" hidden><div class="w"><span><b>Attenzione:</b> qui il salvataggio non è disponibile. I dati andranno persi alla chiusura, a meno che tu non copi un backup.</span></div></div>
+<div class="note" id="demo" hidden><div class="w"><span>Questi sono dati di esempio. Per iniziare, carica un file Excel esportato dall'app o un backup, oppure parti da zero e aggiungi la prima spesa.</span><div class="b"><button id="imp0" class="p">Carica Excel o backup</button><button id="zero">Inizia da zero</button></div></div></div>
+<div class="note" id="nosave" role="alert" hidden><div class="w"><span><b>Attenzione:</b> qui il salvataggio non è disponibile. I dati andranno persi alla chiusura, a meno che tu non scarichi un backup.</span></div></div>
 
 <main class="w">
 <style>
@@ -129,7 +129,7 @@ details{interpolate-size:allow-keywords}details::details-content{height:0;overfl
 <div id="vs"><section><h2>Lingua</h2><div class="b" id="lng" role="group" aria-label="Lingua"><button data-l="it" lang="it">Italiano</button><button data-l="en" lang="en">English</button><button data-l="fr" lang="fr">Français</button><button data-l="de" lang="de">Deutsch</button><button data-l="es" lang="es">Español</button></div></section><section><h2>Colori</h2><h3 id="hb">Sfondo</h3><div class="sw" id="sb" role="group" aria-labelledby="hb"></div><label class="cu m"><input type="color" id="kb">Scegli un altro colore</label>
 <h3 id="hh">Colore principale</h3><div class="sw" id="sh" role="group" aria-labelledby="hh"></div><label class="cu m"><input type="color" id="kh">Scegli un altro colore</label>
 <p class="m">Testi e grafici si adattano da soli per restare leggibili.</p><button id="kr">Torna ai colori originali</button></section>
-<section id="sx"><h2>Esporta le spese</h2><p class="m" style="margin:0 0 12px">Crea un file Excel con data, importo, categoria e descrizione.</p>
+<section id="sx"><h2>Esporta spese ed entrate</h2><p class="m" style="margin:0 0 12px">Crea un file Excel con due fogli, uno per le spese e uno per le entrate. Gli investimenti sono solo nel backup.</p>
 <div class="rg"><label>Dal<input type="date" id="xa"></label><label>Al<input type="date" id="xb"></label></div>
 <div class="b"><button data-r="m">Questo mese</button><button data-r="y">Quest'anno</button><button data-r="12">Ultimi 12 mesi</button><button data-r="all">Tutte</button></div>
 <p id="xc" aria-live="polite"></p><button id="xgo" class="p">Esporta in Excel</button></section>
@@ -137,11 +137,11 @@ details{interpolate-size:allow-keywords}details::details-content{height:0;overfl
 <section><h2>Categorie</h2><p class="m" style="margin:0 0 12px">Attiva quelle da proporre quando inserisci una spesa. Tocca un nome per cambiarlo: si aggiorna in tutte le spese.</p>
 <form class="b" id="cf" style="flex-wrap:nowrap"><input id="cn" maxlength="30" placeholder="Nuova categoria" aria-label="Nuova categoria"><button class="p" style="flex:none">Aggiungi</button></form><div id="cl"></div></section>
 <section id="ofs" hidden><h2>Uso offline</h2><p id="oft" style="margin:0" aria-live="polite"></p></section>
-<section><h2>Dati e backup</h2><p>I dati sono salvati solo in questo browser, su questo dispositivo. Fai un backup ogni tanto: serve anche per spostarli altrove, e comprende entrate, categorie e colori.</p>
-<div class="b"><button id="copy" class="p">Copia backup</button><button id="dl">Scarica backup</button></div>
-<label>Importa un file Excel delle spese o un backup<input id="file" type="file" accept=".xlsx,.json,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
-<p class="m">Le spese già presenti non vengono duplicate.</p>
-<label>Oppure incolla qui un backup<textarea id="paste" rows="3"></textarea></label><div class="b"><button id="imp">Ripristina dal testo</button></div></section>
+<section id="sdb"><h2>Dati e backup</h2><p>I dati sono salvati solo in questo browser, su questo dispositivo. Fai un backup ogni tanto: serve anche per spostarli altrove. Comprende spese, entrate, categorie, colori e investimenti.</p>
+<div class="b"><button id="dl" class="p">Scarica backup</button></div>
+<label>Carica un file Excel esportato dall'app o un backup<input id="file" type="file" accept=".xlsx,.json,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+<p class="m">Le voci già presenti non vengono duplicate.</p>
+</section>
 <section id="man"><h2>Manuale dell'app</h2><p>Guida illustrata, con immagini e frecce. Si legge qui, senza scaricare nulla.</p><div class="b"><button id="mano">Apri il manuale</button></div></section></div>
 </main>
 
@@ -199,6 +199,7 @@ html:is(:lang(fr),:lang(de)) .pl svg{display:none}html:is(:lang(fr),:lang(es)) #
 #dma header{padding:20px 16px 10px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--rule);background:none}#dma header button{padding:8px 14px;min-height:44px;font-size:16px}#mac{flex:1;text-align:center}#mat{margin:0 0 14px;font-size:26px;line-height:1.15;text-wrap:balance;outline:none}
 #mas{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:16px 20px calc(24px + var(--sb))}#mal button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:8px 0;border-top:1px solid var(--rule);cursor:pointer;font-size:17px}#mal button::after{content:"›";color:var(--mute);font-size:22px;line-height:1}#mal button:focus-visible{outline:3px solid var(--acc)}#maf{display:flex;justify-content:space-between;gap:10px;margin-top:20px}@media(min-width:700px){#dma{margin:auto;height:min(860px,calc(100dvh - 40px));border-radius:34px}}</style>
 <dialog id="dma" aria-labelledby="mat"><header><button type="button" id="mab" hidden><span aria-hidden="true">‹ </span><span>Indice</span></button><span class="m n" id="mac"></span><button type="button" data-x0>Chiudi</button></header><div id="mas"><h2 id="mat" tabindex="-1" autofocus></h2><div id="mal"></div><div id="mah"></div><div id="maf"><button type="button" id="map">Precedente</button><button type="button" id="man2" class="p">Successivo</button></div></div></dialog>
+<dialog id="dwe" aria-labelledby="dwet"><h2 id="dwet" tabindex="-1" autofocus style="margin:0 0 4px;outline:none">Benvenuto in Le mie spese</h2><p style="margin:0 0 14px;font-weight:600">Come vuoi iniziare?</p><div style="display:grid;gap:10px"><button type="button" id="dwz" class="p">Inizia da zero</button><button type="button" id="dwf">Carica Excel o backup</button><p class="err" id="dwr" role="alert" hidden></p><p class="m" style="margin:0 4px">Se hai già usato l'app, carica un file Excel esportato da qui, con spese ed entrate, oppure un backup, che comprende anche gli investimenti.</p><button type="button" data-x0 style="background:none;color:var(--acc)">Guarda prima gli esempi</button></div></dialog>
 <dialog id="dlu" aria-labelledby="dlut"><h2 id="dlut">Eliminare questo aggiornamento?</h2><p id="dlup" style="margin:0 0 8px"></p><p class="m" id="dluq" style="margin:0 0 14px"></p><div class="b" style="margin:0"><button type="button" id="dluy" style="flex:1;background:#d92d2a;color:#fff;font-weight:600">Elimina</button><button type="button" data-x0>Annulla</button></div></dialog>
 <dialog id="dir" aria-labelledby="dih"><form id="rf" novalidate><h2 id="dih" style="margin:0">Rendimenti del mese</h2><label>Mese<select id="rm"></select></label><p class="m" style="margin:0">Per ogni investimento scrivi il rendimento del mese, in percentuale o in euro, oppure il valore reale che leggi in banca. Con ± il rendimento diventa negativo, 0 se non c'è stato. Lascia vuoto se non lo conosci ancora.</p><div id="rl"></div><p class="err" id="re" role="alert" hidden></p><div class="b" style="margin:0"><button class="p" style="flex:1">Salva</button><button type="button" data-x0>Annulla</button></div></form></dialog>
 <dialog id="dip" aria-labelledby="pih"><form id="pf"><h2 id="pih" style="margin:0"></h2><p id="pip" style="margin:0"></p><label id="pl1">Nuovo codice<input class="pin" id="n1" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></label><label id="pl2">Ripeti il nuovo codice<input class="pin" id="n2" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></label><p class="err" id="pe" role="alert" hidden></p><div class="b" style="margin:0"><button class="p" id="po" style="flex:1"></button><button type="button" data-x0>Annulla</button></div></form></dialog>
@@ -257,11 +258,11 @@ const EN={"Conserva spese e grafici":"Keep expenses and charts",
 "Media mensile (1 mese)":"Monthly average (1 month)",
 "Differenza":"Difference",
 "Ultimi 12 mesi":"Last 12 months",
-"Questi sono dati di esempio. Spariscono quando importi il tuo file o aggiungi la prima spesa.":"This is sample data. It disappears when you import your file or add your first expense.",
-"Importa il tuo Excel":"Import your Excel file",
+"Questi sono dati di esempio. Per iniziare, carica un file Excel esportato dall'app o un backup, oppure parti da zero e aggiungi la prima spesa.":"This is sample data. To begin, load an Excel file exported from the app or a backup, or start from scratch and add your first expense.",
+"Carica Excel o backup":"Load Excel or backup",
 "Inizia da zero":"Start from scratch",
 "Attenzione:":"Warning:",
-"qui il salvataggio non è disponibile. I dati andranno persi alla chiusura, a meno che tu non copi un backup.":"saving isn't available here. Your data will be lost when you close the app unless you copy a backup.",
+"qui il salvataggio non è disponibile. I dati andranno persi alla chiusura, a meno che tu non scarichi un backup.":"saving isn't available here. Your data will be lost when you close the app unless you download a backup.",
 "Vedi le spese del mese":"See this month's expenses",
 "Entrate e uscite":"Income and spending",
 "Risparmi":"Savings",
@@ -305,8 +306,8 @@ const EN={"Conserva spese e grafici":"Keep expenses and charts",
 "Colore principale":"Main colour",
 "Testi e grafici si adattano da soli per restare leggibili.":"Text and charts adapt on their own to stay readable.",
 "Torna ai colori originali":"Restore the original colours",
-"Esporta le spese":"Export expenses",
-"Crea un file Excel con data, importo, categoria e descrizione.":"Create an Excel file with date, amount, category and description.",
+"Esporta spese ed entrate":"Export expenses and income",
+"Crea un file Excel con due fogli, uno per le spese e uno per le entrate. Gli investimenti sono solo nel backup.":"Creates an Excel file with two sheets, one for expenses and one for income. Investments are only in the backup.",
 "Dal":"From",
 "Al":"To",
 "Questo mese":"This month",
@@ -316,13 +317,10 @@ const EN={"Conserva spese e grafici":"Keep expenses and charts",
 "Attiva quelle da proporre quando inserisci una spesa. Tocca un nome per cambiarlo: si aggiorna in tutte le spese.":"Turn on the ones to offer when you add an expense. Tap a name to change it: it updates in every expense.",
 "Aggiungi":"Add",
 "Dati e backup":"Data and backup",
-"I dati sono salvati solo in questo browser, su questo dispositivo. Fai un backup ogni tanto: serve anche per spostarli altrove, e comprende entrate, categorie e colori.":"Your data is saved only in this browser, on this device. Make a backup now and then: it also lets you move your data elsewhere, and it includes income, categories and colours.",
-"Copia backup":"Copy backup",
+"I dati sono salvati solo in questo browser, su questo dispositivo. Fai un backup ogni tanto: serve anche per spostarli altrove. Comprende spese, entrate, categorie, colori e investimenti.":"Your data is saved only in this browser, on this device. Make a backup now and then: it also lets you move your data elsewhere. It includes expenses, income, categories, colours and investments.",
 "Scarica backup":"Download backup",
-"Importa un file Excel delle spese o un backup":"Import an Excel file of expenses or a backup",
-"Le spese già presenti non vengono duplicate.":"Expenses already here are not duplicated.",
-"Oppure incolla qui un backup":"Or paste a backup here",
-"Ripristina dal testo":"Restore from text",
+"Carica un file Excel esportato dall'app o un backup":"Load an Excel file exported from the app or a backup",
+"Le voci già presenti non vengono duplicate.":"Entries already here are not duplicated.",
 "Mese":"Month",
 "Ultimi":"Last",
 "12 mesi":"12 months",
@@ -437,9 +435,9 @@ const EN={"Conserva spese e grafici":"Keep expenses and charts",
 "Arancione":"Orange",
 "Grafite":"Graphite",
 "Giallo":"Yellow",
-"Non ci sono ancora spese da esportare.":"There are no expenses to export yet.",
+"Non ci sono ancora voci da esportare.":"There is nothing to export yet.",
 "Scegli due date valide: la prima non può venire dopo la seconda.":"Choose two valid dates: the first can't be after the second.",
-"Nessuna spesa in questo periodo.":"No expenses in this period.",
+"Nessuna voce in questo periodo.":"Nothing in this period.",
 "Mese precedente":"Previous month",
 "Anno precedente":"Previous year",
 "Mese successivo":"Next month",
@@ -470,15 +468,13 @@ const EN={"Conserva spese e grafici":"Keep expenses and charts",
 "C'è già una richiesta aperta. Riprova tra poco.":"A request is already open. Try again shortly.",
 "Questa app non può salvare file. Apri la pagina nel browser e riprova.":"This app can't save files. Open the page in a browser and try again.",
 "Qui non è possibile salvare file. Prova dal browser o dal computer.":"Files can't be saved here. Try from a browser or a computer.",
-"Backup copiato. Incollalo in una nota o in una mail a te stesso.":"Backup copied. Paste it into a note or an email to yourself.",
-"Copia il testo selezionato qui sotto":"Copy the selected text below",
-"spese-dal-{0}-al-{1}.xlsx":"expenses-from-{0}-to-{1}.xlsx",
+"spese-entrate-dal-{0}-al-{1}.xlsx":"expenses-income-from-{0}-to-{1}.xlsx",
 " Investimenti ripristinati: si aprono con il codice del backup.":" Investments restored: they open with the backup's code.",
 " Investimenti non importati: ne hai già qui.":" Investments not imported: you already have some here.",
-"Questo testo non è un backup valido":"This text isn't a valid backup",
+"Questo file non è un backup valido":"This file isn't a valid backup",
 "Leggo il file…":"Reading the file…",
 " {0} voci incomplete saltate.":" {0} incomplete items skipped.",
-"Nel file non trovo le righe Data, Importo e Categoria":"I can't find the Data, Importo and Categoria rows in the file",
+"Nel file non trovo le colonne Data, Importo e Categoria. Usa un file esportato dall'app.":"I can't find the Date, Amount and Category columns in the file. Use a file exported from the app.",
 "Non riesco a leggere questo file":"I can't read this file",
 "ETF":"ETF",
 "Azioni":"Shares",
@@ -645,11 +641,11 @@ const FRA={"Conserva spese e grafici":"Conserver les dépenses et les graphiques
 "Media mensile (1 mese)":"Moyenne mensuelle (1 mois)",
 "Differenza":"Différence",
 "Ultimi 12 mesi":"12 derniers mois",
-"Questi sono dati di esempio. Spariscono quando importi il tuo file o aggiungi la prima spesa.":"Ce sont des données d'exemple. Elles disparaissent quand vous importez votre fichier ou ajoutez votre première dépense.",
-"Importa il tuo Excel":"Importer votre fichier Excel",
+"Questi sono dati di esempio. Per iniziare, carica un file Excel esportato dall'app o un backup, oppure parti da zero e aggiungi la prima spesa.":"Ce sont des données d'exemple. Pour commencer, chargez un fichier Excel exporté depuis l'app ou une sauvegarde, ou partez de zéro et ajoutez votre première dépense.",
+"Carica Excel o backup":"Charger Excel ou sauvegarde",
 "Inizia da zero":"Partir de zéro",
 "Attenzione:":"Attention :",
-"qui il salvataggio non è disponibile. I dati andranno persi alla chiusura, a meno che tu non copi un backup.":"ici, l'enregistrement n'est pas disponible. Les données seront perdues à la fermeture, sauf si vous copiez une sauvegarde.",
+"qui il salvataggio non è disponibile. I dati andranno persi alla chiusura, a meno che tu non scarichi un backup.":"ici, l'enregistrement n'est pas disponible. Les données seront perdues à la fermeture, sauf si vous téléchargez une sauvegarde.",
 "Vedi le spese del mese":"Voir les dépenses du mois",
 "Entrate e uscite":"Revenus et dépenses",
 "Risparmi":"Épargne",
@@ -693,8 +689,8 @@ const FRA={"Conserva spese e grafici":"Conserver les dépenses et les graphiques
 "Colore principale":"Couleur principale",
 "Testi e grafici si adattano da soli per restare leggibili.":"Les textes et les graphiques s'adaptent pour rester lisibles.",
 "Torna ai colori originali":"Rétablir les couleurs d'origine",
-"Esporta le spese":"Exporter les dépenses",
-"Crea un file Excel con data, importo, categoria e descrizione.":"Crée un fichier Excel avec la date, le montant, la catégorie et la description.",
+"Esporta spese ed entrate":"Exporter dépenses et revenus",
+"Crea un file Excel con due fogli, uno per le spese e uno per le entrate. Gli investimenti sono solo nel backup.":"Crée un fichier Excel avec deux feuilles, une pour les dépenses et une pour les revenus. Les placements sont seulement dans la sauvegarde.",
 "Dal":"Du",
 "Al":"Au",
 "Questo mese":"Ce mois-ci",
@@ -704,13 +700,10 @@ const FRA={"Conserva spese e grafici":"Conserver les dépenses et les graphiques
 "Attiva quelle da proporre quando inserisci una spesa. Tocca un nome per cambiarlo: si aggiorna in tutte le spese.":"Activez celles à proposer quand vous saisissez une dépense. Touchez un nom pour le changer : il est mis à jour dans toutes les dépenses.",
 "Aggiungi":"Ajouter",
 "Dati e backup":"Données et sauvegarde",
-"I dati sono salvati solo in questo browser, su questo dispositivo. Fai un backup ogni tanto: serve anche per spostarli altrove, e comprende entrate, categorie e colori.":"Les données sont enregistrées uniquement dans ce navigateur, sur cet appareil. Faites une sauvegarde de temps en temps : elle sert aussi à les déplacer ailleurs et comprend les revenus, les catégories et les couleurs.",
-"Copia backup":"Copier la sauvegarde",
+"I dati sono salvati solo in questo browser, su questo dispositivo. Fai un backup ogni tanto: serve anche per spostarli altrove. Comprende spese, entrate, categorie, colori e investimenti.":"Les données sont enregistrées uniquement dans ce navigateur, sur cet appareil. Faites une sauvegarde de temps en temps : elle sert aussi à les déplacer ailleurs. Elle comprend dépenses, revenus, catégories, couleurs et placements.",
 "Scarica backup":"Télécharger la sauvegarde",
-"Importa un file Excel delle spese o un backup":"Importer un fichier Excel des dépenses ou une sauvegarde",
-"Le spese già presenti non vengono duplicate.":"Les dépenses déjà présentes ne sont pas dupliquées.",
-"Oppure incolla qui un backup":"Ou collez ici une sauvegarde",
-"Ripristina dal testo":"Restaurer depuis le texte",
+"Carica un file Excel esportato dall'app o un backup":"Charger un fichier Excel exporté depuis l'app ou une sauvegarde",
+"Le voci già presenti non vengono duplicate.":"Les éléments déjà présents ne sont pas dupliqués.",
 "Mese":"Mois",
 "Ultimi":"Derniers",
 "12 mesi":"12 mois",
@@ -825,9 +818,9 @@ const FRA={"Conserva spese e grafici":"Conserver les dépenses et les graphiques
 "Arancione":"Orange",
 "Grafite":"Graphite",
 "Giallo":"Jaune",
-"Non ci sono ancora spese da esportare.":"Il n'y a pas encore de dépenses à exporter.",
+"Non ci sono ancora voci da esportare.":"Il n'y a encore rien à exporter.",
 "Scegli due date valide: la prima non può venire dopo la seconda.":"Choisissez deux dates valides : la première ne peut pas être après la seconde.",
-"Nessuna spesa in questo periodo.":"Aucune dépense sur cette période.",
+"Nessuna voce in questo periodo.":"Aucun élément sur cette période.",
 "Mese precedente":"Mois précédent",
 "Anno precedente":"Année précédente",
 "Mese successivo":"Mois suivant",
@@ -858,15 +851,13 @@ const FRA={"Conserva spese e grafici":"Conserver les dépenses et les graphiques
 "C'è già una richiesta aperta. Riprova tra poco.":"Une demande est déjà ouverte. Réessayez dans un instant.",
 "Questa app non può salvare file. Apri la pagina nel browser e riprova.":"Cette app ne peut pas enregistrer de fichiers. Ouvrez la page dans le navigateur et réessayez.",
 "Qui non è possibile salvare file. Prova dal browser o dal computer.":"Impossible d'enregistrer des fichiers ici. Essayez depuis le navigateur ou l'ordinateur.",
-"Backup copiato. Incollalo in una nota o in una mail a te stesso.":"Sauvegarde copiée. Collez-la dans une note ou dans un e-mail à vous-même.",
-"Copia il testo selezionato qui sotto":"Copiez le texte sélectionné ci-dessous",
-"spese-dal-{0}-al-{1}.xlsx":"depenses-du-{0}-au-{1}.xlsx",
+"spese-entrate-dal-{0}-al-{1}.xlsx":"depenses-revenus-du-{0}-au-{1}.xlsx",
 " Investimenti ripristinati: si aprono con il codice del backup.":" Placements restaurés : ils s'ouvrent avec le code de la sauvegarde.",
 " Investimenti non importati: ne hai già qui.":" Placements non importés : vous en avez déjà ici.",
-"Questo testo non è un backup valido":"Ce texte n'est pas une sauvegarde valide",
+"Questo file non è un backup valido":"Ce fichier n'est pas une sauvegarde valide",
 "Leggo il file…":"Lecture du fichier…",
 " {0} voci incomplete saltate.":" {0} éléments incomplets ignorés.",
-"Nel file non trovo le righe Data, Importo e Categoria":"Je ne trouve pas les lignes Data, Importo et Categoria dans le fichier",
+"Nel file non trovo le colonne Data, Importo e Categoria. Usa un file esportato dall'app.":"Je ne trouve pas les colonnes Date, Montant et Catégorie dans le fichier. Utilisez un fichier exporté depuis l'app.",
 "Non riesco a leggere questo file":"Impossible de lire ce fichier",
 "ETF":"ETF",
 "Azioni":"Actions",
@@ -1037,11 +1028,11 @@ DEU={"Conserva spese e grafici":"Ausgaben und Diagramme behalten",
 "Media mensile (1 mese)":"Monatsdurchschnitt (1 Monat)",
 "Differenza":"Differenz",
 "Ultimi 12 mesi":"Letzte 12 Monate",
-"Questi sono dati di esempio. Spariscono quando importi il tuo file o aggiungi la prima spesa.":"Das sind Beispieldaten. Sie verschwinden, wenn du deine Datei importierst oder die erste Ausgabe hinzufügst.",
-"Importa il tuo Excel":"Deine Excel-Datei importieren",
+"Questi sono dati di esempio. Per iniziare, carica un file Excel esportato dall'app o un backup, oppure parti da zero e aggiungi la prima spesa.":"Das sind Beispieldaten. Lade zum Start eine aus der App exportierte Excel-Datei oder ein Backup, oder beginne von vorn und füge die erste Ausgabe hinzu.",
+"Carica Excel o backup":"Excel oder Backup laden",
 "Inizia da zero":"Von vorn beginnen",
 "Attenzione:":"Achtung:",
-"qui il salvataggio non è disponibile. I dati andranno persi alla chiusura, a meno che tu non copi un backup.":"Hier ist das Speichern nicht verfügbar. Die Daten gehen beim Schließen verloren, wenn du kein Backup kopierst.",
+"qui il salvataggio non è disponibile. I dati andranno persi alla chiusura, a meno che tu non scarichi un backup.":"Hier ist das Speichern nicht verfügbar. Die Daten gehen beim Schließen verloren, wenn du kein Backup lädst.",
 "Vedi le spese del mese":"Ausgaben des Monats ansehen",
 "Entrate e uscite":"Einnahmen und Ausgaben",
 "Risparmi":"Ersparnisse",
@@ -1085,8 +1076,8 @@ DEU={"Conserva spese e grafici":"Ausgaben und Diagramme behalten",
 "Colore principale":"Hauptfarbe",
 "Testi e grafici si adattano da soli per restare leggibili.":"Texte und Diagramme passen sich an, damit sie lesbar bleiben.",
 "Torna ai colori originali":"Ursprüngliche Farben",
-"Esporta le spese":"Ausgaben exportieren",
-"Crea un file Excel con data, importo, categoria e descrizione.":"Erstellt eine Excel-Datei mit Datum, Betrag, Kategorie und Beschreibung.",
+"Esporta spese ed entrate":"Ausgaben und Einnahmen exportieren",
+"Crea un file Excel con due fogli, uno per le spese e uno per le entrate. Gli investimenti sono solo nel backup.":"Erstellt eine Excel-Datei mit zwei Blättern, eines für Ausgaben und eines für Einnahmen. Investments sind nur im Backup.",
 "Dal":"Von",
 "Al":"Bis",
 "Questo mese":"Dieser Monat",
@@ -1096,13 +1087,10 @@ DEU={"Conserva spese e grafici":"Ausgaben und Diagramme behalten",
 "Attiva quelle da proporre quando inserisci una spesa. Tocca un nome per cambiarlo: si aggiorna in tutte le spese.":"Schalte die ein, die bei neuen Ausgaben zur Wahl stehen sollen. Tippe auf einen Namen, um ihn zu ändern: Er wird in allen Ausgaben angepasst.",
 "Aggiungi":"Hinzufügen",
 "Dati e backup":"Daten und Backup",
-"I dati sono salvati solo in questo browser, su questo dispositivo. Fai un backup ogni tanto: serve anche per spostarli altrove, e comprende entrate, categorie e colori.":"Die Daten sind nur in diesem Browser auf diesem Gerät gespeichert. Mach ab und zu ein Backup: Damit kannst du sie auch umziehen. Es enthält auch Einnahmen, Kategorien und Farben.",
-"Copia backup":"Backup kopieren",
+"I dati sono salvati solo in questo browser, su questo dispositivo. Fai un backup ogni tanto: serve anche per spostarli altrove. Comprende spese, entrate, categorie, colori e investimenti.":"Die Daten sind nur in diesem Browser auf diesem Gerät gespeichert. Mach ab und zu ein Backup: Damit kannst du sie auch umziehen. Es enthält Ausgaben, Einnahmen, Kategorien, Farben und Investments.",
 "Scarica backup":"Backup laden",
-"Importa un file Excel delle spese o un backup":"Excel-Datei mit Ausgaben oder Backup importieren",
-"Le spese già presenti non vengono duplicate.":"Bereits vorhandene Ausgaben werden nicht doppelt angelegt.",
-"Oppure incolla qui un backup":"Oder füge hier ein Backup ein",
-"Ripristina dal testo":"Aus Text wiederherstellen",
+"Carica un file Excel esportato dall'app o un backup":"Eine aus der App exportierte Excel-Datei oder ein Backup laden",
+"Le voci già presenti non vengono duplicate.":"Bereits vorhandene Einträge werden nicht doppelt angelegt.",
 "Mese":"Monat",
 "Ultimi":"Letzte",
 "12 mesi":"12 Monate",
@@ -1217,9 +1205,9 @@ DEU={"Conserva spese e grafici":"Ausgaben und Diagramme behalten",
 "Arancione":"Orange",
 "Grafite":"Graphit",
 "Giallo":"Gelb",
-"Non ci sono ancora spese da esportare.":"Es gibt noch keine Ausgaben zum Exportieren.",
+"Non ci sono ancora voci da esportare.":"Es gibt noch nichts zu exportieren.",
 "Scegli due date valide: la prima non può venire dopo la seconda.":"Wähle zwei gültige Daten: Das erste darf nicht nach dem zweiten liegen.",
-"Nessuna spesa in questo periodo.":"Keine Ausgaben in diesem Zeitraum.",
+"Nessuna voce in questo periodo.":"Keine Einträge in diesem Zeitraum.",
 "Mese precedente":"Voriger Monat",
 "Anno precedente":"Voriges Jahr",
 "Mese successivo":"Nächster Monat",
@@ -1250,15 +1238,13 @@ DEU={"Conserva spese e grafici":"Ausgaben und Diagramme behalten",
 "C'è già una richiesta aperta. Riprova tra poco.":"Es ist schon eine Anfrage offen. Versuche es gleich noch einmal.",
 "Questa app non può salvare file. Apri la pagina nel browser e riprova.":"Diese App kann keine Dateien speichern. Öffne die Seite im Browser und versuche es noch einmal.",
 "Qui non è possibile salvare file. Prova dal browser o dal computer.":"Hier lassen sich keine Dateien speichern. Versuche es im Browser oder am Computer.",
-"Backup copiato. Incollalo in una nota o in una mail a te stesso.":"Backup kopiert. Füge es in eine Notiz oder eine E-Mail an dich selbst ein.",
-"Copia il testo selezionato qui sotto":"Kopiere den markierten Text unten",
-"spese-dal-{0}-al-{1}.xlsx":"ausgaben-von-{0}-bis-{1}.xlsx",
+"spese-entrate-dal-{0}-al-{1}.xlsx":"ausgaben-einnahmen-von-{0}-bis-{1}.xlsx",
 " Investimenti ripristinati: si aprono con il codice del backup.":" Investments wiederhergestellt: Sie öffnen sich mit dem Code des Backups.",
 " Investimenti non importati: ne hai già qui.":" Investments nicht importiert: Hier sind schon welche vorhanden.",
-"Questo testo non è un backup valido":"Dieser Text ist kein gültiges Backup",
+"Questo file non è un backup valido":"Diese Datei ist kein gültiges Backup",
 "Leggo il file…":"Datei wird gelesen…",
 " {0} voci incomplete saltate.":" {0} unvollständige Einträge übersprungen.",
-"Nel file non trovo le righe Data, Importo e Categoria":"Die Zeilen Data, Importo und Categoria sind in der Datei nicht zu finden",
+"Nel file non trovo le colonne Data, Importo e Categoria. Usa un file esportato dall'app.":"Die Spalten Datum, Betrag und Kategorie sind in der Datei nicht zu finden. Verwende eine aus der App exportierte Datei.",
 "Non riesco a leggere questo file":"Diese Datei lässt sich nicht lesen",
 "ETF":"ETF",
 "Azioni":"Aktien",
@@ -1429,11 +1415,11 @@ SPA={"Conserva spese e grafici":"Conservar gastos y gráficos",
 "Media mensile (1 mese)":"Media mensual (1 mes)",
 "Differenza":"Diferencia",
 "Ultimi 12 mesi":"Últimos 12 meses",
-"Questi sono dati di esempio. Spariscono quando importi il tuo file o aggiungi la prima spesa.":"Estos son datos de ejemplo. Desaparecen cuando importas tu archivo o añades el primer gasto.",
-"Importa il tuo Excel":"Importar tu Excel",
+"Questi sono dati di esempio. Per iniziare, carica un file Excel esportato dall'app o un backup, oppure parti da zero e aggiungi la prima spesa.":"Estos son datos de ejemplo. Para empezar, carga un archivo Excel exportado desde la app o una copia de seguridad, o empieza de cero y añade el primer gasto.",
+"Carica Excel o backup":"Cargar Excel o copia",
 "Inizia da zero":"Empezar de cero",
 "Attenzione:":"Atención:",
-"qui il salvataggio non è disponibile. I dati andranno persi alla chiusura, a meno che tu non copi un backup.":"aquí no se puede guardar. Los datos se perderán al cerrar, salvo que copies una copia de seguridad.",
+"qui il salvataggio non è disponibile. I dati andranno persi alla chiusura, a meno che tu non scarichi un backup.":"aquí no se puede guardar. Los datos se perderán al cerrar, salvo que descargues una copia de seguridad.",
 "Vedi le spese del mese":"Ver los gastos del mes",
 "Entrate e uscite":"Ingresos y gastos",
 "Risparmi":"Ahorro",
@@ -1477,8 +1463,8 @@ SPA={"Conserva spese e grafici":"Conservar gastos y gráficos",
 "Colore principale":"Color principal",
 "Testi e grafici si adattano da soli per restare leggibili.":"Los textos y gráficos se adaptan solos para seguir siendo legibles.",
 "Torna ai colori originali":"Volver a los colores originales",
-"Esporta le spese":"Exportar los gastos",
-"Crea un file Excel con data, importo, categoria e descrizione.":"Crea un archivo Excel con fecha, importe, categoría y descripción.",
+"Esporta spese ed entrate":"Exportar gastos e ingresos",
+"Crea un file Excel con due fogli, uno per le spese e uno per le entrate. Gli investimenti sono solo nel backup.":"Crea un archivo Excel con dos hojas, una para los gastos y otra para los ingresos. Las inversiones están solo en la copia de seguridad.",
 "Dal":"Desde",
 "Al":"Hasta",
 "Questo mese":"Este mes",
@@ -1488,13 +1474,10 @@ SPA={"Conserva spese e grafici":"Conservar gastos y gráficos",
 "Attiva quelle da proporre quando inserisci una spesa. Tocca un nome per cambiarlo: si aggiorna in tutte le spese.":"Activa las que quieras ver al añadir un gasto. Toca un nombre para cambiarlo: se actualiza en todos los gastos.",
 "Aggiungi":"Añadir",
 "Dati e backup":"Datos y copia de seguridad",
-"I dati sono salvati solo in questo browser, su questo dispositivo. Fai un backup ogni tanto: serve anche per spostarli altrove, e comprende entrate, categorie e colori.":"Los datos se guardan solo en este navegador, en este dispositivo. Haz una copia de seguridad de vez en cuando: también sirve para llevarlos a otro sitio, e incluye ingresos, categorías y colores.",
-"Copia backup":"Copiar la copia",
+"I dati sono salvati solo in questo browser, su questo dispositivo. Fai un backup ogni tanto: serve anche per spostarli altrove. Comprende spese, entrate, categorie, colori e investimenti.":"Los datos se guardan solo en este navegador, en este dispositivo. Haz una copia de seguridad de vez en cuando: también sirve para llevarlos a otro sitio. Incluye gastos, ingresos, categorías, colores e inversiones.",
 "Scarica backup":"Descargar la copia",
-"Importa un file Excel delle spese o un backup":"Importa un archivo Excel de gastos o una copia",
-"Le spese già presenti non vengono duplicate.":"Los gastos que ya están no se duplican.",
-"Oppure incolla qui un backup":"O pega aquí una copia",
-"Ripristina dal testo":"Restaurar desde el texto",
+"Carica un file Excel esportato dall'app o un backup":"Carga un archivo Excel exportado desde la app o una copia",
+"Le voci già presenti non vengono duplicate.":"Los registros que ya están no se duplican.",
 "Mese":"Mes",
 "Ultimi":"Últimos",
 "12 mesi":"12 meses",
@@ -1609,9 +1592,9 @@ SPA={"Conserva spese e grafici":"Conservar gastos y gráficos",
 "Arancione":"Naranja",
 "Grafite":"Grafito",
 "Giallo":"Amarillo",
-"Non ci sono ancora spese da esportare.":"Todavía no hay gastos que exportar.",
+"Non ci sono ancora voci da esportare.":"Todavía no hay nada que exportar.",
 "Scegli due date valide: la prima non può venire dopo la seconda.":"Elige dos fechas válidas: la primera no puede ser posterior a la segunda.",
-"Nessuna spesa in questo periodo.":"Ningún gasto en este periodo.",
+"Nessuna voce in questo periodo.":"Ningún registro en este periodo.",
 "Mese precedente":"Mes anterior",
 "Anno precedente":"Año anterior",
 "Mese successivo":"Mes siguiente",
@@ -1642,15 +1625,13 @@ SPA={"Conserva spese e grafici":"Conservar gastos y gráficos",
 "C'è già una richiesta aperta. Riprova tra poco.":"Ya hay una solicitud abierta. Inténtalo de nuevo en un momento.",
 "Questa app non può salvare file. Apri la pagina nel browser e riprova.":"Esta app no puede guardar archivos. Abre la página en el navegador e inténtalo de nuevo.",
 "Qui non è possibile salvare file. Prova dal browser o dal computer.":"Aquí no se pueden guardar archivos. Prueba desde el navegador o el ordenador.",
-"Backup copiato. Incollalo in una nota o in una mail a te stesso.":"Copia hecha. Pégala en una nota o en un correo a ti mismo.",
-"Copia il testo selezionato qui sotto":"Copia el texto seleccionado aquí abajo",
-"spese-dal-{0}-al-{1}.xlsx":"gastos-desde-{0}-hasta-{1}.xlsx",
+"spese-entrate-dal-{0}-al-{1}.xlsx":"gastos-ingresos-desde-{0}-hasta-{1}.xlsx",
 " Investimenti ripristinati: si aprono con il codice del backup.":" Inversiones restauradas: se abren con el código de la copia.",
 " Investimenti non importati: ne hai già qui.":" Inversiones no importadas: ya tienes algunas aquí.",
-"Questo testo non è un backup valido":"Este texto no es una copia de seguridad válida",
+"Questo file non è un backup valido":"Este archivo no es una copia de seguridad válida",
 "Leggo il file…":"Leyendo el archivo…",
 " {0} voci incomplete saltate.":" {0} registros incompletos omitidos.",
-"Nel file non trovo le righe Data, Importo e Categoria":"No encuentro las filas Data, Importo y Categoria en el archivo",
+"Nel file non trovo le colonne Data, Importo e Categoria. Usa un file esportato dall'app.":"No encuentro las columnas Fecha, Importe y Categoría en el archivo. Usa un archivo exportado desde la app.",
 "Non riesco a leggere questo file":"No puedo leer este archivo",
 "ETF":"ETF",
 "Azioni":"Acciones",
@@ -1799,6 +1780,10 @@ Object.assign(EN,{"Guida illustrata, con immagini e frecce. Si legge qui, senza 
 Object.assign(FRA,{"Guida illustrata, con immagini e frecce. Si legge qui, senza scaricare nulla.": "Guide illustré, avec images et flèches. Il se lit ici, sans rien télécharger.", "Indice": "Sommaire", "Precedente": "Précédent", "Successivo": "Suivant", "Apro il manuale…": "Ouverture du manuel…"});
 Object.assign(DEU,{"Guida illustrata, con immagini e frecce. Si legge qui, senza scaricare nulla.": "Illustrierte Anleitung mit Bildern und Pfeilen. Du liest sie hier, ohne etwas zu laden.", "Indice": "Inhalt", "Precedente": "Zurück", "Successivo": "Weiter", "Apro il manuale…": "Handbuch wird geöffnet…"});
 Object.assign(SPA,{"Guida illustrata, con immagini e frecce. Si legge qui, senza scaricare nulla.": "Guía ilustrada, con imágenes y flechas. Se lee aquí, sin descargar nada.", "Indice": "Índice", "Precedente": "Anterior", "Successivo": "Siguiente", "Apro il manuale…": "Abriendo el manual…"});
+Object.assign(EN,{"Benvenuto in Le mie spese": "Welcome to Le mie spese", "Come vuoi iniziare?": "How do you want to begin?", "Se hai già usato l'app, carica un file Excel esportato da qui, con spese ed entrate, oppure un backup, che comprende anche gli investimenti.": "If you have used the app before, load an Excel file exported from it, with expenses and income, or a backup, which also includes investments.", "Guarda prima gli esempi": "See the examples first", "Spese": "Expenses"});
+Object.assign(FRA,{"Benvenuto in Le mie spese": "Bienvenue dans Le mie spese", "Come vuoi iniziare?": "Comment voulez-vous commencer ?", "Se hai già usato l'app, carica un file Excel esportato da qui, con spese ed entrate, oppure un backup, che comprende anche gli investimenti.": "Si vous avez déjà utilisé l'app, chargez un fichier Excel exporté depuis celle-ci, avec dépenses et revenus, ou une sauvegarde, qui comprend aussi les placements.", "Guarda prima gli esempi": "Voir d'abord les exemples", "Spese": "Dépenses"});
+Object.assign(DEU,{"Benvenuto in Le mie spese": "Willkommen bei Le mie spese", "Come vuoi iniziare?": "Wie möchtest du anfangen?", "Se hai già usato l'app, carica un file Excel esportato da qui, con spese ed entrate, oppure un backup, che comprende anche gli investimenti.": "Wenn du die App schon benutzt hast, lade eine daraus exportierte Excel-Datei mit Ausgaben und Einnahmen oder ein Backup, das auch die Investments enthält.", "Guarda prima gli esempi": "Erst die Beispiele ansehen", "Spese": "Ausgaben"});
+Object.assign(SPA,{"Benvenuto in Le mie spese": "Te damos la bienvenida a Le mie spese", "Come vuoi iniziare?": "¿Cómo quieres empezar?", "Se hai già usato l'app, carica un file Excel esportato da qui, con spese ed entrate, oppure un backup, che comprende anche gli investimenti.": "Si ya has usado la app, carga un archivo Excel exportado desde ella, con gastos e ingresos, o una copia de seguridad, que incluye también las inversiones.", "Guarda prima gli esempi": "Ver antes los ejemplos", "Spese": "Gastos"});
 let M=[],lnow='it';const FIX=[];
 {const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){const k=n.nodeValue.trim();if(!/^(STYLE|SCRIPT)$/.test(n.parentNode.nodeName)&&Object.hasOwn(EN,k))FIX.push([n,'',n.nodeValue,k])}
 document.body.querySelectorAll('[aria-label],[title],[placeholder]').forEach(e=>['aria-label','title','placeholder'].forEach(a=>{const k=e.getAttribute(a);if(k&&Object.hasOwn(EN,k))FIX.push([e,a,k,k])}))}
@@ -1912,9 +1897,9 @@ const theme=(ui=db.ui)=>{queueMicrotask(bar0);const st=document.documentElement.
 new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>render());
 const BG=[['','Automatico, chiaro o scuro come il dispositivo'],['#ffffff','Bianco'],['#fbf4e6','Crema'],['#fdeaed','Rosa'],['#e6f1fb','Azzurro'],['#e6f2e8','Verde chiaro'],['#f0eafa','Lavanda'],['#e4e7ea','Grigio'],['#111a2e','Blu notte'],['#000000','Nero']],
 HD=[['','Petrolio'],['#1f4e9c','Blu'],['#1f6b3f','Verde'],['#5b3a8c','Viola'],['#8a1f3d','Bordeaux'],['#b84a12','Arancione'],['#2b2f36','Grafite'],['#f2c230','Giallo']];
-const inRange=()=>{const a=$('xa').value,b=$('xb').value;return okDate(a)&&okDate(b)&&a<=b?db.exp.filter(e=>e.d>=a&&e.d<=b):null};
-const drawX=()=>{const l=inRange();$('xc').textContent=!db.exp.length?_t('Non ci sono ancora spese da esportare.'):!l?_t('Scegli due date valide: la prima non può venire dopo la seconda.'):l.length?_L`${l.length} ${l.length===1?_t('voce'):_t('voci')}, ${eur(sum(l))} di uscite`:_t('Nessuna spesa in questo periodo.');$('xgo').disabled=!l?.length;$('xgo').style.opacity=l?.length?1:.5};
-const range=k=>{const t=today(),ds=db.exp.map(e=>e.d).sort(),m=t.slice(0,7),end=k=>{const[y,n]=k.split('-').map(Number);return k+'-'+p2(new Date(y,n,0).getDate())};
+const inRange=()=>{const a=$('xa').value,b=$('xb').value;return okDate(a)&&okDate(b)&&a<=b?[db.exp,db.ent].map(l=>l.filter(e=>e.d>=a&&e.d<=b)):null};
+const drawX=()=>{const l=inRange(),n=l?l[0].length+l[1].length:0;$('xc').textContent=!db.exp.length&&!db.ent.length?_t('Non ci sono ancora voci da esportare.'):!l?_t('Scegli due date valide: la prima non può venire dopo la seconda.'):n?`${n} ${n===1?_t('voce'):_t('voci')}`+(l[0].length?_L`, ${eur(sum(l[0]))} di uscite`:'')+(l[1].length?_L`, ${eur(sum(l[1]))} di entrate`:''):_t('Nessuna voce in questo periodo.');$('xgo').disabled=!n;$('xgo').style.opacity=n?1:.5};
+const range=k=>{const t=today(),ds=[...db.exp,...db.ent].map(e=>e.d).sort(),m=t.slice(0,7),end=k=>{const[y,n]=k.split('-').map(Number);return k+'-'+p2(new Date(y,n,0).getDate())};
  [$('xa').value,$('xb').value]=k==='m'?[m+'-01',end(m)]:k==='y'?[t.slice(0,4)+'-01-01',t.slice(0,4)+'-12-31']:k==='12'?[shift(m,-11)+'-01',end(m)]:[ds[0]||t,ds[ds.length-1]||t];drawX()};
 $('lng').onclick=ev=>{const l=ev.target.dataset.l;if(l&&l!==db.lang){db.lang=l;save();manOff()}};
 // conserva per l'uso offline solo il manuale della lingua in uso
@@ -1932,7 +1917,7 @@ $('mano').onclick=async e=>{const t=e.currentTarget,l=db.lang;t.disabled=true;tr
 $('mal').onclick=ev=>{const b=ev.target.closest('[data-n]');if(b)mShow(+b.dataset.n,1)};$('mab').onclick=()=>{const k=mi;mShow(-1,-1);$('mal').querySelector(`[data-n="${k}"]`)?.scrollIntoView({block:'center'})};$('map').onclick=()=>mShow(mi-1,-1);$('man2').onclick=()=>mShow(mi+1,1);addEventListener('resize',mz);
 const drawS=()=>{drawOff();$('rcl').innerHTML=db.rec.map(q=>[occ(q.s,q.f,q.k),q]).sort((a,b)=>a[0]<b[0]?-1:1).map(([d,q])=>`<div class="rr"><div><b>${esc(q.n||cn(q.c))}</b><div class="m">${eur(q.a)}, ${lf(frN(q.f))}<br>${_L`Prossima: ${dayT(d)}`}</div></div><button data-rs="${esc(q.id)}">${_t('Interrompi')}</button></div>`).join('')||`<p style="margin:0">${_t('Nessuna spesa ricorrente.')}</p>`;document.querySelectorAll('#lng button').forEach(b=>{const on=b.dataset.l===db.lang;b.setAttribute('aria-pressed',on);b.className=on?'p':''});const sw=(id,L,cur)=>$(id).innerHTML=L.map(([c,n])=>`<button data-k="${c}" class="${c||id!=='sb'?'':'auto'}" ${c||id!=='sb'?`style="background:${c||DEF}"`:''} aria-label="${_t(n)}" title="${_t(n)}" aria-pressed="${c===cur}"></button>`).join('');
  sw('sb',BG,db.ui.bg);sw('sh',HD,db.ui.hd);$('kb').value=db.ui.bg||(isDark()?'#000000':'#f2f2f7');$('kh').value=db.ui.hd||DEF;
- if(!$('xa').value&&!$('xb').value&&db.exp.length)range('all');drawX();
+ if(!$('xa').value&&!$('xb').value&&(db.exp.length||db.ent.length))range('all');drawX();
  $('cl').innerHTML=db.cats.map(c=>{const n=db.exp.filter(e=>e.c===c).length,x=esc(c),xn=esc(cn(c)),on=!db.off.includes(c);return`<div class="cr${on?'':' of'}"><input type="checkbox" data-o="${x}" ${on?'checked':''} aria-label="${_t(_t('Proponi'))} ${xn}"><input type="text" data-r="${x}" maxlength="30" value="${xn}" aria-label="${_t(_t('Nome di'))} ${xn}"><small>${n} ${n===1?_t('voce'):_t('voci')}</small><button data-x="${x}" aria-label="${_t(_t('Elimina'))} ${xn}" title="${_t(_t('Elimina'))}">×</button></div>`}).join('')};
 const render=()=>{lingua();const y=ym.slice(0,4);theme();db.cats.forEach(colIdx);const w0=shift(ym,-11),ab=k=>cap(mb(+k.slice(5)-1));$('mese').textContent=tab==='m'?full(ym):tab==='s'?_t('Impostazioni'):tab==='i'?_t('Investimenti'):tab==='a'?(w0.slice(0,4)===y?`${ab(w0)} – ${ab(ym)} ${y}`:`${ab(w0)} ${w0.slice(2,4)} – ${ab(ym)} ${y.slice(2)}`):_t('Movimenti ')+y;$('wt').hidden=tab!=='a';const st0=tab==='s'||tab==='i';$('mese').disabled=st0;$('prev').style.visibility=$('next').style.visibility=st0?'hidden':'';$('add').hidden=st0;$('vi').hidden=tab!=='i';$('vs').hidden=tab!=='s';
  $('prev').ariaLabel=tab!=='d'?_t('Mese precedente'):_t('Anno precedente');$('next').ariaLabel=tab!=='d'?_t('Mese successivo'):_t('Anno successivo');
@@ -2068,7 +2053,9 @@ d.addEventListener('pointerup',stop);d.addEventListener('pointercancel',stop);d.
 $('va').onclick=ev=>{const b=ev.target.closest('[data-m]');if(!b)return;const box=b.closest('#g1,#g2,#mini'),n=[...box.querySelectorAll('[data-m]')].indexOf(b);am=win()[+b.dataset.m];render();showSel();box.querySelectorAll('[data-m]')[n]?.focus({preventScroll:true})};
 const detail=c=>{fm=ym.slice(5);fcat=c;$('qs').value=c&&c!==OUTS&&c!==INS?'a':'d';$('q').value='';goTab('d')};$('tx0').onclick=()=>morph(()=>{pick='';drawM()});$('top').onclick=$('cats').onclick=ev=>{const x=ev.target.closest('[data-e]');if(x){const e=byId(x.dataset.e);return db.started&&e?open(e):toast(_t('È una voce di esempio'))}const b=ev.target.closest('[data-c]');if(!b)return;if(ev.currentTarget.id==='top'){morph(()=>{pick=b.dataset.c;drawM()});$('tx0').focus({preventScroll:true})}else detail(b.dataset.c)};$('seeall').onclick=()=>detail(OUTS);
 $('q').oninput=$('qs').onchange=drawD;$('qm').onchange=()=>{fm=$('qm').value;drawD()};$('qc').onchange=()=>{fcat=$('qc').value;drawD()};
-$('zero').onclick=()=>{db.started=true;save()};$('imp0').onclick=()=>$('file').click();
+$('zero').onclick=()=>{db.started=true;save()};$('dwz').onclick=()=>{$('dwe').close();$('zero').onclick()};$('dwf').onclick=()=>$('file').click();
+// dopo il caricamento la finestra di benvenuto si chiude; se il file non va bene, il motivo si legge lì
+const wDone=()=>{const d=$('dwe');if(!d.open)return;if(db.started)d.close();else{$('dwr').textContent=$('tx').textContent;$('dwr').hidden=false}};$('imp0').onclick=()=>$('file').click();
 $('cf').onsubmit=ev=>{ev.preventDefault();const n=$('cn').value.trim();if(!n)return $('cn').focus();const had=db.cats.length,c=addCat(n);$('cn').value='';save();toast(db.cats.length>had?_L`Aggiunta: ${cn(c)}`:_L`"${cn(c)}" c'è già`)};
 $('cl').onchange=ev=>{const t=ev.target,k=t.dataset.o,o=t.dataset.r;
  if(k!=null){if(!t.checked&&live().length<2){toast(_t('Deve restare almeno una categoria'));return render()}db.off=t.checked?db.off.filter(c=>c!==k):[...db.off,k];return save()}
@@ -2088,22 +2075,21 @@ const inApp=!!window.claude?.use;let dlns=null;if(inApp)window.claude.use('downl
 if(framed&&!inApp)document.querySelectorAll('#dl,#gox,#sx').forEach(b=>b.hidden=true);
 const dl=async(data,name)=>{if(!inApp){const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);return}
  try{dlns??=await window.claude.use('downloads');if(!dlns)throw{};await dlns.save({filename:name,data});toast(_t('File pronto: ')+name)}catch(e){toast(e?.code==='declined'?_t('Salvataggio annullato'):e?.code==='rate_limited'?_t('C\'è già una richiesta aperta. Riprova tra poco.'):e?.code==='host_unavailable'?_t('Questa app non può salvare file. Apri la pagina nel browser e riprova.'):_t('Qui non è possibile salvare file. Prova dal browser o dal computer.'))}};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(json());toast(_t('Backup copiato. Incollalo in una nota o in una mail a te stesso.'))}catch(e){$('paste').value=json();$('paste').select();toast(_t('Copia il testo selezionato qui sotto'))}};
 $('dl').onclick=()=>dl(new Blob([json()],{type:'application/json'}),`backup-spese-${today()}.json`);
 // scrittore minimo di .xlsx: una cartella zip senza compressione con dentro il foglio
 const CRC=Array.from({length:256},(_,n)=>{for(let k=8;k--;)n=n&1?n>>>1^0xEDB88320:n>>>1;return n>>>0}),crc=u=>{let c=~0;for(const b of u)c=CRC[(c^b)&255]^c>>>8;return~c>>>0};
 const zip=files=>{const te=new TextEncoder,out=[],dir=[];let off=0;for(const[n,t]of files){const nm=te.encode(n),d=te.encode(t),h=new DataView(new ArrayBuffer(26));[[0,20],[2,2048],[4,0],[6,0],[8,33],[22,nm.length],[24,0]].forEach(([p,v])=>h.setUint16(p,v,true));h.setUint32(10,crc(d),true);h.setUint32(14,d.length,true);h.setUint32(18,d.length,true);
   out.push(new Uint8Array([80,75,3,4]),h.buffer,nm,d);const e=new DataView(new ArrayBuffer(14));e.setUint32(10,off,true);dir.push(new Uint8Array([80,75,1,2,20,0]),h.buffer,e.buffer,nm);off+=30+nm.length+d.length}
  const size=files.reduce((t,[n])=>t+46+te.encode(n).length,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,size,true);z.setUint32(16,off,true);return new Blob([...out,...dir,z.buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})};
-const book=l=>{const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',N='http://schemas.openxmlformats.org/',X=N+'spreadsheetml/2006/main',R=N+'officeDocument/2006/relationships',P=N+'package/2006/',CT='application/vnd.openxmlformats-officedocument.spreadsheetml.',
- t=(c,r,v,s=0)=>v?`<c r="${c}${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${esc(v.replace(/[\x00-\x1f\ufffe\uffff]/g,' '))}</t></is></c>`:'',ser=d=>{const[y,m,g]=d.split('-').map(Number);return Date.UTC(y,m-1,g)/864e5+25569},n=l.length+1;
- return zip([['[Content_Types].xml',`${H}<Types xmlns="${P}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${CT}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${CT}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${CT}styles+xml"/></Types>`],
+const book=(l,w)=>{const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',N='http://schemas.openxmlformats.org/',X=N+'spreadsheetml/2006/main',R=N+'officeDocument/2006/relationships',P=N+'package/2006/',CT='application/vnd.openxmlformats-officedocument.spreadsheetml.',
+ t=(c,r,v,s=0)=>v?`<c r="${c}${r}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${esc(v.replace(/[\x00-\x1f\ufffe\uffff]/g,' '))}</t></is></c>`:'',ser=d=>{const[y,m,g]=d.split('-').map(Number);return Date.UTC(y,m-1,g)/864e5+25569},sn=[_t('Spese'),_t('Entrate')];
+ return zip([['[Content_Types].xml',`${H}<Types xmlns="${P}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${CT}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${CT}worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="${CT}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${CT}styles+xml"/></Types>`],
  ['_rels/.rels',`${H}<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
- ['xl/workbook.xml',`${H}<workbook xmlns="${X}" xmlns:r="${R}"><sheets><sheet name="Spese" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">Spese!$A$1:$D$${n}</definedName></definedNames></workbook>`],
- ['xl/_rels/workbook.xml.rels',`${H}<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+ ['xl/workbook.xml',`${H}<workbook xmlns="${X}" xmlns:r="${R}"><sheets>${sn.map((x,i)=>`<sheet name="${esc(x)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets><definedNames>${[l,w].map((x,i)=>`<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${esc(sn[i])}'!$A$1:$${i?'C':'D'}$${x.length+1}</definedName>`).join('')}</definedNames></workbook>`],
+ ['xl/_rels/workbook.xml.rels',`${H}<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
  ['xl/styles.xml',`${H}<styleSheet xmlns="${X}"><numFmts count="2"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/><numFmt numFmtId="165" formatCode="#,##0.00\\ &quot;€&quot;"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0B5D63"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
- ['xl/worksheets/sheet1.xml',`${H}<worksheet xmlns="${X}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="13" customWidth="1"/><col min="2" max="2" width="14" customWidth="1"/><col min="3" max="3" width="20" customWidth="1"/><col min="4" max="4" width="46" customWidth="1"/></cols><sheetData><row r="1">${[_t('Data'),_t('Importo'),_t('Categoria'),_t('Descrizione')].map((h,i)=>t('ABCD'[i],1,h,1)).join('')}</row>${l.map((e,i)=>{const r=i+2;return`<row r="${r}"><c r="A${r}" s="2"><v>${ser(e.d)}</v></c><c r="B${r}" s="3"><v>${e.a/100}</v></c>${t('C',r,cn(e.c))}${t('D',r,e.n)}</row>`}).join('')}</sheetData><autoFilter ref="A1:D${n}"/></worksheet>`]])};
-$('xgo').onclick=()=>{const l=inRange();if(l?.length)dl(book([...l].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)),_L`spese-dal-${$('xa').value}-al-${$('xb').value}.xlsx`)};
+ ...[l,w].map((L,k)=>[`xl/worksheets/sheet${k+1}.xml`,`${H}<worksheet xmlns="${X}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="13" customWidth="1"/><col min="2" max="2" width="14" customWidth="1"/>${k?'<col min="3" max="3" width="46" customWidth="1"/>':'<col min="3" max="3" width="20" customWidth="1"/><col min="4" max="4" width="46" customWidth="1"/>'}</cols><sheetData><row r="1">${[_t('Data'),_t('Importo'),...(k?[]:[_t('Categoria')]),_t('Descrizione')].map((h,i)=>t('ABCD'[i],1,h,1)).join('')}</row>${L.map((e,i)=>{const r=i+2;return`<row r="${r}"><c r="A${r}" s="2"><v>${ser(e.d)}</v></c><c r="B${r}" s="3"><v>${e.a/100}</v></c>${k?t('C',r,e.n===TM?_t(TM):e.n):t('C',r,cn(e.c))+t('D',r,e.n)}</row>`}).join('')}</sheetData><autoFilter ref="A1:${k?'C':'D'}${L.length+1}"/></worksheet>`])])};
+$('xgo').onclick=()=>{const l=inRange();if(l&&l[0].length+l[1].length)dl(book(...l.map(x=>[...x].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0))),_L`spese-entrate-dal-${$('xa').value}-al-${$('xb').value}.xlsx`)};
 // aggiunge solo ciò che manca: stesso id, oppure stessa data, importo, categoria e descrizione
 const merge=(o,extra='')=>{const u=keep(),was=db.started,ids=new Set(db.exp.map(e=>e.id)),sg=e=>[e.d,e.a,e.c,e.n].join('|'),cnt={},map={};let n=0,m=0;
  db.exp.forEach(e=>(cnt[sg(e)]??=[]).push(e.id));
@@ -2112,28 +2098,29 @@ const merge=(o,extra='')=>{const u=keep(),was=db.started,ids=new Set(db.exp.map(
  o.rec.forEach(q=>{const x=db.rec.find(y=>y.id===q.id);if(!x)db.rec.push(q);else if(x.s===q.s&&x.f===q.f)x.k=Math.max(x.k,q.k)});due();
  if(o.wel){const k=e=>[e.d,e.a,e.n].join('|'),h=new Set((db.wel||[]).map(k));db.wel=[...(db.wel||[]),...o.wel.filter(e=>!h.has(k(e)))]}
  const old=new Set(was?db.cats:[]);db.cats=order([...old,...o.cats]);db.off=[...new Set([...db.off,...o.off.filter(c=>!old.has(c))])];if(!db.ui.bg&&!db.ui.hd)db.ui=o.ui;let xi='';if(o.inv)if(!db.inv){db.inv=o.inv;xi=_t(' Investimenti ripristinati: si aprono con il codice del backup.')}else if(db.inv.data.ct!==o.inv.data.ct)xi=_t(' Investimenti non importati: ne hai già qui.');$('xa').value=$('xb').value='';db.started=true;const last=[...o.exp,...o.ent].map(e=>e.d).sort().pop();if(last)ym=last.slice(0,7);save();showSel();toast(_L`${n} spese e ${m} entrate aggiunte.${extra}${xi}`,u)};
-const restore=t=>{let o=null;try{o=clean(JSON.parse(t))}catch(e){}if(!o)return toast(_t('Questo testo non è un backup valido'));$('paste').value='';merge(o)};
-$('imp').onclick=()=>restore($('paste').value);
+const restore=t=>{let o=null;try{o=clean(JSON.parse(t))}catch(e){}if(!o)return toast(_t('Questo file non è un backup valido'));merge(o)};
 // lettore minimo di .xlsx: apre lo zip e legge il foglio con le righe Data, Importo, Categoria, Descrizione
 const unzip=async buf=>{const v=new DataView(buf),u=new Uint8Array(buf),td=new TextDecoder;let p=u.length-22;while(p>=0&&v.getUint32(p,true)!==0x06054b50)p--;if(p<0)throw 0;
  const F={};let q=v.getUint32(p+16,true);for(let i=v.getUint16(p+10,true);i--;){const nl=v.getUint16(q+28,true);F[td.decode(u.subarray(q+46,q+46+nl))]=[v.getUint16(q+10,true),v.getUint32(q+20,true),v.getUint32(q+42,true)];q+=46+nl+v.getUint16(q+30,true)+v.getUint16(q+32,true)}
  return async n=>{const f=F[n];if(!f)return null;const s=f[2]+30+v.getUint16(f[2]+26,true)+v.getUint16(f[2]+28,true),b=u.subarray(s,s+f[1]);const t=f[0]?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():td.decode(b);return new DOMParser().parseFromString(t,'application/xml')}};
-const xl=async buf=>{const get=await unzip(buf),T=(n,t)=>[...n.getElementsByTagNameNS('*',t)],wb=await get('xl/workbook.xml'),rel=await get('xl/_rels/workbook.xml.rels'),ss=await get('xl/sharedStrings.xml'),
+const SN=k=>[k,...Object.values(LG).map(g=>g.t[k]).filter(Boolean)],xl=async buf=>{const get=await unzip(buf),T=(n,t)=>[...n.getElementsByTagNameNS('*',t)],wb=await get('xl/workbook.xml'),rel=await get('xl/_rels/workbook.xml.rels'),ss=await get('xl/sharedStrings.xml'),
  str=ss?T(ss,'si').map(s=>T(s,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('')):[],base=/^(1|true)$/.test(T(wb,'workbookPr')[0]?.getAttribute('date1904')||'')?1462:0,
- sh=T(wb,'sheet').sort((a,b)=>(b.getAttribute('name')==='Spese')-(a.getAttribute('name')==='Spese'));
+ sh=T(wb,'sheet').sort((a,b)=>SN('Spese').includes(b.getAttribute('name'))-SN('Spese').includes(a.getAttribute('name')));let out=null,ent=[],bad=0;
  for(const s of sh){const id=[...s.attributes].find(a=>a.localName==='id'&&a.name!=='sheetId').value,tg=T(rel,'Relationship').find(r=>r.getAttribute('Id')===id)?.getAttribute('Target');if(!tg)continue;
   const doc=await get(tg[0]==='/'?tg.slice(1):'xl/'+tg);if(!doc)continue;
   const R={};let list=null;const cats=[],all=[];
   for(const r of T(doc,'row')){const o={};for(const c of T(r,'c')){const v=T(c,'v')[0]?.textContent,t=c.getAttribute('t');if(t==='inlineStr')o[c.getAttribute('r').replace(/\d/g,'')]=T(c,'t').map(x=>x.textContent).join('');else if(v!=null&&v!=='')o[c.getAttribute('r').replace(/\d/g,'')]=t==='s'?str[+v]:t==='str'?v:t==='e'?null:+v}
    all.push(o);const k=typeof o.A==='string'?o.A.trim():'';if(k&&!R[k])R[k]=o;if(k==='Categorie')list=o;else if(k==='Uscite')list=null;else if(list&&k)cats.push(k)}
+  if(SN('Entrate').includes(s.getAttribute('name'))){const hi=all.findIndex(o=>['Data','Importo'].every(h=>Object.values(o).some(v=>HN(v)===h)));if(hi>=0){const c=h=>Object.keys(all[hi]).find(c=>HN(all[hi][c])===h),[cd,ca,cn1]=['Data','Importo','Descrizione'].map(c);all.slice(hi+1).forEach((o,i)=>{const d=o[cd],a=o[ca];if(d==null&&a==null)return;const am=Math.round(+(a*100).toFixed(4));if(typeof d!=='number'||!(am>0)){bad++;return}const n=String(o[cn1]??'').trim();ent.push({id:uid()+'w'+i,d:new Date(Date.UTC(1899,11,30)+(Math.floor(d)+base)*864e5).toISOString().slice(0,10),a:am,n:SN(TM).includes(n)?TM:n})})}continue}
+  if(out)continue;
   if(!R.Importo){const hi=all.findIndex(o=>['Data','Importo','Categoria'].every(h=>Object.values(o).some(v=>HN(v)===h)));if(hi>=0)for(const h of['Data','Importo','Categoria','Descrizione']){const c=Object.keys(all[hi]).find(c=>HN(all[hi][c])===h);R[h]={};if(c)all.slice(hi+1).forEach((o,i)=>{if(o[c]!=null)R[h]['r'+i]=o[c]})}}
   if(!R.Data||!R.Importo||!R.Categoria)continue;
-  const exp=[];let bad=0,yy={};for(const c of new Set([...Object.keys(R.Data),...Object.keys(R.Importo)])){if(c==='A')continue;const d=R.Data[c],a=R.Importo[c],k=R.Categoria[c];if(d==null&&a==null)continue;const am=Math.round(+(a*100).toFixed(4));
+  const exp=[],yy={};for(const c of new Set([...Object.keys(R.Data),...Object.keys(R.Importo)])){if(c==='A')continue;const d=R.Data[c],a=R.Importo[c],k=R.Categoria[c];if(d==null&&a==null)continue;const am=Math.round(+(a*100).toFixed(4));
    if(typeof d!=='number'||!(am>0)||typeof k!=='string'){bad++;continue}const day=new Date(Date.UTC(1899,11,30)+(Math.floor(d)+base)*864e5).toISOString().slice(0,10);yy[day.slice(0,4)]=(yy[day.slice(0,4)]||0)+1;exp.push({id:uid()+c,d:day,a:am,c:canon(k.trim()),n:String(R.Descrizione?.[c]??'').trim()})}
-  if(!exp.length)throw 1;
   const inc={},y=Object.keys(yy).sort((a,b)=>yy[b]-yy[a])[0];if(R.Entrate&&R.Categorie)for(const c in R.Categorie){const i=MI.indexOf(String(R.Categorie[c]).toLowerCase()),v=R.Entrate[c];if(i>=0&&typeof v==='number'&&v)inc[y+'-'+p2(i+1)]=Math.round(v*100)}
-  return{o:clean({v:2,exp,inc,cats:cats.length?cats:BASE}),bad}}throw 1};
-$('file').onchange=async()=>{const f=$('file').files[0];$('file').disabled=true;try{if(f){const b=await f.arrayBuffer(),h=new Uint8Array(b);if(h[0]===80&&h[1]===75){toast(_t('Leggo il file…'));const r=await xl(b);merge(r.o,r.bad?_L` ${r.bad} voci incomplete saltate.`:'')}else restore(new TextDecoder().decode(b))}}catch(e){toast(e===1?_t('Nel file non trovo le righe Data, Importo e Categoria'):_t('Non riesco a leggere questo file'))}$('file').disabled=false;$('file').value=''};
+  out={exp,inc,cats:cats.length?cats:BASE}}
+ if(!out?.exp.length&&!ent.length)throw 1;return{o:clean({v:2,cats:BASE,exp:[],...out,ent}),bad}};
+$('file').onchange=async()=>{const f=$('file').files[0];$('file').disabled=true;try{if(f){const b=await f.arrayBuffer(),h=new Uint8Array(b);if(h[0]===80&&h[1]===75){toast(_t('Leggo il file…'));const r=await xl(b);merge(r.o,r.bad?_L` ${r.bad} voci incomplete saltate.`:'')}else restore(new TextDecoder().decode(b))}}catch(e){toast(e===1?_t("Nel file non trovo le colonne Data, Importo e Categoria. Usa un file esportato dall'app."):_t('Non riesco a leggere questo file'))}$('file').disabled=false;$('file').value='';wDone()};
 addEventListener('storage',e=>{if(e.key===KEY){const was=db.inv?.data.ct;load();if(db.inv?.data.ct!==was)lock();render()}});
 // ===== Investimenti: dati cifrati con AES-GCM. La chiave è casuale, protetta dal codice e, se attivato, da Face ID o impronta (WebAuthn PRF)
 const TY=['ETF','Azioni','Fondo comune','Fondo azionario','Fondo obbligazionario','Piano d\'accumulo','Obbligazioni','Titoli di Stato','Fondo pensione','Conto deposito','Buoni postali','Polizza','Criptovalute','Oro e materie prime','Immobili','Altro'];
@@ -2267,7 +2254,7 @@ $('rg').onclick=()=>{const d=+$('rd').value,t=/^\d\d:\d\d$/.test($('rt').value)?
 let offS='';const drawOff=()=>{$('ofs').hidden=!offS;$('oft').textContent=offS?_t(offS):''};
 if(!framed&&'serviceWorker'in navigator&&location.protocol.startsWith('http')){offS='Preparo la copia per l\'uso senza Internet…';
  (async()=>{try{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;offS=await caches.match('./')?'Pronta: l\'app si apre anche senza Internet.':'Copia offline non riuscita. Riapri l\'app con Internet attivo.'}catch(e){offS=navigator.onLine===false&&navigator.serviceWorker.controller?'Pronta: l\'app si apre anche senza Internet.':'Copia offline non riuscita. Riapri l\'app con Internet attivo.'}drawOff();manOff()})()}
-const F=['a','d','c','nc','n'],start=s=>{load();s=s||{};if(s.ym)ym=s.ym;if(s.tab)tab=s.tab;fm=s.fm||'';fcat=s.fcat||'';if(s.q)$('q').value=s.q;if(s.x)[$('xa').value,$('xb').value]=s.x;if(s.cn)$('cn').value=s.cn;render();showSel();runDue();
+const F=['a','d','c','nc','n'],start=s=>{load();s=s||{};if(s.ym)ym=s.ym;if(s.tab)tab=s.tab;fm=s.fm||'';fcat=s.fcat||'';if(s.q)$('q').value=s.q;if(s.x)[$('xa').value,$('xb').value]=s.x;if(s.cn)$('cn').value=s.cn;render();showSel();runDue();if(!db.started)$('dwe').showModal();
  if(s.v){open(byId(s.edit),false,s.kind);F.forEach((k,i)=>$(k).value=s.v[i]);$('rk').checked=!!s.rk;rfr=s.rfr||'1m';form()}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({ym,tab,fm,fcat,rk:$('rk').checked,rfr,q:$('q').value,x:[$('xa').value,$('xb').value],cn:$('cn').value,edit,kind,v:$('dlg').open?F.map(k=>$(k).value):null}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
