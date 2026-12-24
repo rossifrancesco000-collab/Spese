@@ -1,44 +1,52 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <title>Le mie spese</title>
-<meta name="claude:search" content="Registro in italiano di spese, entrate e risparmi. Si inseriscono data, importo, categoria e descrizione; tre schede mostrano il mese (ciambella e tre categorie più costose), l'anno (entrate e uscite, risparmi, Pareto, un grafico per categoria, tabella mensile) e il dettaglio filtrabile. Importa un file Excel. Expense tracker, budget, bilancio di casa.">
+<meta name="claude:search" content="Registro in italiano e inglese di spese, entrate, risparmi e investimenti. Quattro schede: mese con ciambella e categorie più costose, ultimi 12 mesi con grafici e Pareto, movimenti filtrabili, investimenti protetti da codice. Aspetto in stile iOS con schede arrotondate e barra di vetro. Expense tracker, budget, bilancio di casa.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spese">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Spese"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e9eeee);--mute:light-dark(#566065,#a3b0b2);--rule:light-dark(#d9dfe0,#29373a);--soft:light-dark(#eef4f4,#162225);--acc:light-dark(#0b5d63,#5cc0c6);--dim:light-dark(#a3c8ca,#2c5f64);--in:light-dark(#4fae3c,#5cb53e);--out:light-dark(#c4201c,#e5383b);--pb:light-dark(#002060,#7fa6e8);--pl:light-dark(#3d85c6,#f0b429);--bad:light-dark(#a92f1f,#ff9d8c);--on:light-dark(#fff,#0d1416);--h:#0b5d63;--hi:#fff}
+:root{color-scheme:light dark;--page:light-dark(#f2f2f7,#000);--bg:light-dark(#fff,#1c1c1e);--ink:light-dark(#000,#fff);--mute:light-dark(#66666b,#a1a1a8);--rule:light-dark(#e3e3e8,#38383a);--soft:light-dark(#f0f0f4,#2c2c2f);--acc:light-dark(#0a757d,#5ad0d8);--dim:light-dark(#a5d0d4,#2f6468);--in:light-dark(#34a853,#30d158);--out:light-dark(#d92d2a,#ff5a52);--pb:light-dark(#0a3a8c,#7fa6e8);--pl:light-dark(#e08a00,#ffb340);--bad:light-dark(#c4271f,#ff7a70);--on:light-dark(#fff,#000)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root{--sb:env(safe-area-inset-bottom,0px)}@media(display-mode:standalone){:root{--sb:max(env(safe-area-inset-bottom,0px),20px)}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(176px + var(--sb))}
-h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;margin:0}h2{font-size:26px;margin-bottom:12px}h3{font-size:16px;font-weight:600;margin:0;overflow-wrap:anywhere}
-.w{max-width:1040px;margin:auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}section{padding:28px 0;border-bottom:1px solid var(--rule)}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.4 -apple-system,system-ui,Inter,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overflow-x:clip;position:relative;z-index:0;padding-bottom:calc(110px + var(--sb))}
+h1,h2{font-weight:700;letter-spacing:-.4px;line-height:1.15;margin:0}h2{font-size:22px;margin-bottom:10px}h3{font-size:17px;font-weight:600;margin:0;overflow-wrap:anywhere}
+.w{max-width:1040px;margin:auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}section{padding:18px 16px;margin-top:16px;background:var(--bg);border-radius:26px}
 button,input,select,textarea{font:inherit;color:inherit}
-button{min-height:44px;border:1px solid var(--rule);background:var(--bg);border-radius:8px;padding:8px 16px;cursor:pointer}
-input,select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--mute);border-radius:8px;background:var(--bg)}
+button{min-height:44px;border:0;background:var(--soft);border-radius:22px;padding:8px 18px;cursor:pointer;font-weight:500;transition:transform .15s,opacity .15s}button:active{transform:scale(.97);opacity:.75}
+input,select,textarea{width:100%;min-height:46px;padding:10px 14px;border:0;border-radius:14px;background:var(--soft)}select{-webkit-appearance:none;appearance:none;padding-right:34px;text-overflow:ellipsis;background-image:linear-gradient(45deg,#0000 50%,var(--mute) 50%),linear-gradient(-45deg,#0000 50%,var(--mute) 50%);background-size:6px 6px;background-position:right 19px center,right 13px center;background-repeat:no-repeat}
 input[type=checkbox]{width:24px;min-height:24px;height:24px;accent-color:var(--acc);flex:none;margin:0}
-button.p{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:600}
+button.p{background:var(--acc);color:var(--on);font-weight:600}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}[hidden]{display:none!important}
 .m{color:var(--mute);font-size:14px}.n{font-variant-numeric:tabular-nums;white-space:nowrap}.b{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* vetro: superficie traslucida con bordo luminoso e ombra morbida */
+.gl{background:color-mix(in srgb,var(--bg) 74%,transparent);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);box-shadow:inset 0 1px 0 light-dark(#fff,#ffffff4d),inset 0 -1px 0 light-dark(#ffffff80,#ffffff1a),inset 0 0 0 .5px color-mix(in srgb,var(--ink) 14%,transparent),0 8px 28px light-dark(#0000001f,#0009)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.gl{background:var(--bg)}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.gl{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+body::before{content:"";position:absolute;inset:0 0 auto;height:460px;z-index:-1;pointer-events:none;background:radial-gradient(90% 100% at 12% 0,color-mix(in srgb,var(--acc) 34%,transparent),transparent 72%),radial-gradient(80% 90% at 100% 0,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%)}
 </style></head><body>
 
 <style>
-header{background:var(--h);color:var(--hi);padding:calc(16px + env(safe-area-inset-top,0px)) 0 24px}header :focus-visible{outline-color:var(--hi)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:8px}.nav h1{font-size:24px;text-align:center}
-.nav button{background:color-mix(in srgb,var(--hi) 12%,transparent);border:0;font-size:24px;width:48px;padding:0;line-height:1}.nav #mese{width:auto;padding:0 14px;font:inherit}#mese:disabled{background:none;cursor:default}#mese:disabled::after{display:none!important}#mese::after{content:"";display:inline-block;width:8px;height:8px;border:solid;border-width:0 2px 2px 0;transform:translateY(-4px) rotate(45deg);margin-left:12px}
-#hm{display:grid;gap:14px;margin-top:16px;background:var(--bg);color:var(--ink);border-radius:14px;padding:18px 16px 14px}#don{position:relative;width:min(280px,100%);margin:auto}#don svg{display:block;width:100%}#don path:focus{outline:none}#don path:focus-visible{stroke:var(--ink)}#don path{cursor:pointer;stroke:var(--bg);stroke-width:2}#don path.off{opacity:.3}#don text{font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-#don div{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none}#tot{font:400 27px/1.1 "Libre Caslon Text",Georgia,serif}#dl0{font-size:14px;color:var(--mute);max-width:130px;line-height:1.25}
+header{padding:calc(12px + env(safe-area-inset-top,0px)) 0 0}
+.tb{display:flex;justify-content:space-between;align-items:center}.grp{display:flex;border-radius:24px;padding:2px}.grp:has([style*=hidden]){visibility:hidden}
+.tb button{width:46px;height:44px;padding:0;display:grid;place-content:center;color:var(--ink)}.tb .grp button{background:none}#gear{width:48px;height:48px;border-radius:50%}#gear[aria-current]{color:var(--acc)}
+h1{margin:14px 0 0}#mese{background:none;padding:0;font-size:34px;font-weight:700;letter-spacing:-.8px;line-height:1.15;text-align:left}#mese:disabled{color:inherit;cursor:default}#mese:disabled::after{display:none}#mese::after{content:"";display:inline-block;width:9px;height:9px;border:solid var(--acc);border-width:0 3px 3px 0;border-radius:1px;transform:translateY(-6px) rotate(45deg);margin-left:12px}
+#wt{font-size:17px;font-weight:600;letter-spacing:0;color:var(--mute);margin:2px 0 0!important;text-align:left!important}
+#hm{display:grid;gap:14px;margin-top:14px;background:var(--bg);border-radius:26px;padding:18px 16px 12px}#don{position:relative;width:min(280px,100%);margin:auto}#don svg{display:block;width:100%}#don path:focus{outline:none}#don path:focus-visible{stroke:var(--ink)}#don path{cursor:pointer;stroke:var(--bg);stroke-width:2}#don path.off{opacity:.3}#don text{font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#don div{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none}#tot{font-size:27px;font-weight:700;letter-spacing:-.8px;line-height:1.1}#dl0{font-size:14px;color:var(--mute);max-width:130px;line-height:1.25}
 #top{list-style:none;margin:8px 0 0;padding:0}#top button::after{content:"›";grid-column:4;grid-row:1;color:var(--mute);font-size:22px;line-height:1}#top button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:14px minmax(0,1fr) auto auto;gap:0 10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule);font-size:17px}
-#top button:focus-visible{outline:3px solid var(--acc)}#top i{width:14px;height:14px;border-radius:4px}#top b{font-weight:600;overflow-wrap:anywhere}#top small{grid-column:2/-1;color:var(--mute)}
-.k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
-.k>*{all:unset;box-sizing:border-box;background:color-mix(in srgb,var(--hi) 10%,transparent);border-radius:8px;padding:10px;display:flex;flex-direction:column;min-width:0}.k button{cursor:pointer;background:color-mix(in srgb,var(--hi) 20%,transparent)}.k button:focus-visible{outline:3px solid var(--hi)}
-.k span{font-size:13px;color:color-mix(in srgb,var(--hi) 88%,var(--h))}.k b{font-size:clamp(14px,4.2vw,20px);font-weight:600}
-#ha table{width:100%;border-collapse:collapse;margin-top:14px}#ha td,#ha th{padding:9px 0 9px 8px;text-align:right;border-top:1px solid color-mix(in srgb,var(--hi) 19%,transparent);font-weight:400;color:var(--hi);font-size:clamp(13px,3.8vw,16px)}#ha thead th{border:0;color:color-mix(in srgb,var(--hi) 88%,var(--h));font-size:13px}#ha th:first-child{text-align:left;padding-left:0}#ha td:nth-child(2){font-weight:600}
-.note{background:var(--soft);padding:14px 0}.note .w{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}.note .b{margin:0}
+#top button:focus-visible{outline:3px solid var(--acc)}#top i{width:14px;height:14px;border-radius:50%}#top b{font-weight:600;overflow-wrap:anywhere}#top small{grid-column:2/-1;color:var(--mute)}
+.k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.k>*{all:unset;box-sizing:border-box;background:var(--bg);border-radius:20px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}.k button{cursor:pointer}.k button:focus-visible{outline:3px solid var(--acc)}.k button span{color:var(--acc);font-weight:600}
+.k span{font-size:13px;line-height:1.25;color:var(--mute)}.k b{font-size:clamp(14px,4.1vw,20px);font-weight:700;letter-spacing:-.4px;margin-top:4px}
+#ha{background:var(--bg);border-radius:26px;padding:8px 16px;margin-top:14px}#ha table{width:100%;border-collapse:collapse}#ha td,#ha th{padding:11px 0 11px 8px;text-align:right;border-top:1px solid var(--rule);font-weight:400;font-size:clamp(13px,3.7vw,16px)}#ha thead th{border:0;color:var(--mute);font-size:13px}#ha th:first-child{text-align:left;padding-left:0}#ha td:nth-child(2){font-weight:600}
+.note{background:var(--bg);border-radius:26px;padding:16px;margin:16px auto 0;width:min(1008px,calc(100% - 32px))}.note .w{padding:0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}.note .b{margin:0}#im{width:auto;margin-top:0;background:var(--soft)}
 @media(min-width:700px){#hm{grid-template-columns:270px minmax(0,1fr);gap:40px;align-items:center}}
 </style>
 <header><div class="w">
-<div class="nav"><button id="prev">‹</button><h1><button id="mese" aria-haspopup="dialog" title="Scegli mese e anno"></button></h1><button id="next">›</button></div>
+<div class="tb"><div class="grp gl"><button id="prev"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button id="gear" class="gl" data-t="s" aria-label="Impostazioni" title="Impostazioni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 2.5h3.4l.5 2.7 1.9 1.1 2.6-.9 1.7 2.9-2.1 1.8v2.2l2.1 1.8-1.7 2.9-2.6-.9-1.9 1.1-.5 2.7h-3.4l-.5-2.7-1.9-1.1-2.6.9-1.7-2.9 2.1-1.8v-2.2L3.600 8.300l1.700-2.900 2.600.9 1.900-1.100z"/><circle cx="12" cy="11.200" r="3"/></svg></button></div>
+<h1><button id="mese" aria-haspopup="dialog" title="Scegli mese e anno"></button></h1>
 <div id="hm"><div id="don"><svg viewBox="0 0 200 200" role="group" aria-label="Uscite del mese per categoria"></svg><div aria-live="polite"><span id="tot" class="n"></span><span id="dl0"></span></div></div>
 <div><b style="font-weight:600" id="tt"></b><ol id="top"></ol><p id="delta" style="margin:8px 0 0;color:var(--mute);font-size:15px"></p></div></div>
 <div class="k" id="km"></div><h2 id="wt" style="text-align:center;margin:14px 0 0">Ultimi 12 mesi</h2><div id="ha"></div>
@@ -49,18 +57,18 @@ header{background:var(--h);color:var(--hi);padding:calc(16px + env(safe-area-ins
 <main class="w">
 <style>
 .row{all:unset;box-sizing:border-box;cursor:pointer;width:100%;padding:11px 0;border-top:1px solid var(--rule);display:grid;gap:2px}.row .l{display:flex;justify-content:space-between;gap:12px}.row .l>:last-child{flex:none;text-align:right}.row:focus-visible{outline:3px solid var(--acc)}.row b{font-weight:600;overflow-wrap:anywhere}
-.row .t{grid-column:1/-1;height:8px;margin:3px 0}.row .t i{display:block;height:100%;background:var(--acc);border-radius:0 4px 4px 0}
+.row .t{grid-column:1/-1;height:8px;margin:3px 0}.row .t i{display:block;height:100%;background:var(--acc);border-radius:4px}
 </style>
 <div id="vm"><section><h2 id="ct"></h2><p class="m" id="cm" style="margin:-4px 0 12px"></p><div id="cats"></div><div class="b"><button id="seeall">Vedi le spese del mese</button></div></section></div>
 
 <style>
 .ch{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));position:relative}
 .ch button{all:unset;box-sizing:border-box;position:relative;cursor:pointer;height:100%;z-index:1}.ch button:focus-visible{outline:3px solid var(--acc)}
-.ch button.s{background:color-mix(in srgb,var(--acc) 12%,transparent)}.ch i{position:absolute;border-radius:3px 3px 0 0;background:var(--c,var(--dim))}.ch i.g{border-radius:0 0 3px 3px}.ch .s i{background:var(--c,var(--acc))}
+.ch button.s{border-radius:6px;background:color-mix(in srgb,var(--acc) 12%,transparent)}.ch i{position:absolute;border-radius:5px 5px 1px 1px;background:var(--c,var(--dim))}.ch i.g{border-radius:0 0 3px 3px}.ch .s i{background:var(--c,var(--acc))}
 .ch u{position:absolute;left:0;right:0;border-top:1px solid var(--rule);text-decoration:none}.ch u.z{border-color:var(--mute)}.ch u span{position:absolute;right:100%;top:-10px;padding-right:6px;font-size:13px;color:var(--mute)}
 .big{margin:10px 0 0 46px}.big .ch{height:230px}
 .ax{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));text-align:center;font-size:13px;color:var(--mute);padding-top:4px}.ax span{font-size:11.5px;letter-spacing:-.3px}.ax .s{color:var(--ink);font-weight:700}
-.two{display:grid;gap:28px 40px}.cap{min-height:24px;margin:2px 0 8px}.key{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.two{display:grid;gap:28px 40px}.cap{min-height:24px;margin:2px 0 8px}.key{display:inline-block;width:12px;height:12px;border-radius:6px;margin-right:6px}
 #mini{display:grid;gap:28px 32px}#mini .ch{height:110px;margin-top:8px}#mini .hd{display:flex;justify-content:space-between;gap:12px}
 #par{position:relative;height:270px;margin:22px 44px 0 0;display:grid}#par .ch u span{right:auto;left:100%;padding:0 0 0 6px}
 #par .bs{display:grid;height:100%;position:relative}#par .bs i{bottom:0;left:6%;right:6%;background:var(--pb)}#par .bs .s i{background:var(--pb)}#par .ov{position:absolute;inset:0;pointer-events:none;z-index:2}#par .ov span{position:absolute;transform:translateX(-50%);font-size:11px;letter-spacing:-.4px;font-weight:600;line-height:1.2;background:var(--bg);border-radius:3px;padding:0 1px;white-space:nowrap}#par .ov b{position:absolute;width:7px;height:7px;margin:0 0 -3.5px -3.5px;border-radius:50%;background:var(--pl);box-shadow:0 0 0 1.5px var(--bg)}@media(min-width:760px){#par .ov span{font-size:14px}}#par svg{z-index:1;pointer-events:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -80,24 +88,26 @@ header{background:var(--h);color:var(--hi);padding:calc(16px + env(safe-area-ins
 
 <style>
 .fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fl #q,.fl #qs{grid-column:1/-1}@media(min-width:760px){.fl{grid-template-columns:2fr 1fr 1fr 1fr}.fl #q,.fl #qs{grid-column:auto}}
-#list button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+#list button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;position:relative}#list button+button::before{content:"";position:absolute;top:0;left:50px;right:0;border-top:1px solid var(--rule)}#list i{width:38px;height:38px;border-radius:50%;display:grid;place-content:center;font-style:normal;font-weight:700;font-size:16px;box-shadow:inset 0 1px 0 #ffffff73,inset 0 0 0 .5px #0002}
 #list button:focus-visible{outline:3px solid var(--acc)}#list strong{font-weight:600;overflow-wrap:anywhere;display:block}
 </style>
 <div id="vd"><section><div class="fl"><input id="q" type="search" placeholder="Cerca" aria-label="Cerca nelle spese"><select id="qm" aria-label="Mese"></select><select id="qc" aria-label="Categoria"></select><select id="qs" aria-label="Ordina"><option value="d">Più recenti</option><option value="o">Meno recenti</option><option value="a">Importo più alto</option><option value="b">Importo più basso</option><option value="c">Categoria</option></select></div><div class="b" style="align-items:center;justify-content:space-between"><span id="cnt" aria-live="polite" style="flex:1 1 200px"></span><button id="gox">Esporta in Excel</button></div><div id="list"></div></section></div>
 
 <style>
-.sw{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 6px}.sw button{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;border:1px solid var(--mute)}.sw button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:3px}
-.sw .auto{background:linear-gradient(135deg,#fff 50%,#0d1416 50%)}.cu{display:flex;align-items:center;gap:12px}.cu input{width:60px;padding:4px;flex:none}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 6px}.sw button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 22%,transparent),inset 0 2px 1px #ffffff59}.sw button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:3px}
+.sw .auto{background:linear-gradient(135deg,#fff 50%,#0d1416 50%)}.cu{display:flex;align-items:center;gap:12px}.cu input{width:52px;padding:4px;border-radius:26px;flex:none}
 #vs h3{margin:18px 0 0}.rg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rg input{-webkit-appearance:none;appearance:none}
-.cr{display:flex;gap:10px;margin:0;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}.cr input[type=text]{flex:1}.cr button{flex:none;width:44px;padding:0;font-size:22px;line-height:1}.cr small{flex:none;color:var(--mute);width:52px;text-align:right}.cr.of input[type=text]{opacity:.6}
+.cr{display:flex;gap:10px;margin:0;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}.cr input[type=text]{flex:1;background:none;padding:8px 0;text-overflow:ellipsis}.cr input[type=text]:focus{background:var(--soft);padding:8px 10px}
+.cr input[type=checkbox]{-webkit-appearance:none;appearance:none;width:52px;height:31px;min-height:31px;padding:0;border-radius:16px;background:color-mix(in srgb,var(--ink) 18%,var(--bg));position:relative;transition:background .2s;cursor:pointer}.cr input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0004;transition:left .2s}.cr input[type=checkbox]:checked{background:#2fb350}.cr input[type=checkbox]:checked::after{left:23px}
+.cr button{background:none;color:var(--mute);flex:none;width:36px;padding:0;font-size:22px;line-height:1}.cr small{flex:none;color:var(--mute);width:52px;text-align:right}.cr.of input[type=text]{opacity:.6}
 </style>
 <style>
-#vi .card{border:1px solid var(--rule);border-radius:12px;padding:14px;margin-top:14px}#vi .card .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 6px}.nums div{background:var(--soft);border-radius:10px;padding:12px}.nums b{display:block;font-size:clamp(16px,5vw,24px);font-weight:600}
+#vi .card{background:var(--soft);border-radius:20px;padding:14px;margin-top:14px}#vi .card .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 6px}.nums div{background:var(--soft);border-radius:18px;padding:12px}.nums b{display:block;font-size:clamp(16px,5vw,24px);font-weight:600}
 #lk form{display:grid;gap:14px;max-width:420px}#lk input,.pin{font-size:22px;letter-spacing:.2em}.lc{position:relative;height:230px;margin:10px 0 0 54px;touch-action:pan-y;cursor:pointer}.lc:focus-visible{outline:3px solid var(--acc);outline-offset:4px}.lc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .lc u{position:absolute;left:0;right:0;border-top:1px solid var(--rule);text-decoration:none}.lc u.z{border-color:var(--mute)}.lc u span{position:absolute;right:100%;top:-10px;padding-right:6px;font-size:13px;color:var(--mute);white-space:nowrap}.lc i{position:absolute;border-radius:2px}.lc s{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--acc) 14%,transparent)}.lc .dot{width:9px;height:9px;border-radius:50%;margin:0 0 -4.5px -4.5px;box-shadow:0 0 0 2px var(--bg)}
 .lx{position:relative;height:22px;margin-left:54px;font-size:13px;color:var(--mute)}.lx span{position:absolute;transform:translateX(-50%);white-space:nowrap;padding-top:3px}
-#ty{display:grid;gap:16px;align-items:center}#ty svg{width:min(230px,100%);margin:auto;display:block}#ty path{stroke:var(--bg);stroke-width:2}#ty ul{list-style:none;margin:0;padding:0}#ty li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:9px 0;border-top:1px solid var(--rule)}#ty li i{width:14px;height:14px;border-radius:4px}@media(min-width:700px){#ty{grid-template-columns:260px minmax(0,1fr)}}
+#ty{display:grid;gap:16px;align-items:center}#ty svg{width:min(230px,100%);margin:auto;display:block}#ty path{stroke:var(--bg);stroke-width:2}#ty ul{list-style:none;margin:0;padding:0}#ty li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:9px 0;border-top:1px solid var(--rule)}#ty li i{width:14px;height:14px;border-radius:50%}@media(min-width:700px){#ty{grid-template-columns:260px minmax(0,1fr)}}
 .hist{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.hist td,.hist th{padding:9px 0 9px 6px;text-align:right;border-top:1px solid var(--rule);font-weight:400}.hist th{color:var(--mute);font-size:13px}.hist td:first-child,.hist th:first-child{text-align:left;padding-left:0}.hist button{border:0;background:none;padding:4px 0;min-height:32px;text-decoration:underline;text-align:left}
 details summary{cursor:pointer;min-height:36px;padding-top:8px}.ir{border-top:1px solid var(--rule);padding:12px 0}.ir .l{display:grid;grid-template-columns:44px minmax(0,1fr) 72px;gap:8px;margin:6px 0}.ir .l button{padding:0;font-size:20px}.ir select{padding:9px 6px}
 </style>
@@ -115,13 +125,13 @@ details summary{cursor:pointer;min-height:36px;padding-top:8px}.ir{border-top:1p
 <section><h2>Accesso</h2><p class="m" id="bs"></p><div class="b"><button id="bl">Blocca ora</button><button id="bp">Cambia codice</button><button id="bb"></button></div></section>
 </div></div>
 <div id="vs"><section><h2>Lingua</h2><div class="b" id="lng" role="group" aria-label="Lingua"><button data-l="it" lang="it">Italiano</button><button data-l="en" lang="en">English</button></div></section><section><h2>Colori</h2><h3 id="hb">Sfondo</h3><div class="sw" id="sb" role="group" aria-labelledby="hb"></div><label class="cu m"><input type="color" id="kb">Scegli un altro colore</label>
-<h3 id="hh">Fascia in alto e pulsanti</h3><div class="sw" id="sh" role="group" aria-labelledby="hh"></div><label class="cu m"><input type="color" id="kh">Scegli un altro colore</label>
+<h3 id="hh">Colore principale</h3><div class="sw" id="sh" role="group" aria-labelledby="hh"></div><label class="cu m"><input type="color" id="kh">Scegli un altro colore</label>
 <p class="m">Testi e grafici si adattano da soli per restare leggibili.</p><button id="kr">Torna ai colori originali</button></section>
 <section id="sx"><h2>Esporta le spese</h2><p class="m" style="margin:0 0 12px">Crea un file Excel con data, importo, categoria e descrizione.</p>
 <div class="rg"><label>Dal<input type="date" id="xa"></label><label>Al<input type="date" id="xb"></label></div>
 <div class="b"><button data-r="m">Questo mese</button><button data-r="y">Quest'anno</button><button data-r="12">Ultimi 12 mesi</button><button data-r="all">Tutte</button></div>
 <p id="xc" aria-live="polite"></p><button id="xgo" class="p">Esporta in Excel</button></section>
-<section><h2>Categorie</h2><p class="m" style="margin:0 0 12px">Spunta quelle da proporre quando inserisci una spesa. Tocca un nome per cambiarlo: si aggiorna in tutte le spese.</p>
+<section><h2>Categorie</h2><p class="m" style="margin:0 0 12px">Attiva quelle da proporre quando inserisci una spesa. Tocca un nome per cambiarlo: si aggiorna in tutte le spese.</p>
 <form class="b" id="cf" style="flex-wrap:nowrap"><input id="cn" maxlength="30" placeholder="Nuova categoria" aria-label="Nuova categoria"><button class="p" style="flex:none">Aggiungi</button></form><div id="cl"></div></section>
 <section><h2>Dati e backup</h2><p>I dati sono salvati solo in questo browser, su questo dispositivo. Fai un backup ogni tanto: serve anche per spostarli altrove, e comprende entrate, categorie e colori.</p>
 <div class="b"><button id="copy" class="p">Copia backup</button><button id="dl">Scarica backup</button></div>
@@ -131,33 +141,35 @@ details summary{cursor:pointer;min-height:36px;padding-top:8px}.ir{border-top:1p
 </main>
 
 <style>
-#bar{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--rule);z-index:5;padding:10px 0 calc(14px + var(--sb))}#bar .w{display:grid;grid-template-columns:repeat(4,auto) 40px;gap:2px}
-#bar button{padding:4px 6px;min-height:50px;line-height:1.15;white-space:nowrap;font-size:clamp(13px,3.7vw,16px);letter-spacing:-.2px}#bar button:not(.p){border:0;color:var(--mute)}#bar button[aria-current]{background:var(--soft);color:var(--ink);font-weight:700}#add{position:fixed;right:16px;bottom:calc(92px + var(--sb));z-index:5;width:58px;height:58px;padding:0;border-radius:50%;font-size:30px;line-height:1;box-shadow:0 3px 14px #0006}#bar svg{display:block;margin:auto}
-dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);width:min(460px,calc(100% - 24px));padding:20px;max-height:92dvh;overflow:auto}dialog::backdrop{background:#0009}
-dialog form{display:grid;gap:14px}dialog label{font-weight:600;font-size:15px}.am{display:flex;gap:8px}.am input{font-size:26px}.am button{width:56px;font-size:24px;padding:0;flex:none}.err{color:var(--bad);margin:0;font-weight:600}.ck{display:flex;gap:10px;align-items:center}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(162px + var(--sb));z-index:6;margin:auto;max-width:460px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px}#toast button{background:none;border:0;font-weight:700;text-decoration:underline}
+#bar{position:fixed;left:max(14px,env(safe-area-inset-left,0px));right:calc(max(14px,env(safe-area-inset-right,0px)) + 72px);bottom:calc(10px + var(--sb)*.72);z-index:5;max-width:460px;margin:auto;border-radius:32px;padding:4px}
+#bar .w{padding:0;display:grid;grid-template-columns:1fr 1fr 1fr 1.18fr}#bar button{background:none;border-radius:28px;padding:5px 0 4px;min-height:54px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:clamp(9.8px,2.7vw,10.5px);font-weight:600;letter-spacing:-.2px;line-height:1.1;white-space:nowrap}#bar button[aria-current]{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--acc)}
+#add{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(10px + var(--sb)*.72);z-index:5;width:62px;height:62px;padding:0;border-radius:50%;display:grid;place-content:center;background:color-mix(in srgb,var(--acc) 88%,transparent);color:var(--on)}
+@media(min-width:700px){#bar{right:0;left:0}#add{right:calc(50% - 304px)}}
+dialog{border:0;border-radius:34px;background:var(--bg);color:var(--ink);width:min(480px,calc(100% - 16px));padding:26px 20px 20px;margin:auto auto calc(8px + var(--kb,0px));max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - var(--kb,0px));overflow:auto;overscroll-behavior:contain;box-shadow:inset 0 1px 0 light-dark(#fff,#ffffff33),0 20px 60px #0006}dialog::before{content:"";position:absolute;top:8px;left:calc(50% - 18px);width:36px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--ink) 24%,transparent)}dialog::backdrop{background:#0000005c}
+dialog[open]{animation:up .32s cubic-bezier(.2,.9,.3,1)}@keyframes up{from{transform:translateY(60px);opacity:0}}dialog .b button{min-height:50px;border-radius:25px}dialog label>input,dialog label>select{margin-top:5px;font-weight:400;font-size:17px}dialog #n1,dialog #n2{font-size:22px}.ir input,.ir select{font-size:17px}#as{margin-top:8px}@media(min-width:700px){dialog{margin:auto}dialog::before{display:none}}
+dialog form{display:grid;gap:14px}dialog label{font-weight:600;font-size:15px}.sg{display:grid;grid-template-columns:1fr 1fr;padding:3px;background:var(--soft);border-radius:22px}.sg button{background:none;min-height:40px}.sg button[aria-pressed=true]{background:light-dark(#fff,#636366);box-shadow:0 2px 8px #0002,inset 0 0 0 .5px #0001;color:light-dark(#000,#fff);font-weight:600}.am{display:flex;gap:8px}.am input{font-size:26px}.am button{width:56px;font-size:24px;padding:0;flex:none}.err{color:var(--bad);margin:0;font-weight:600}.ck{display:flex;gap:10px;align-items:center}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(88px + var(--sb));z-index:6;margin:auto;width:fit-content;max-width:min(460px,calc(100% - 32px));padding:12px 20px;border-radius:26px;font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:14px;background:color-mix(in srgb,var(--bg) 86%,transparent)}#toast button{background:none;padding:0;min-height:32px;font-weight:600;color:var(--acc)}
 </style>
-<nav id="bar" aria-label="Sezioni"><div class="w"><button data-t="m">Mese</button><button data-t="a">Ultimi<br>12 mesi</button><button data-t="d">Dettaglio</button><button data-t="i">Investimenti</button><button data-t="s" aria-label="Impostazioni" title="Impostazioni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 2.5h3.4l.5 2.7 1.9 1.1 2.6-.9 1.7 2.9-2.1 1.8v2.2l2.1 1.8-1.7 2.9-2.6-.9-1.9 1.1-.5 2.7h-3.4l-.5-2.7-1.9-1.1-2.6.9-1.7-2.9 2.1-1.8v-2.2L3.600 8.300l1.700-2.900 2.600.9 1.900-1.100z"/><circle cx="12" cy="11.200" r="3"/></svg></button></div></nav>
-<button id="add" class="p" aria-label="Aggiungi spesa" title="Aggiungi spesa">+</button>
-<dialog id="dlg" aria-labelledby="ft"><form id="f" novalidate><h2 id="ft" style="margin:0"></h2>
+<nav id="bar" class="gl" aria-label="Sezioni"><div class="w"><button data-t="m"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M16 3.600a9 9 0 0 1 4.400 4.400H16z"/></svg>Mese</button><button data-t="a"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>12 mesi</button><button data-t="d"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg>Dettaglio</button><button data-t="i"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Investimenti</button></div></nav>
+<button id="add" class="gl" aria-label="Aggiungi spesa o entrata" title="Aggiungi spesa o entrata"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
+<dialog id="dlg" aria-labelledby="ft"><form id="f" novalidate><h2 id="ft" style="margin:0"></h2><div class="sg" id="kd" role="group" aria-label="Tipo di voce"><button type="button" data-k="out">Spesa</button><button type="button" data-k="in">Entrata</button></div>
 <div><label for="a">Importo in euro</label><div class="am"><input id="a" inputmode="decimal" autocomplete="off" placeholder="0,00"><button type="button" data-plus="a" aria-label="Somma un altro importo">+</button></div><div class="m" id="as" aria-live="polite">Puoi sommare più importi, per esempio 6,99+3+2,99</div></div>
 <label>Data<input id="d" type="date"></label>
 <label>Descrizione<input id="n" maxlength="120" placeholder="Facoltativa" autocomplete="off" list="dsc"></label><datalist id="dsc"></datalist>
-<label>Categoria<select id="c"></select></label>
+<label id="cl0">Categoria<select id="c"></select></label>
 <label id="ncl" hidden>Nome della nuova categoria<input id="nc" maxlength="30"></label>
-<div id="wb"><label class="ck"><input id="wk" type="checkbox">Rimborsata dal welfare</label><label id="wl" hidden style="display:block;margin-top:10px">Importo rimborsato<input id="wa" inputmode="decimal" autocomplete="off"></label></div>
 <p class="err" id="err" role="alert" hidden></p>
 <div class="b" style="margin:0"><button class="p" style="flex:1">Salva</button><button type="button" id="no">Annulla</button></div>
 <div class="b" style="margin:0" id="ed"><button type="button" id="dup">Ripeti con data di oggi</button><button type="button" id="del" style="color:var(--bad)">Elimina</button></div></form></dialog>
-<dialog id="dli" aria-labelledby="fi"><form id="fe" novalidate><h2 id="fi" style="margin:0"></h2><div><label for="ia">Totale delle entrate del mese</label><div class="am"><input id="ia" inputmode="decimal" autocomplete="off" placeholder="0,00"><button type="button" data-plus="ia" aria-label="Somma un altro importo">+</button></div><div class="m">Puoi sommare o sottrarre importi. Lascia vuoto per togliere il valore.</div></div><p class="err" id="erri" role="alert" hidden>Scrivi un importo valido, per esempio 1.650,00.</p><div class="b" style="margin:0"><button class="p" style="flex:1">Salva</button><button type="button" id="noi">Annulla</button></div></form></dialog>
+
 <style>
-.wh{position:relative;display:grid;grid-template-columns:3fr 2fr;gap:12px;margin:14px 0}.wh::before{content:"";position:absolute;left:0;right:0;top:88px;height:44px;background:var(--soft);border-radius:8px}
+.wh{position:relative;display:grid;grid-template-columns:3fr 2fr;gap:12px;margin:14px 0}.wh::before{content:"";position:absolute;left:0;right:0;top:88px;height:44px;background:var(--soft);border-radius:22px}
 .wh>div{position:relative;height:220px;padding:88px 0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask:linear-gradient(#0000,#000 40%,#000 60%,#0000);mask:linear-gradient(#0000,#000 40%,#000 60%,#0000);border-radius:8px}.wh>div::-webkit-scrollbar{display:none}
 .wh button{display:block;width:100%;height:44px;border:0;background:none;padding:0;scroll-snap-align:center;font-size:19px;color:var(--mute)}.wh button[aria-selected=true]{color:var(--ink);font-weight:700}
 </style>
 <dialog id="dlp" aria-labelledby="pi"><h2 id="pi" style="margin:0">Scegli mese e anno</h2><div class="wh"><div id="wm" role="listbox" aria-label="Mese" tabindex="0"></div><div id="wy" role="listbox" aria-label="Anno" tabindex="0"></div></div>
 <div class="b" style="margin:0"><button class="p" id="pgo" style="flex:1">Vai</button><button id="pnow">Oggi</button><button id="pno">Annulla</button></div></dialog>
-<dialog id="dlc" aria-labelledby="ci"><form id="fc2"><h2 id="ci" style="margin:0"></h2><p id="cx" style="margin:0"></p><label>Sposta le spese in<select id="cm2"></select></label><div class="b" style="margin:0"><button class="p" style="flex:1">Sposta ed elimina</button><button type="button" id="cno">Annulla</button></div><p class="m" style="margin:0">Se vuoi solo non vederla più tra le scelte, annulla e togli la spunta: le spese passate restano dove sono.</p></form></dialog>
+<dialog id="dlc" aria-labelledby="ci"><form id="fc2"><h2 id="ci" style="margin:0"></h2><p id="cx" style="margin:0"></p><label>Sposta le spese in<select id="cm2"></select></label><div class="b" style="margin:0"><button class="p" style="flex:1">Sposta ed elimina</button><button type="button" id="cno">Annulla</button></div><p class="m" style="margin:0">Se vuoi solo non vederla più tra le scelte, annulla e disattivala: le spese passate restano dove sono.</p></form></dialog>
 <dialog id="din" aria-labelledby="dit"><form id="df" novalidate><h2 id="dit" style="margin:0"></h2>
 <label>Nome<input id="fn" maxlength="60" autocomplete="off" placeholder="Per esempio, ETF mondo"></label><label>Tipo di investimento<select id="ft2"></select></label>
 <label>Come versi<select id="fm2"><option value="once">Solo cifra iniziale</option><option value="monthly">Solo cifra mensile</option><option value="both">Cifra iniziale e cifra mensile</option></select></label>
@@ -169,7 +181,7 @@ dialog form{display:grid;gap:14px}dialog label{font-weight:600;font-size:15px}.a
 <p class="err" id="fr" role="alert" hidden></p><div class="b" style="margin:0"><button class="p" style="flex:1">Salva</button><button type="button" data-x0>Annulla</button><button type="button" id="fd" style="color:var(--bad)">Elimina</button></div></form></dialog>
 <dialog id="dir" aria-labelledby="dih"><form id="rf" novalidate><h2 id="dih" style="margin:0">Rendimenti del mese</h2><label>Mese<select id="rm"></select></label><p class="m" style="margin:0">Scrivi il rendimento in percentuale o in euro. Con ± lo rendi negativo. Lascia vuoto se non lo conosci ancora, 0 se non c'è stato.</p><div id="rl"></div><p class="err" id="re" role="alert" hidden></p><div class="b" style="margin:0"><button class="p" style="flex:1">Salva</button><button type="button" data-x0>Annulla</button></div></form></dialog>
 <dialog id="dip" aria-labelledby="pih"><form id="pf"><h2 id="pih" style="margin:0"></h2><p id="pip" style="margin:0"></p><label id="pl1">Nuovo codice<input class="pin" id="n1" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></label><label id="pl2">Ripeti il nuovo codice<input class="pin" id="n2" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></label><p class="err" id="pe" role="alert" hidden></p><div class="b" style="margin:0"><button class="p" id="po" style="flex:1"></button><button type="button" data-x0>Annulla</button></div></form></dialog>
-<div id="toast" role="status" hidden><span id="tx"></span><button id="undo">Annulla</button></div>
+<div id="toast" class="gl" role="status" hidden><span id="tx"></span><button id="undo">Annulla</button></div>
 
 <script>
 {
@@ -220,7 +232,7 @@ const EN={"Ultimi 12 mesi":"Last 12 months",
 "Colori":"Colours",
 "Sfondo":"Background",
 "Scegli un altro colore":"Choose another colour",
-"Fascia in alto e pulsanti":"Top band and buttons",
+"Colore principale":"Main colour",
 "Testi e grafici si adattano da soli per restare leggibili.":"Text and charts adapt on their own to stay readable.",
 "Torna ai colori originali":"Restore the original colours",
 "Esporta le spese":"Export expenses",
@@ -231,7 +243,7 @@ const EN={"Ultimi 12 mesi":"Last 12 months",
 "Quest'anno":"This year",
 "Tutte":"All",
 "Categorie":"Categories",
-"Spunta quelle da proporre quando inserisci una spesa. Tocca un nome per cambiarlo: si aggiorna in tutte le spese.":"Tick the ones to offer when you add an expense. Tap a name to change it: it updates in every expense.",
+"Attiva quelle da proporre quando inserisci una spesa. Tocca un nome per cambiarlo: si aggiorna in tutte le spese.":"Turn on the ones to offer when you add an expense. Tap a name to change it: it updates in every expense.",
 "Aggiungi":"Add",
 "Dati e backup":"Data and backup",
 "I dati sono salvati solo in questo browser, su questo dispositivo. Fai un backup ogni tanto: serve anche per spostarli altrove, e comprende entrate, categorie e colori.":"Your data is saved only in this browser, on this device. Make a backup now and then: it also lets you move your data elsewhere, and it includes income, categories and colours.",
@@ -252,21 +264,16 @@ const EN={"Ultimi 12 mesi":"Last 12 months",
 "Importo":"Amount",
 "Descrizione":"Description",
 "Nome della nuova categoria":"Name of the new category",
-"Rimborsata dal welfare":"Reimbursed by welfare",
-"Importo rimborsato":"Amount reimbursed",
 "Salva":"Save",
 "Annulla":"Cancel",
 "Ripeti con data di oggi":"Repeat with today's date",
 "Elimina":"Delete",
-"Totale delle entrate del mese":"Total income for the month",
-"Puoi sommare o sottrarre importi. Lascia vuoto per togliere il valore.":"You can add or subtract amounts. Leave empty to remove the value.",
-"Scrivi un importo valido, per esempio 1.650,00.":"Enter a valid amount, for example 1,650.00.",
 "Scegli mese e anno":"Choose month and year",
 "Vai":"Go",
 "Oggi":"Today",
 "Sposta le spese in":"Move the expenses to",
 "Sposta ed elimina":"Move and delete",
-"Se vuoi solo non vederla più tra le scelte, annulla e togli la spunta: le spese passate restano dove sono.":"If you only want to stop seeing it among the choices, cancel and untick it: past expenses stay where they are.",
+"Se vuoi solo non vederla più tra le scelte, annulla e disattivala: le spese passate restano dove sono.":"If you only want to stop seeing it among the choices, cancel and turn it off: past expenses stay where they are.",
 "Nome":"Name",
 "Tipo di investimento":"Type of investment",
 "Come versi":"How you pay in",
@@ -291,7 +298,6 @@ const EN={"Ultimi 12 mesi":"Last 12 months",
 "Nuova categoria":"New category",
 "Sezioni":"Sections",
 "Impostazioni":"Settings",
-"Aggiungi spesa":"Add expense",
 "0,00":"0.00",
 "Somma un altro importo":"Add another amount",
 "Facoltativa":"Optional",
@@ -331,14 +337,11 @@ const EN={"Ultimi 12 mesi":"Last 12 months",
 "meno":"less",
 "in linea con la media {0}":"in line with the average {0}",
 "Confronto con la media mensile {0}.":"Compared with the monthly average {0}.",
-"Entrate ✎":"Income ✎",
 "Tasso di risparmio":"Savings rate",
 "{0} per categoria":"{0} by category",
 "{0}{1} sulla media di {2}":"{0}{1} vs average of {2}",
 "in linea con la media":"in line with the average",
 "mai nei mesi precedenti":"never in previous months",
-"Rimborsi welfare":"Welfare refunds",
-"Non sono uscite: si sommano ai risparmi":"Not spending: they are added to savings",
 "Totale":"Total",
 "Media mese":"Monthly avg",
 "Media giorno":"Daily avg",
@@ -356,14 +359,10 @@ const EN={"Ultimi 12 mesi":"Last 12 months",
 "È la categoria più costosa.":"It's the most expensive category.",
 "Nessuna spesa in questi 12 mesi":"No expenses in these 12 months",
 "Tutto l'anno":"Whole year",
-"Tutte le categorie":"All categories",
 "voce":"item",
 "voci":"items",
 ", {0} di uscite":", {0} spent",
-", {0} rimborsati dal welfare":", {0} reimbursed by welfare",
-"Nessuna spesa trovata.":"No expenses found.",
 "Senza descrizione":"No description",
-"Rimborso welfare":"Welfare refund",
 "Mostrate le prime 300. Usa i filtri per vedere le altre.":"Showing the first 300. Use the filters to see the others.",
 "Automatico, chiaro o scuro come il dispositivo":"Automatic, light or dark like the device",
 "Bianco":"White",
@@ -385,16 +384,11 @@ const EN={"Ultimi 12 mesi":"Last 12 months",
 "Giallo":"Yellow",
 "Non ci sono ancora spese da esportare.":"There are no expenses to export yet.",
 "Scegli due date valide: la prima non può venire dopo la seconda.":"Choose two valid dates: the first can't be after the second.",
-"{0} {1}, {2} di uscite{3}":"{0} {1}, {2} spent{3}",
-" e {0} di rimborsi welfare":" and {0} in welfare refunds",
 "Nessuna spesa in questo periodo.":"No expenses in this period.",
-"Per i rimborsi, non si elimina":"For refunds, can't be deleted",
-"Spese ":"Expenses ",
 "Mese precedente":"Previous month",
 "Anno precedente":"Previous year",
 "Mese successivo":"Next month",
 "Anno successivo":"Next year",
-"Welfare (rimborso)":"Welfare (refund)",
 "+ Nuova categoria":"+ New category",
 "Totale: ":"Total: ",
 "Modifica spesa":"Edit expense",
@@ -402,12 +396,9 @@ const EN={"Ultimi 12 mesi":"Last 12 months",
 "Scrivi un importo valido, per esempio 12,50.":"Enter a valid amount, for example 12.50.",
 "Scegli una data valida.":"Choose a valid date.",
 "Dai un nome alla nuova categoria.":"Give the new category a name.",
-"Il rimborso deve essere maggiore di zero e non superare la spesa.":"The refund must be more than zero and not exceed the expense.",
 "Salvata: {0} in {1}":"Saved: {0} in {1}",
 "Aggiunta, ma non salvata sul dispositivo":"Added, but not saved on the device",
 "Spesa eliminata":"Expense deleted",
-"Entrate di {0}":"Income for {0}",
-"È una spesa di esempio":"This is a sample expense",
 "Ultimo dei 12 mesi":"Last of the 12 months",
 "Aggiunta: {0}":"Added: {0}",
 "\"{0}\" c'è già":"\"{0}\" already exists",
@@ -430,7 +421,6 @@ const EN={"Ultimi 12 mesi":"Last 12 months",
 "spese-dal-{0}-al-{1}.xlsx":"expenses-from-{0}-to-{1}.xlsx",
 " Investimenti ripristinati: si aprono con il codice del backup.":" Investments restored: they open with the backup's code.",
 " Investimenti non importati: ne hai già qui.":" Investments not imported: you already have some here.",
-"{0} voci e {1} mesi di entrate aggiunti.{2}{3}":"{0} items and {1} months of income added.{2}{3}",
 "Questo testo non è un backup valido":"This text isn't a valid backup",
 "Leggo il file…":"Reading the file…",
 " {0} voci incomplete saltate.":" {0} incomplete items skipped.",
@@ -532,7 +522,26 @@ const EN={"Ultimi 12 mesi":"Last 12 months",
 "Cambia segno":"Change sign",
 "Rendimento di":"Return of",
 "Unità":"Unit",
-"cumulata":"cumulative"};
+"cumulata":"cumulative",
+"Tipo di voce":"Type of entry",
+"Spesa":"Expense",
+"Entrata":"Income",
+"Aggiungi spesa o entrata":"Add expense or income",
+"Stipendio":"Salary",
+"Entrate del mese":"Month's income",
+"Spese ed entrate":"Expenses and income",
+"Solo spese":"Expenses only",
+"Solo entrate":"Income only",
+", {0} di entrate":", {0} received",
+"Nessuna voce trovata.":"Nothing found.",
+"Movimenti ":"Transactions ",
+"{0} {1}, {2} di uscite":"{0} {1}, {2} spent",
+"Nuova entrata":"New income",
+"Modifica entrata":"Edit income",
+"Entrata salvata: {0}":"Income saved: {0}",
+"Entrata eliminata":"Income deleted",
+"È una voce di esempio":"This is a sample entry",
+"{0} spese e {1} entrate aggiunte.{2}{3}":"{0} expenses and {1} income entries added.{2}{3}"};
 const CN={'Abbigliamento':'Clothing','Abbonamenti':'Subscriptions','Auto e moto':'Car and motorbike','Benzina':'Fuel','Caselli':'Tolls','Cibo':'Food','Regali':'Gifts','Salute':'Health','Spesa alimentare':'Groceries','Sport':'Sport','Viaggi':'Travel','Varie':'Miscellaneous'};
 const ME=['January','February','March','April','May','June','July','August','September','October','November','December'],HEAD={Date:'Data',Amount:'Importo',Category:'Categoria',Description:'Descrizione'};
 const isEn=()=>db.lang==='en',LOC=()=>isEn()?'en-IE':'it-IT',_t=k=>isEn()&&Object.hasOwn(EN,k)?EN[k]:k,_L=(s,...v)=>_t(s.map((x,i)=>x+(i<v.length?'{'+i+'}':'')).join('')).replace(/\{(\d)\}/g,(_,i)=>v[i]),
@@ -543,7 +552,7 @@ document.body.querySelectorAll('[aria-label],[title],[placeholder]').forEach(e=>
 const lingua=()=>{M=isEn()?ME:MI;if(lnow===db.lang)return;lnow=db.lang;document.documentElement.lang=lnow;FIX.forEach(([n,a,o,k])=>{const x=o.replace(k,()=>_t(k));a?n.setAttribute(a,x):n.nodeValue=x})};
 const $=i=>document.getElementById(i),KEY='spese.v1',W='Welfare',
 MI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'],
-BASE=['Abbigliamento','Abbonamenti','Auto e moto','Benzina','Caselli','Cibo','Regali','Salute','Spesa alimentare','Sport','Viaggi','Varie',W],
+BASE=['Abbigliamento','Abbonamenti','Auto e moto','Benzina','Caselli','Cibo','Regali','Salute','Spesa alimentare','Sport','Viaggi','Varie'],
 OLD=['Casa e bollette','Alimentari','Trasporti','Ristoranti','Svago','Altro'],
 esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),cap=s=>s[0].toUpperCase()+s.slice(1),p2=n=>String(n).padStart(2,'0'),
 eur=c=>(c/100).toLocaleString(LOC(),{style:'currency',currency:'EUR',useGrouping:'always'}),
@@ -556,26 +565,30 @@ const one=s=>{if(isEn()){const a=s.lastIndexOf(','),b=s.lastIndexOf('.');if(b>a|
 const cents=s=>{const p=s.replace(/[€\s=]/g,'').replace(/[−–]/g,'-').replace(/^\+/,'').replace(/[+-]$/,'').split(/([+-])/);let t=one(p[0]);for(let i=1;i<p.length;i+=2)t+=(p[i]==='+'?1:-1)*one(p[i+1]);return t};
 const money=c=>isEn()?(c/100).toFixed(2):(c/100).toFixed(2).replace('.',',');
 const clean=o=>{if(!o||!Array.isArray(o.exp))return null;
- const exp=o.exp.filter(e=>e&&okDate(String(e.d))&&Number.isInteger(e.a)&&e.a>0&&typeof e.c==='string'&&e.c.trim()).map(e=>{const r={id:String(e.id||uid()),d:e.d,a:e.a,c:e.c,n:String(e.n||'')};if(e.l)r.l=String(e.l);return r}),used=new Set(exp.map(e=>e.c)),inc={};
- for(const[k,v]of Object.entries(o.inc||{}))if(/^\d{4}-\d\d$/.test(k)&&Number.isInteger(v)&&v)inc[k]=v;
+ const exp=o.exp.filter(e=>e&&okDate(String(e.d))&&Number.isInteger(e.a)&&e.a>0&&typeof e.c==='string'&&e.c.trim()).map(e=>{return{id:String(e.id||uid()),d:e.d,a:e.a,c:e.c,n:String(e.n||'')}}),wel=[...(Array.isArray(o.wel)?o.wel:[])];
+ // il welfare non fa più parte dell'app: i vecchi rimborsi restano solo nel backup, fuori da elenchi e calcoli
+ if(!o.nw)for(let i=exp.length;i--;)if(exp[i].c===W)wel.push(...exp.splice(i,1));
+ const used=new Set(exp.map(e=>e.c)),ent=(Array.isArray(o.ent)?o.ent:[]).filter(e=>e&&okDate(String(e.d))&&Number.isInteger(e.a)&&e.a>0).map(e=>({id:String(e.id||uid()),d:e.d,a:e.a,n:String(e.n||'')}));
+ for(const[k,v]of Object.entries(o.inc||{}))if(okDate(k+'-01')&&Number.isInteger(v)&&v>0&&!ent.some(e=>e.id==='inc-'+k))ent.push({id:'inc-'+k,d:k+'-01',a:v,n:TM});
  let cats=Array.isArray(o.cats)?o.cats.filter(c=>typeof c==='string'&&c.trim()):BASE;
  if(o.v!==2)cats=[...BASE,...cats.filter(c=>!OLD.includes(c)||used.has(c))];
  const hx=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'',all=order([...cats,...used]);
- return{v:2,exp,inc,cats:all,col:Object.fromEntries(Object.entries(o.col||{}).filter(([k,v])=>all.includes(k)&&Number.isInteger(v)&&v>=0&&v<18)),off:Array.isArray(o.off)?all.filter(c=>o.off.includes(c)):[],lang:o.lang==='en'?'en':'it',ui:{bg:hx(o.ui?.bg),hd:hx(o.ui?.hd)},started:!!o.started||exp.length>0,...(o.inv?.v===1&&[o.inv.salt,o.inv.key?.ct,o.inv.data?.ct].every(x=>typeof x==='string')?{inv:o.inv}:{})}};
-const order=l=>[...new Set(l)].filter(c=>c!==W).concat(W);
-let db={v:2,exp:[],inc:{},cats:[...BASE],off:[],col:{},lang:'it',ui:{bg:'',hd:''},started:false},canSave=true,ym=today().slice(0,7),tab='m',edit=null,undoFn=null,timer=0,touched=false;
+ if(!o.nw){const i=all.indexOf(W);if(i>=0)all.splice(i,1)}
+ return{v:2,nw:1,exp,ent,...(wel.length?{wel}:{}),cats:all,col:Object.fromEntries(Object.entries(o.col||{}).filter(([k,v])=>all.includes(k)&&Number.isInteger(v)&&v>=0&&v<18)),off:Array.isArray(o.off)?all.filter(c=>o.off.includes(c)):[],lang:o.lang==='en'?'en':'it',ui:{bg:hx(o.ui?.bg),hd:hx(o.ui?.hd)},started:!!o.started||exp.length+ent.length>0,...(o.inv?.v===1&&[o.inv.salt,o.inv.key?.ct,o.inv.data?.ct].every(x=>typeof x==='string')?{inv:o.inv}:{})}};
+const order=l=>[...new Set(l)],TM='Entrate del mese';
+let db={v:2,nw:1,exp:[],ent:[],cats:[...BASE],off:[],col:{},lang:'it',ui:{bg:'',hd:''},started:false},canSave=true,ym=today().slice(0,7),tab='m',edit=null,undoFn=null,timer=0,touched=false;
 const load=()=>{try{const r=localStorage.getItem(KEY);if(r){const o=clean(JSON.parse(r));if(o)db=o}localStorage.setItem(KEY+'.t','1')}catch(e){canSave=false}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));canSave=true}catch(e){canSave=false}render()};
 const keep=()=>{const s=JSON.stringify(db);return()=>{const v=db.inv;db=JSON.parse(s);delete db.inv;if(v)db.inv=v;save()}};
-const sample=(()=>{const y=today().slice(0,4),exp=[],inc={},T=[['Spesa alimentare',4,7600,'Spesa settimanale'],['Spesa alimentare',18,8300,'Spesa settimanale'],['Cibo',7,3200,'Pizza con amici'],['Cibo',14,2800,'Pranzo fuori'],['Cibo',21,1900,'Aperitivo'],['Benzina',9,6000,'Pieno'],['Abbonamenti',5,1498,'Streaming e musica'],['Sport',12,3500,'Campo da tennis'],['Caselli',16,1240,'Autostrada'],['Varie',19,2600,'Cose per la casa'],['Viaggi',20,24000,'Weekend fuori'],['Regali',15,4500,'Compleanno'],['Abbigliamento',11,7800,'Scarpe'],['Salute',10,4100,'Farmacia'],['Auto e moto',6,19000,'Tagliando']];
- for(let m=1;m<=12;m++){if(y+'-'+p2(m)>today().slice(0,7))break;inc[y+'-'+p2(m)]=m===6?240000:160000+m*700;T.forEach(([c,d,a,n],i)=>{if(i>9&&(m+i)%3)return;const s=y+'-'+p2(m)+'-'+p2(d),v=i===6?a:Math.round(a*(.7+((m*7+i*5)%11)/14)/10)*10;if(s>today())return;exp.push({id:'x'+m+'-'+i,d:s,a:v,c,n});if(i===5&&m%2)exp.push({id:'w'+m,d:s,a:v,c:W,n,l:'x'+m+'-'+i})})}return{exp,inc}})();
+const sample=(()=>{const y=today().slice(0,4),exp=[],ent=[],T=[['Spesa alimentare',4,7600,'Spesa settimanale'],['Spesa alimentare',18,8300,'Spesa settimanale'],['Cibo',7,3200,'Pizza con amici'],['Cibo',14,2800,'Pranzo fuori'],['Cibo',21,1900,'Aperitivo'],['Benzina',9,6000,'Pieno'],['Abbonamenti',5,1498,'Streaming e musica'],['Sport',12,3500,'Campo da tennis'],['Caselli',16,1240,'Autostrada'],['Varie',19,2600,'Cose per la casa'],['Viaggi',20,24000,'Weekend fuori'],['Regali',15,4500,'Compleanno'],['Abbigliamento',11,7800,'Scarpe'],['Salute',10,4100,'Farmacia'],['Auto e moto',6,19000,'Tagliando']];
+ for(let m=1;m<=12;m++){if(y+'-'+p2(m)>today().slice(0,7))break;ent.push({id:'e'+m,d:y+'-'+p2(m)+'-01',a:m===6?240000:160000+m*700,n:'Stipendio'});T.forEach(([c,d,a,n],i)=>{if(i>9&&(m+i)%3)return;const s=y+'-'+p2(m)+'-'+p2(d),v=i===6?a:Math.round(a*(.7+((m*7+i*5)%11)/14)/10)*10;if(s>today())return;exp.push({id:'x'+m+'-'+i,d:s,a:v,c,n});})}return{exp,ent}})();
 const src=()=>db.started?db:sample,rows=()=>src().exp,sum=l=>l.reduce((t,e)=>t+e.a,0),
-byCat=l=>{const o=new Map;l.forEach(e=>e.c!==W&&o.set(e.c,(o.get(e.c)||0)+e.a));return[...o].sort((a,b)=>b[1]-a[1])},
+byCat=l=>{const o=new Map;l.forEach(e=>o.set(e.c,(o.get(e.c)||0)+e.a));return[...o].sort((a,b)=>b[1]-a[1])},
 shift=(s,k)=>{const[y,m]=s.split('-').map(Number),t=new Date(y,m-1+k,1);return t.getFullYear()+'-'+p2(t.getMonth()+1)},
-// stesse regole del foglio: il welfare non è un'uscita e si somma ai risparmi; senza entrate il risparmio non si calcola
-stat=k=>{const l=rows().filter(e=>e.d.startsWith(k)),wel=sum(l.filter(e=>e.c===W)),out=sum(l)-wel,inc=src().inc[k]||0,sav=inc?inc-out+wel:0;return{l,wel,out,inc,sav,rate:inc?sav/inc:0}};
+// senza entrate il risparmio del mese non si calcola
+stat=k=>{const l=rows().filter(e=>e.d.startsWith(k)),out=sum(l),inc=sum(src().ent.filter(e=>e.d.startsWith(k))),sav=inc?inc-out:0;return{l,out,inc,sav,rate:inc?sav/inc:0}};
 // media mensile dei 12 mesi prima di k, sui soli mesi con spese; una categoria assente in un mese conta zero
-const base12=k=>{const a=shift(k,-12),l=rows().filter(e=>e.c!==W&&e.d.slice(0,7)>=a&&e.d.slice(0,7)<k),n=new Set(l.map(e=>e.d.slice(0,7))).size;return{n,out:n?Math.round(sum(l)/n):0,cat:new Map(byCat(l).map(([c,v])=>[c,Math.round(v/n)]))}};
+const base12=k=>{const a=shift(k,-12),l=rows().filter(e=>e.d.slice(0,7)>=a&&e.d.slice(0,7)<k),n=new Set(l.map(e=>e.d.slice(0,7))).size;return{n,out:n?Math.round(sum(l)/n):0,cat:new Map(byCat(l).map(([c,v])=>[c,Math.round(v/n)]))}};
 const avg=v=>{const x=v.filter(Boolean);return x.length?x.reduce((a,b)=>a+b,0)/x.length:0};
 const nice=x=>{const p=10**Math.floor(Math.log10(x)),r=x/p;return(r<=1?1:r<=2?2:r<=2.5?2.5:r<=5?5:10)*p};
 // series: [{v:[12 valori in centesimi], c:colore}]
@@ -587,7 +600,7 @@ const bars=(ser,label,axis)=>{const all=ser.flatMap(s=>s.v);let hi=Math.max(...a
 // un colore fisso per ogni categoria, che non cambia da un mese all'altro
 const PAL=['#4a94dc','#ed7d31','#8f959b','#ffc000','#1f3f77','#70ad47','#e667a8','#d62839','#12a594','#7b4fb5','#2f5fd0','#96551c','#b9c62f','#c79ae0','#3d6b2b','#ff9b8a','#5f7488','#66c9e8'];
 const colIdx=c=>{if(db.col[c]==null){const u=new Set(Object.values(db.col)),b=BASE.indexOf(c);let i=b>=0&&b<12&&!u.has(b)?b:PAL.findIndex((_,k)=>k>11&&!u.has(k));if(i<0)i=PAL.findIndex((_,k)=>!u.has(k));db.col[c]=i<0?Object.keys(db.col).length%PAL.length:i}return db.col[c]},
-bgNow=()=>db.ui.bg||(isDark()?'#0d1416':'#ffffff'),color=c=>{const b=bgNow();return fit(PAL[colIdx(c)],b,inkOn(b)==='#ffffff'?2.2:1.5)};
+pageOf=ui=>ui.bg||(isDark()?'#000000':'#f2f2f7'),cardOf=p=>inkOn(p)==='#ffffff'?(lum(p)<.05?mix(p,'#ffffff',.11):mix(p,'#000000',.2)):lum(p)>.97?mix(p,'#000000',.045):mix(p,'#ffffff',.7),bgNow=()=>db.ui.bg?cardOf(db.ui.bg):isDark()?'#1c1c1e':'#ffffff',color=c=>{const b=bgNow();return fit(PAL[colIdx(c)],b,inkOn(b)==='#ffffff'?2.2:1.5)};
 const slice=(a,b)=>{if(b-a>.9999)b=a+.9999;const q=(t,r)=>{const g=t*2*Math.PI-Math.PI/2;return(100+r*Math.cos(g)).toFixed(2)+' '+(100+r*Math.sin(g)).toFixed(2)},l=b-a>.5?1:0;return`M${q(a,97)}A97 97 0 ${l} 1 ${q(b,97)}L${q(b,58)}A58 58 0 ${l} 0 ${q(a,58)}Z`};
 let pick='';
 const drawM=()=>{const s=stat(ym),o=base12(ym),bc=byCat(s.l),om=o.cat,mi=+ym.slice(5)-1,t=s.out;let at=0;
@@ -597,9 +610,9 @@ const drawM=()=>{const s=stat(ym),o=base12(ym),bc=byCat(s.l),om=o.cat,mi=+ym.sli
  $('top').innerHTML=bc.slice(0,3).map(([c,a])=>`<li><button data-c="${esc(c)}"><i style="background:${color(c)}"></i><b>${esc(cn(c))}</b><span class="n">${eur(a)}</span><small>${pct(a/t)} ${_t("del mese")}</small></button></li>`).join('');
  const g=t-o.out,per=o.n===12?_t('dei 12 mesi precedenti'):o.n===1?_t("dell'unico mese precedente con spese"):_L`${o.n===8||o.n===11?_t('degli'):_t('dei')} ${o.n} mesi precedenti con spese`;$('delta').textContent=!t?'':!o.n?_t('Nessuna spesa nei 12 mesi precedenti con cui fare il confronto'):(ym===today().slice(0,7)?_t('Finora '):'')+(g?_L`${eur(Math.abs(g))} in ${g>0?_t('più'):_t('meno')} della media ${per} (${eur(o.out)})`:_L`in linea con la media ${per}`);
  $('cm').textContent=bc.length&&o.n?_L`Confronto con la media mensile ${per}.`:'';
- $('km').innerHTML=`<button id="ie"><span>${_t("Entrate ✎")}</span><b class="n">${s.inc?eur(s.inc):_t('Aggiungi')}</b></button><div><span>${_t("Risparmi")}</span><b class="n">${s.inc?eur(s.sav):'–'}</b></div><div><span>${_t("Tasso di risparmio")}</span><b class="n">${s.inc?pct(s.rate):'–'}</b></div>`;
+ $('km').innerHTML=`<button id="ie"><span>${_t("Entrate")} ›</span><b class="n">${s.inc?eur(s.inc):_t('Aggiungi')}</b></button><div><span>${_t("Risparmi")}</span><b class="n">${s.inc?eur(s.sav):'–'}</b></div><div><span>${_t("Tasso di risparmio")}</span><b class="n">${s.inc?pct(s.rate):'–'}</b></div>`;
  $('ct').textContent=_L`${cap(M[mi])} per categoria`;
- $('cats').innerHTML=(bc.map(([c,a])=>{const x=om.get(c)||0,g=a-x;return`<button class="row" data-c="${esc(c)}"><span class="l"><b>${esc(cn(c))}</b><b class="n">${eur(a)}</b></span><span class="t"><i style="width:${a/bc[0][1]*100}%;background:${color(c)}"></i></span><span class="l m"><span>${pct(a/t)}</span><span>${!o.n?'':x?(g?_L`${g>0?'+':'−'}${eur(Math.abs(g))} sulla media di ${eur(x)}`:_t('in linea con la media')):_t('mai nei mesi precedenti')}</span></span></button>`}).join('')||`<p class="m">${_t("Nessuna spesa in questo mese.")}</p>`)+(s.wel?`<button class="row" data-c="${W}"><span class="l"><b>${_t("Rimborsi welfare")}</b><b class="n">+${eur(s.wel)}</b></span><span class="m">${_t("Non sono uscite: si sommano ai risparmi")}</span></button>`:'')};
+ $('cats').innerHTML=(bc.map(([c,a])=>{const x=om.get(c)||0,g=a-x;return`<button class="row" data-c="${esc(c)}"><span class="l"><b>${esc(cn(c))}</b><b class="n">${eur(a)}</b></span><span class="t"><i style="width:${a/bc[0][1]*100}%;background:${color(c)}"></i></span><span class="l m"><span>${pct(a/t)}</span><span>${!o.n?'':x?(g?_L`${g>0?'+':'−'}${eur(Math.abs(g))} sulla media di ${eur(x)}`:_t('in linea con la media')):_t('mai nei mesi precedenti')}</span></span></button>`}).join('')||`<p class="m">${_t("Nessuna spesa in questo mese.")}</p>`)};
 // scala a tre colori come nel foglio: minimo, mediana, massimo
 const G3=['#63be7b','#ffeb84','#f8696b'],heat=(v,rev)=>{const x=v.filter(Boolean).sort((a,b)=>a-b),n=x.length,lo=x[0],hi=x[n-1],md=n%2?x[(n-1)/2]:(x[n/2-1]+x[n/2])/2,c=rev?[...G3].reverse():G3;return a=>!a||!n?'':`background:${hi===lo?c[1]:a<=md?mix(c[0],c[1],md===lo?1:(a-lo)/(md-lo)):mix(c[1],c[2],(a-md)/(hi-md))};color:#14161a`};
 let pc='';
@@ -619,36 +632,38 @@ const drawA=()=>{const K=win();if(!K.includes(am))am=ym;const mi=K.indexOf(am),S
  $('pax').style=gc;$('pax').innerHTML=P.map(([c])=>`<span>${esc(cn(c))}</span>`).join('');
  const all=order([...(db.started?live():BASE),...yr.map(e=>e.c)]),G=all.map(c=>{const v=S.map(x=>sum(x.l.filter(e=>e.c===c)));return[c,v,v.reduce((a,b)=>a+b,0)]});
  $('mini').innerHTML=G.map(([c,v,a])=>`<div><div class="hd"><h3>${esc(cn(c))}</h3><b class="n" style="font-weight:600">${eur(a)}</b></div><div class="m">${a?`${nm}: ${eur(v[mi])}`:_t('Nessuna spesa in questi 12 mesi')}</div>${bars([{v}],i=>eur(v[i]))}</div>`).join('');
- const GG=G.filter(g=>g[0]!==W),ht=heat(GG.map(g=>g[2])),hs=heat(col('sav'),1),two=K[0].slice(0,4)!==ym.slice(0,4),cl=i=>i===mi?' class="sel"':'',c0=x=>x?eu0(x):'–',line=(n,v,t,f=c0,h=()=>'')=>`<tr><th scope="row">${n}</th>${v.map((x,i)=>`<td${cl(i)} style="${h(x)}">${f(x)}</td>`).join('')}<td>${f(t)}</td></tr>`,wr=G.find(g=>g[0]===W);
- $('tab').innerHTML=`<table><thead><tr><th>${_t("Categoria")}</th>${K.map((m,i)=>`<th${cl(i)}>${cap(M[+m.slice(5)-1].slice(0,3))}${two?' '+m.slice(2,4):''}</th>`).join('')}<th>${_t("Totale")}</th></tr></thead><tbody>${GG.map(([c,r,a])=>`<tr><th scope="row">${esc(cn(c))}</th>${r.map((x,i)=>`<td${cl(i)}>${c0(x)}</td>`).join('')}<td style="${ht(a)}">${c0(a)}</td></tr>`).join('')}</tbody><tfoot>${line(_t('Uscite'),col('out'),tot('out'))+line('Welfare',wr[1],wr[2])+line(_t('Entrate'),col('inc'),tot('inc'))+line(_t('Risparmi'),col('sav'),tot('sav'),c0,hs)+line(_t('Tasso di risparmio'),col('rate'),avg(col('rate')),x=>x?Math.round(x*100)+'%':'–')}</tfoot></table>`};
+ const GG=G,ht=heat(GG.map(g=>g[2])),hs=heat(col('sav'),1),two=K[0].slice(0,4)!==ym.slice(0,4),cl=i=>i===mi?' class="sel"':'',c0=x=>x?eu0(x):'–',line=(n,v,t,f=c0,h=()=>'')=>`<tr><th scope="row">${n}</th>${v.map((x,i)=>`<td${cl(i)} style="${h(x)}">${f(x)}</td>`).join('')}<td>${f(t)}</td></tr>`;
+ $('tab').innerHTML=`<table><thead><tr><th>${_t("Categoria")}</th>${K.map((m,i)=>`<th${cl(i)}>${cap(M[+m.slice(5)-1].slice(0,3))}${two?' '+m.slice(2,4):''}</th>`).join('')}<th>${_t("Totale")}</th></tr></thead><tbody>${GG.map(([c,r,a])=>`<tr><th scope="row">${esc(cn(c))}</th>${r.map((x,i)=>`<td${cl(i)}>${c0(x)}</td>`).join('')}<td style="${ht(a)}">${c0(a)}</td></tr>`).join('')}</tbody><tfoot>${line(_t('Uscite'),col('out'),tot('out'))+line(_t('Entrate'),col('inc'),tot('inc'))+line(_t('Risparmi'),col('sav'),tot('sav'),c0,hs)+line(_t('Tasso di risparmio'),col('rate'),avg(col('rate')),x=>x?Math.round(x*100)+'%':'–')}</tfoot></table>`};
 let fm='',fcat='';
-const drawD=()=>{const y=ym.slice(0,4),q=$('q').value.trim().toLowerCase(),yr=rows().filter(e=>e.d.startsWith(y+'-')),cats=order([...(db.started?live():BASE),...yr.map(e=>e.c)]);if(fcat&&!cats.includes(fcat))fcat='';
+const INS='§in',OUTS='§out';
+const drawD=()=>{const y=ym.slice(0,4),q=$('q').value.trim().toLowerCase(),yr=rows().filter(e=>e.d.startsWith(y+'-')),cats=order([...(db.started?live():BASE),...yr.map(e=>e.c)]);if(fcat&&fcat!==INS&&fcat!==OUTS&&!cats.includes(fcat))fcat='';const cc=e=>e.inn?_t('Entrata'):cn(e.c),ay=[...yr,...src().ent.filter(e=>e.d.startsWith(y+'-')).map(e=>({...e,inn:1}))];
  $('qm').innerHTML=`<option value="">${_t("Tutto l'anno")}</option>`+M.map((m,i)=>`<option value="${p2(i+1)}"${fm===p2(i+1)?' selected':''}>${cap(m)}</option>`).join('');
- $('qc').innerHTML=`<option value="">${_t("Tutte le categorie")}</option>`+cats.map(c=>`<option value="${esc(c)}"${c===fcat?' selected':''}>${esc(cn(c))}</option>`).join('');
- const o=$('qs').value,ds=(a,b)=>a.d<b.d?1:a.d>b.d?-1:0,l=yr.filter(e=>(!fm||e.d.slice(5,7)===fm)&&(!fcat||e.c===fcat)&&(!q||(e.n+' '+e.c+' '+cn(e.c)).toLowerCase().includes(q))).sort(o==='a'?(a,b)=>b.a-a.a:o==='b'?(a,b)=>a.a-b.a:o==='o'?(a,b)=>-ds(a,b):o==='c'?(a,b)=>cn(a.c).localeCompare(cn(b.c))||ds(a,b):ds);
- const w=sum(l.filter(e=>e.c===W)),u=sum(l)-w;$('cnt').textContent=l.length?`${l.length} ${l.length===1?_t('voce'):_t('voci')}`+(u?_L`, ${eur(u)} di uscite`:'')+(w?_L`, ${eur(w)} rimborsati dal welfare`:''):_t('Nessuna spesa trovata.');
- $('list').innerHTML=l.slice(0,300).map(e=>`<button data-e="${esc(e.id)}"><span class="m">${+e.d.slice(8)} ${M[+e.d.slice(5,7)-1].slice(0,3)}</span><span>${e.n?`<strong>${esc(db.started?e.n:_t(e.n))}</strong>`:`<span class="m" style="font-size:16px;display:block">${_t("Senza descrizione")}</span>`}${fcat?'':`<span class="m">${e.c===W?_t('Rimborso welfare'):esc(cn(e.c))}</span>`}</span><b class="n">${e.c===W?'+':''}${eur(e.a)}</b></button>`).join('')+(l.length>300?`<p class="m">${_t("Mostrate le prime 300. Usa i filtri per vedere le altre.")}</p>`:'')};
+ $('qc').innerHTML=[['','Spese ed entrate'],[OUTS,'Solo spese'],[INS,'Solo entrate']].map(([v,t])=>`<option value="${v}"${v===fcat?' selected':''}>${_t(t)}</option>`).join('')+cats.map(c=>`<option value="${esc(c)}"${c===fcat?' selected':''}>${esc(cn(c))}</option>`).join('');
+ const o=$('qs').value,ds=(a,b)=>a.d<b.d?1:a.d>b.d?-1:0,l=ay.filter(e=>(!fm||e.d.slice(5,7)===fm)&&(!fcat||(fcat===INS?e.inn:fcat===OUTS?!e.inn:e.c===fcat))&&(!q||(e.n+' '+(e.c||'')+' '+cc(e)).toLowerCase().includes(q))).sort(o==='a'?(a,b)=>b.a-a.a:o==='b'?(a,b)=>a.a-b.a:o==='o'?(a,b)=>-ds(a,b):o==='c'?(a,b)=>cc(a).localeCompare(cc(b))||ds(a,b):ds);
+ const w=sum(l.filter(e=>e.inn)),u=sum(l)-w;$('cnt').textContent=l.length?`${l.length} ${l.length===1?_t('voce'):_t('voci')}`+(u?_L`, ${eur(u)} di uscite`:'')+(w?_L`, ${eur(w)} di entrate`:''):_t('Nessuna voce trovata.');
+ $('list').innerHTML=l.slice(0,300).map(e=>{const k=e.inn?'':color(e.c),nm=cc(e);return`<button data-e="${esc(e.id)}"><i aria-hidden="true" style="background:${k||'var(--in)'};color:${k?inkOn(k):'#fff'}">${e.inn?'+':esc([...nm][0].toUpperCase())}</i><span>${e.n?`<strong>${esc(db.started&&e.n!==TM?e.n:_t(e.n))}</strong>`:`<span class="m" style="font-size:17px;display:block">${_t("Senza descrizione")}</span>`}<span class="m">${+e.d.slice(8)} ${M[+e.d.slice(5,7)-1].slice(0,3)}${fcat&&fcat!==OUTS?'':`, ${esc(nm)}`}</span></span><b class="n">${e.inn?'+':''}${eur(e.a)}</b></button>`}).join('')+(l.length>300?`<p class="m">${_t("Mostrate le prime 300. Usa i filtri per vedere le altre.")}</p>`:'')};
 // colori: dallo sfondo e dalla fascia scelti si ricavano tutti gli altri, con contrasto sufficiente
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hex=a=>'#'+a.map(v=>p2h(v)).join(''),p2h=v=>Math.round(v).toString(16).padStart(2,'0'),mix=(a,b,t)=>{const x=rgb(a),y=rgb(b);return hex(x.map((v,i)=>v+(y[i]-v)*t))},
 lum=h=>{const[x,y,z]=rgb(h).map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*x+.7152*y+.0722*z},con=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)},
 inkOn=b=>con('#ffffff',b)>=4.5?'#ffffff':con('#14161a',b)>=4.5?'#14161a':'#000000',fit=(c,b,min)=>{const k=inkOn(b);for(let t=0;t<1;t+=.05){const m=mix(c,k,t);if(con(m,b)>=min)return m}return k},
-isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches},VARS=['bg','ink','mute','rule','soft','acc','dim','in','out','pb','pl','bad','on','h','hi'];
-const theme=(ui=db.ui)=>{const st=document.documentElement.style;VARS.forEach(v=>st.removeProperty('--'+v));st.colorScheme='';if(!ui.bg&&!ui.hd)return;
- const bg=ui.bg||(isDark()?'#0d1416':'#ffffff'),h=ui.hd||'#0b5d63',ink=inkOn(bg),acc=fit(h,bg,4.5),o={bg,ink,mute:fit(mix(ink,bg,.35),bg,4.5),rule:mix(bg,ink,.16),soft:mix(bg,ink,.07),acc,dim:[.38,.3,.22,.15,.08].map(t=>mix(bg,acc,t)).find(m=>con(ink,m)>=4.5)||mix(bg,ink==="#ffffff"?"#000000":"#ffffff",.25),in:fit('#4fae3c',bg,2.4),out:fit('#c4201c',bg,3),pb:fit('#002060',bg,4.5),pl:fit('#3d85c6',bg,3),bad:fit('#a92f1f',bg,4.5),on:inkOn(acc),h,hi:inkOn(h)};
+isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches},VARS=['page','bg','ink','mute','rule','soft','acc','dim','in','out','pb','pl','bad','on'];
+const DEF='#0a757d',bar0=()=>{const c=getComputedStyle(document.body).backgroundColor;let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}m.content=c};
+const theme=(ui=db.ui)=>{queueMicrotask(bar0);const st=document.documentElement.style;VARS.forEach(v=>st.removeProperty('--'+v));st.colorScheme='';if(!ui.bg&&!ui.hd)return;
+ const page=pageOf(ui),bg=ui.bg?cardOf(page):bgNow(),ink=inkOn(page),f2=(c,m)=>fit(fit(c,page,m),bg,m),acc=f2(ui.hd||DEF,4.5),soft=mix(bg,ink,.07),o={page,bg,ink,mute:f2(mix(ink,bg,.35),5),rule:mix(bg,ink,.13),soft,acc,dim:mix(bg,acc,.38),in:f2('#34a853',2.4),out:f2('#d92d2a',3),pb:f2('#0a3a8c',4.5),pl:f2('#e08a00',2.4),bad:f2('#c4271f',4.5),on:inkOn(acc)};
  VARS.forEach(v=>st.setProperty('--'+v,o[v]));st.colorScheme=ink==='#ffffff'?'dark':'light'};
 new MutationObserver(()=>render()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>render());
 const BG=[['','Automatico, chiaro o scuro come il dispositivo'],['#ffffff','Bianco'],['#fbf4e6','Crema'],['#fdeaed','Rosa'],['#e6f1fb','Azzurro'],['#e6f2e8','Verde chiaro'],['#f0eafa','Lavanda'],['#e4e7ea','Grigio'],['#111a2e','Blu notte'],['#000000','Nero']],
 HD=[['','Petrolio'],['#1f4e9c','Blu'],['#1f6b3f','Verde'],['#5b3a8c','Viola'],['#8a1f3d','Bordeaux'],['#b84a12','Arancione'],['#2b2f36','Grafite'],['#f2c230','Giallo']];
 const inRange=()=>{const a=$('xa').value,b=$('xb').value;return okDate(a)&&okDate(b)&&a<=b?db.exp.filter(e=>e.d>=a&&e.d<=b):null};
-const drawX=()=>{const l=inRange(),w=l?sum(l.filter(e=>e.c===W)):0;$('xc').textContent=!db.exp.length?_t('Non ci sono ancora spese da esportare.'):!l?_t('Scegli due date valide: la prima non può venire dopo la seconda.'):l.length?_L`${l.length} ${l.length===1?_t('voce'):_t('voci')}, ${eur(sum(l)-w)} di uscite${w?_L` e ${eur(w)} di rimborsi welfare`:''}`:_t('Nessuna spesa in questo periodo.');$('xgo').disabled=!l?.length;$('xgo').style.opacity=l?.length?1:.5};
+const drawX=()=>{const l=inRange();$('xc').textContent=!db.exp.length?_t('Non ci sono ancora spese da esportare.'):!l?_t('Scegli due date valide: la prima non può venire dopo la seconda.'):l.length?_L`${l.length} ${l.length===1?_t('voce'):_t('voci')}, ${eur(sum(l))} di uscite`:_t('Nessuna spesa in questo periodo.');$('xgo').disabled=!l?.length;$('xgo').style.opacity=l?.length?1:.5};
 const range=k=>{const t=today(),ds=db.exp.map(e=>e.d).sort(),m=t.slice(0,7),end=k=>{const[y,n]=k.split('-').map(Number);return k+'-'+p2(new Date(y,n,0).getDate())};
  [$('xa').value,$('xb').value]=k==='m'?[m+'-01',end(m)]:k==='y'?[t.slice(0,4)+'-01-01',t.slice(0,4)+'-12-31']:k==='12'?[shift(m,-11)+'-01',end(m)]:[ds[0]||t,ds[ds.length-1]||t];drawX()};
 $('lng').onclick=ev=>{const l=ev.target.dataset.l;if(l&&l!==db.lang){db.lang=l;save()}};
-const drawS=()=>{document.querySelectorAll('#lng button').forEach(b=>{const on=b.dataset.l===db.lang;b.setAttribute('aria-pressed',on);b.className=on?'p':''});const sw=(id,L,cur)=>$(id).innerHTML=L.map(([c,n])=>`<button data-k="${c}" class="${c||id!=='sb'?'':'auto'}" ${c||id!=='sb'?`style="background:${c||'#0b5d63'}"`:''} aria-label="${_t(n)}" title="${_t(n)}" aria-pressed="${c===cur}"></button>`).join('');
- sw('sb',BG,db.ui.bg);sw('sh',HD,db.ui.hd);$('kb').value=db.ui.bg||(isDark()?'#0d1416':'#ffffff');$('kh').value=db.ui.hd||'#0b5d63';
+const drawS=()=>{document.querySelectorAll('#lng button').forEach(b=>{const on=b.dataset.l===db.lang;b.setAttribute('aria-pressed',on);b.className=on?'p':''});const sw=(id,L,cur)=>$(id).innerHTML=L.map(([c,n])=>`<button data-k="${c}" class="${c||id!=='sb'?'':'auto'}" ${c||id!=='sb'?`style="background:${c||DEF}"`:''} aria-label="${_t(n)}" title="${_t(n)}" aria-pressed="${c===cur}"></button>`).join('');
+ sw('sb',BG,db.ui.bg);sw('sh',HD,db.ui.hd);$('kb').value=db.ui.bg||(isDark()?'#000000':'#f2f2f7');$('kh').value=db.ui.hd||DEF;
  if(!$('xa').value&&!$('xb').value&&db.exp.length)range('all');drawX();
- $('cl').innerHTML=db.cats.map(c=>{const n=db.exp.filter(e=>e.c===c).length,x=esc(c),xn=esc(cn(c)),on=!db.off.includes(c);return`<div class="cr${on?'':' of'}"><input type="checkbox" data-o="${x}" ${on?'checked':''} aria-label="${_t(_t('Proponi'))} ${xn}">${c===W?`<span style="flex:1">Welfare<br><span class="m">${_t("Per i rimborsi, non si elimina")}</span></span>`:`<input type="text" data-r="${x}" maxlength="30" value="${xn}" aria-label="${_t(_t('Nome di'))} ${xn}">`}<small>${n} ${n===1?_t('voce'):_t('voci')}</small>${c===W?'':`<button data-x="${x}" aria-label="${_t(_t('Elimina'))} ${xn}" title="${_t(_t('Elimina'))}">×</button>`}</div>`}).join('')};
-const render=()=>{lingua();const y=ym.slice(0,4);theme();db.cats.forEach(c=>c!==W&&colIdx(c));const w0=shift(ym,-11),ab=k=>cap(M[+k.slice(5)-1].slice(0,3));$('mese').textContent=tab==='m'?full(ym):tab==='s'?_t('Impostazioni'):tab==='i'?_t('Investimenti'):tab==='a'?(w0.slice(0,4)===y?`${ab(w0)} – ${ab(ym)} ${y}`:`${ab(w0)} ${w0.slice(2,4)} – ${ab(ym)} ${y.slice(2)}`):_t('Spese ')+y;$('wt').hidden=tab!=='a';const st0=tab==='s'||tab==='i';$('mese').disabled=st0;$('prev').style.visibility=$('next').style.visibility=st0?'hidden':'';$('add').hidden=st0;$('vi').hidden=tab!=='i';$('vs').hidden=tab!=='s';
+ $('cl').innerHTML=db.cats.map(c=>{const n=db.exp.filter(e=>e.c===c).length,x=esc(c),xn=esc(cn(c)),on=!db.off.includes(c);return`<div class="cr${on?'':' of'}"><input type="checkbox" data-o="${x}" ${on?'checked':''} aria-label="${_t(_t('Proponi'))} ${xn}"><input type="text" data-r="${x}" maxlength="30" value="${xn}" aria-label="${_t(_t('Nome di'))} ${xn}"><small>${n} ${n===1?_t('voce'):_t('voci')}</small><button data-x="${x}" aria-label="${_t(_t('Elimina'))} ${xn}" title="${_t(_t('Elimina'))}">×</button></div>`}).join('')};
+const render=()=>{lingua();const y=ym.slice(0,4);theme();db.cats.forEach(colIdx);const w0=shift(ym,-11),ab=k=>cap(M[+k.slice(5)-1].slice(0,3));$('mese').textContent=tab==='m'?full(ym):tab==='s'?_t('Impostazioni'):tab==='i'?_t('Investimenti'):tab==='a'?(w0.slice(0,4)===y?`${ab(w0)} – ${ab(ym)} ${y}`:`${ab(w0)} ${w0.slice(2,4)} – ${ab(ym)} ${y.slice(2)}`):_t('Movimenti ')+y;$('wt').hidden=tab!=='a';const st0=tab==='s'||tab==='i';$('mese').disabled=st0;$('prev').style.visibility=$('next').style.visibility=st0?'hidden':'';$('add').hidden=st0;$('vi').hidden=tab!=='i';$('vs').hidden=tab!=='s';
  $('prev').ariaLabel=tab!=='d'?_t('Mese precedente'):_t('Anno precedente');$('next').ariaLabel=tab!=='d'?_t('Mese successivo'):_t('Anno successivo');
  $('hm').hidden=$('km').hidden=$('vm').hidden=tab!=='m';$('ha').hidden=$('va').hidden=tab!=='a';$('vd').hidden=tab!=='d';
  document.querySelectorAll('[data-t]').forEach(b=>b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
@@ -657,35 +672,32 @@ const showSel=()=>{const s=tab==='a'&&$('tab').querySelector('th.sel');if(s)$('t
 const goTab=t=>{if(tab==='i'&&t!=='i')lock();const enter=t==='i'&&tab!=='i';tab=t;am='';render();scrollTo(0,0);showSel();if(enter&&db.inv?.bio)bioOpen(true)};
 const toast=(s,u)=>{$('tx').textContent=s;undoFn=u||null;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,u?9000:4500)};
 const live=()=>db.cats.filter(c=>!db.off.includes(c));
-const opts=v=>{const l=live();if(v&&!l.includes(v)&&edit)l.push(v);if(!l.includes(v))v=l.find(c=>c!==W)||'';$('c').innerHTML=l.map(c=>`<option value="${esc(c)}">${c===W?_t('Welfare (rimborso)'):esc(cn(c))}</option>`).join('')+`<option value="">${_t("+ Nuova categoria")}</option>`;$('c').value=v;form()};
-const form=()=>{$('ncl').hidden=$('c').value!=='';$('wb').hidden=$('c').value===W||db.off.includes(W)&&!$('wk').checked;$('wl').style.display=$('wk').checked?'block':'none';$('wl').hidden=!$('wk').checked;const t=cents($('a').value);$('as').textContent=/\d\s*[+-]/.test($('a').value)&&t>0?_t('Totale: ')+eur(t):_t('Puoi sommare più importi, per esempio 6,99+3+2,99')};
-const open=(e,copy)=>{edit=e&&!copy?e.id:null;touched=!!e;$('ft').textContent=edit?_t('Modifica spesa'):_t('Nuova spesa');$('a').value=e?money(e.a):'';$('d').value=edit?e.d:today();$('nc').value='';$('n').value=e?e.n:'';
- const w=edit&&db.exp.find(x=>x.l===e.id);$('wk').checked=!!w;$('wa').value=w?money(w.a):'';
- const last=db.exp.filter(x=>x.c!==W).pop();opts(e?e.c:last?last.c:db.cats[0]);
- $('dsc').innerHTML=[...new Set(db.exp.map(x=>x.n).filter(Boolean).reverse())].slice(0,200).map(n=>`<option value="${esc(n)}">`).join('');
- $('ed').hidden=!edit;$('err').hidden=true;if(!$('dlg').open)$('dlg').showModal();$('a').focus()};
+const opts=v=>{const l=live();if(v&&!l.includes(v)&&edit)l.push(v);if(!l.includes(v))v=l[0]||'';$('c').innerHTML=l.map(c=>`<option value="${esc(c)}">${esc(cn(c))}</option>`).join('')+`<option value="">${_t("+ Nuova categoria")}</option>`;$('c').value=v;form()};
+let kind='out';const form=()=>{const inn=kind==='in';$('cl0').hidden=inn;$('ncl').hidden=inn||$('c').value!=='';document.querySelectorAll('#kd button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));$('ft').textContent=_t(edit?(inn?'Modifica entrata':'Modifica spesa'):inn?'Nuova entrata':'Nuova spesa');
+ $('dsc').innerHTML=[...new Set(db[inn?'ent':'exp'].map(x=>x.n).filter(n=>n&&n!==TM).reverse())].slice(0,200).map(n=>`<option value="${esc(n)}">`).join('');const t=cents($('a').value);$('as').textContent=/\d\s*[+-]/.test($('a').value)&&t>0?_t('Totale: ')+eur(t):_t('Puoi sommare più importi, per esempio 6,99+3+2,99')};
+const open=(e,copy,k,day)=>{edit=e&&!copy?e.id:null;kind=k||(e&&!e.c?'in':'out');touched=!!e;$('a').value=e?money(e.a):'';$('d').value=edit?e.d:day||today();$('nc').value='';$('n').value=e?(e.n===TM?_t(TM):e.n):'';
+ const last=db.exp[db.exp.length-1];opts(e?.c||last?.c||db.cats[0]);$('ed').hidden=!edit;$('err').hidden=true;if(!$('dlg').open)$('dlg').showModal();$('a').focus()};
+$('kd').onclick=ev=>{const k=ev.target.dataset.k;if(k){kind=k;$('err').hidden=true;form()}};
 const addCat=s=>{s=s.trim();const x=db.cats.find(c=>[c,cn(c)].some(x=>x.toLowerCase()===s.toLowerCase()));if(x){db.off=db.off.filter(c=>c!==x);return x}db.cats=order([...db.cats,s]);return s};
-$('add').onclick=()=>open();$('no').onclick=()=>$('dlg').close();$('noi').onclick=()=>$('dli').close();
+$('add').onclick=()=>open(null,false,tab==='d'&&fcat===INS?'in':'out');$('no').onclick=()=>$('dlg').close();
 document.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.plus);if(/\d$/.test(i.value))i.value+='+';i.focus();i.setSelectionRange(i.value.length,i.value.length)});
 $('a').oninput=form;$('c').onchange=()=>{touched=true;form();if(!$('ncl').hidden)$('nc').focus()};
-$('wk').onchange=()=>{if($('wk').checked&&!$('wa').value){const t=cents($('a').value);if(t>0)$('wa').value=money(t)}form()};
-$('n').oninput=()=>{if(touched)return;const k=$('n').value.trim().toLowerCase(),e=k&&[...db.exp].reverse().find(x=>x.c!==W&&x.n.trim().toLowerCase()===k);if(e&&!db.off.includes(e.c)){$('c').value=e.c;form()}};
+$('n').oninput=()=>{if(touched||kind==='in')return;const k=$('n').value.trim().toLowerCase(),e=k&&[...db.exp].reverse().find(x=>x.n.trim().toLowerCase()===k);if(e&&!db.off.includes(e.c)){$('c').value=e.c;form()}};
 $('f').onsubmit=ev=>{ev.preventDefault();const a=cents($('a').value),bad=(m,i)=>{$('err').textContent=m;$('err').hidden=false;$(i).focus()};
  if(!(a>0))return bad(_t('Scrivi un importo valido, per esempio 12,50.'),'a');if(!okDate($('d').value))return bad(_t('Scegli una data valida.'),'d');
- if(!$('c').value&&!$('nc').value.trim())return bad(_t('Dai un nome alla nuova categoria.'),'nc');
- const wOn=$('wk').checked&&$('c').value!==W,wa=wOn?cents($('wa').value):0;if(wOn&&!(wa>0&&wa<=a))return bad(_t('Il rimborso deve essere maggiore di zero e non superare la spesa.'),'wa');
- const i=db.exp.findIndex(x=>x.id===edit),e={id:i<0?uid():edit,d:$('d').value,a,c:$('c').value||addCat($('nc').value),n:$('n').value.trim()};if(i>=0&&db.exp[i].l&&e.c===W)e.l=db.exp[i].l;
- db.started=true;i<0?db.exp.push(e):db.exp[i]=e;
- const j=db.exp.findIndex(x=>x.l===e.id);if(wOn){const r={id:j<0?uid():db.exp[j].id,d:e.d,a:wa,c:W,n:e.n,l:e.id};j<0?db.exp.push(r):db.exp[j]=r}else if(j>=0)db.exp.splice(j,1);
- ym=e.d.slice(0,7);$('dlg').close();save();showSel();toast(canSave?_L`Salvata: ${eur(e.a)} in ${cn(e.c)}`:_t('Aggiunta, ma non salvata sul dispositivo'));try{navigator.storage?.persist?.()?.catch?.(()=>{})}catch(x){}};
-$('del').onclick=()=>{const u=keep(),id=edit;$('dlg').close();db.exp=db.exp.filter(x=>x.id!==id&&x.l!==id);save();toast(_t('Spesa eliminata'),u)};
-$('dup').onclick=()=>{const e=db.exp.find(x=>x.id===edit);if(e)open(e,true)};
+ const inn=kind==='in';if(!inn&&!$('c').value&&!$('nc').value.trim())return bad(_t('Dai un nome alla nuova categoria.'),'nc');
+ const n=$('n').value.trim(),e={id:edit||uid(),d:$('d').value,a,...(inn?{}:{c:$('c').value||addCat($('nc').value)}),n:n===_t(TM)?TM:n},to=inn?'ent':'exp',from=inn?'exp':'ent';
+ db.started=true;db[from]=db[from].filter(x=>x.id!==e.id);const i=db[to].findIndex(x=>x.id===e.id);i<0?db[to].push(e):db[to][i]=e;
+ ym=e.d.slice(0,7);$('dlg').close();save();showSel();toast(!canSave?_t('Aggiunta, ma non salvata sul dispositivo'):inn?_L`Entrata salvata: ${eur(e.a)}`:_L`Salvata: ${eur(e.a)} in ${cn(e.c)}`);try{navigator.storage?.persist?.()?.catch?.(()=>{})}catch(x){}};
+const byId=id=>src().exp.find(x=>x.id===id)||src().ent.find(x=>x.id===id);
+$('del').onclick=()=>{const u=keep(),id=edit,inn=db.ent.some(x=>x.id===id);$('dlg').close();db.exp=db.exp.filter(x=>x.id!==id);db.ent=db.ent.filter(x=>x.id!==id);save();toast(_t(inn?'Entrata eliminata':'Spesa eliminata'),u)};
+$('dup').onclick=()=>{const e=byId(edit);if(e)open(e,true)};
 $('undo').onclick=()=>{$('toast').hidden=true;undoFn&&undoFn()};
 const pickS=el=>{const c=el?.dataset?.p;if(c==null)return;pick=pick===c?'':c;drawM();[...document.querySelectorAll('#don path')].find(x=>x.dataset.p===c)?.focus({preventScroll:true})};$('don').onclick=ev=>pickS(ev.target);$('don').onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pickS(ev.target)}};
-const incOpen=()=>{$('fi').textContent=_L`Entrate di ${M[+ym.slice(5)-1]}`;$('ia').value=db.started&&db.inc[ym]?money(db.inc[ym]):'';$('erri').hidden=true;$('dli').showModal();$('ia').focus()};
-$('km').onclick=ev=>{if(ev.target.closest('#ie'))incOpen()};
-$('fe').onsubmit=ev=>{ev.preventDefault();const s=$('ia').value.trim(),a=s?cents(s):0;if(!(a>=0)){$('erri').hidden=false;return}db.started=true;if(a)db.inc[ym]=a;else delete db.inc[ym];$('dli').close();save()};
-$('list').onclick=ev=>{const b=ev.target.closest('[data-e]');if(!b)return;const e=db.exp.find(x=>x.id===b.dataset.e);db.started&&e?open(e):toast(_t('È una spesa di esempio'))};
+$('km').onclick=ev=>{if(!ev.target.closest('#ie'))return;if(src().ent.some(e=>e.d.startsWith(ym)))detail(INS);else open(null,false,'in',ym===today().slice(0,7)?today():ym+'-01')};
+$('list').onclick=ev=>{const b=ev.target.closest('[data-e]');if(!b)return;const e=byId(b.dataset.e);db.started&&e?open(e):toast(_t('È una voce di esempio'))};
+$('gear').onclick=()=>goTab('s');
+{const v=window.visualViewport,k=()=>document.documentElement.style.setProperty('--kb',Math.max(0,Math.round(innerHeight-v.height-v.offsetTop))+'px');if(v){v.addEventListener('resize',k);v.addEventListener('scroll',k)}}
 $('bar').onclick=ev=>{const b=ev.target.closest('[data-t]');if(b){if(b.dataset.t==='d'&&tab!=='d'){fm='';fcat='';$('qs').value='d'}goTab(b.dataset.t)}};
 // selettore a scorrimento: la voce al centro è quella scelta
 const wheel=(id,items,cur)=>{const w=$(id);w.innerHTML=items.map(([v,t])=>`<button role="option" tabindex="-1" data-v="${v}">${t}</button>`).join('');w.scrollTop=Math.max(0,items.findIndex(i=>i[0]===cur))*44;mark(w)},
@@ -699,16 +711,16 @@ $('pnow').onclick=()=>setP(today().slice(5,7),today().slice(0,4));$('pno').oncli
 $('pgo').onclick=()=>{const m=$('wm').children[at($('wm'))].dataset.v,y=$('wy').children[at($('wy'))].dataset.v;if(tab==='d')fm=m;ym=y+'-'+(m||ym.slice(5));am='';$('dlp').close();render();showSel()};
 const step=k=>{ym=shift(ym,tab==='d'?k*12:k);am='';render();showSel()};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('va').onclick=ev=>{const p=ev.target.closest('[data-pc]');if(p){pc=p.dataset.pc;render();showSel();[...document.querySelectorAll('[data-pc]')].find(x=>x.dataset.pc===pc)?.focus({preventScroll:true});return}const b=ev.target.closest('[data-m]');if(!b)return;const box=b.closest('#g1,#g2,#mini'),n=[...box.querySelectorAll('[data-m]')].indexOf(b);am=win()[+b.dataset.m];render();showSel();box.querySelectorAll('[data-m]')[n]?.focus({preventScroll:true})};
-const detail=c=>{fm=ym.slice(5);fcat=c;$('qs').value=c?'a':'d';$('q').value='';goTab('d')};$('top').onclick=$('cats').onclick=ev=>{const b=ev.target.closest('[data-c]');if(b)detail(b.dataset.c)};$('seeall').onclick=()=>detail('');
+const detail=c=>{fm=ym.slice(5);fcat=c;$('qs').value=c&&c!==OUTS&&c!==INS?'a':'d';$('q').value='';goTab('d')};$('top').onclick=$('cats').onclick=ev=>{const b=ev.target.closest('[data-c]');if(b)detail(b.dataset.c)};$('seeall').onclick=()=>detail(OUTS);
 $('q').oninput=$('qs').onchange=drawD;$('qm').onchange=()=>{fm=$('qm').value;drawD()};$('qc').onchange=()=>{fcat=$('qc').value;drawD()};
 $('zero').onclick=()=>{db.started=true;save()};$('imp0').onclick=()=>$('file').click();
 $('cf').onsubmit=ev=>{ev.preventDefault();const n=$('cn').value.trim();if(!n)return $('cn').focus();const had=db.cats.length,c=addCat(n);$('cn').value='';save();toast(db.cats.length>had?_L`Aggiunta: ${cn(c)}`:_L`"${cn(c)}" c'è già`)};
 $('cl').onchange=ev=>{const t=ev.target,k=t.dataset.o,o=t.dataset.r;
- if(k!=null){if(!t.checked&&k!==W&&live().filter(c=>c!==W).length<2){toast(_t('Deve restare almeno una categoria'));return render()}db.off=t.checked?db.off.filter(c=>c!==k):[...db.off,k];return save()}
+ if(k!=null){if(!t.checked&&live().length<2){toast(_t('Deve restare almeno una categoria'));return render()}db.off=t.checked?db.off.filter(c=>c!==k):[...db.off,k];return save()}
  if(o==null)return;const s=t.value.trim();if(s===cn(o))return;if(!s||db.cats.some(c=>c!==o&&c.toLowerCase()===s.toLowerCase())){toast(s?_t('Questa categoria esiste già'):_t('Il nome non può essere vuoto'));return render()}
  const sw=c=>c===o?s:c;db.col[s]=colIdx(o);delete db.col[o];db.cats=db.cats.map(sw);db.off=db.off.map(sw);db.exp.forEach(e=>{e.c=sw(e.c)});fcat=sw(fcat);save()};
 let gone='';const drop=(c,to)=>{const u=keep();if(to)db.exp.forEach(e=>{if(e.c===c)e.c=to});db.cats=db.cats.filter(x=>x!==c);db.off=db.off.filter(x=>x!==c);delete db.col[c];save();toast(_L`Eliminata: ${cn(c)}`,u)};
-$('cl').onclick=ev=>{const c=ev.target.dataset.x;if(c==null)return;const rest=db.cats.filter(x=>x!==c&&x!==W),n=db.exp.filter(e=>e.c===c).length;if(!rest.some(x=>!db.off.includes(x)))return toast(_t('Deve restare almeno una categoria'));if(!n)return drop(c);
+$('cl').onclick=ev=>{const c=ev.target.dataset.x;if(c==null)return;const rest=db.cats.filter(x=>x!==c),n=db.exp.filter(e=>e.c===c).length;if(!rest.some(x=>!db.off.includes(x)))return toast(_t('Deve restare almeno una categoria'));if(!n)return drop(c);
  gone=c;$('ci').textContent=_L`Eliminare ${cn(c)}?`;$('cx').textContent=_L`Contiene ${n} ${n===1?_t('spesa'):_t('spese')}. Scegli dove spostarle prima di eliminarla.`;$('cm2').innerHTML=rest.map(x=>`<option value="${esc(x)}">${esc(cn(x))}</option>`).join('');if(rest.includes('Varie'))$('cm2').value='Varie';$('dlc').showModal()};
 $('fc2').onsubmit=ev=>{ev.preventDefault();$('dlc').close();drop(gone,$('cm2').value)};$('cno').onclick=()=>$('dlc').close();
 [['sb','kb','bg'],['sh','kh','hd']].forEach(([w,k,p])=>{$(w).onclick=ev=>{const c=ev.target.dataset.k;if(c==null)return;db.ui[p]=c;save();$(w).querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};$(k).oninput=()=>theme({...db.ui,[p]:$(k).value});$(k).onchange=()=>{db.ui[p]=$(k).value;save()}});
@@ -740,8 +752,9 @@ $('xgo').onclick=()=>{const l=inRange();if(l?.length)dl(book([...l].sort((a,b)=>
 const merge=(o,extra='')=>{const u=keep(),was=db.started,ids=new Set(db.exp.map(e=>e.id)),sg=e=>[e.d,e.a,e.c,e.n].join('|'),cnt={},map={};let n=0,m=0;
  db.exp.forEach(e=>(cnt[sg(e)]??=[]).push(e.id));
  o.exp.forEach(e=>{if(ids.has(e.id)){map[e.id]=e.id;return}const h=cnt[sg(e)];if(h?.length){map[e.id]=h.shift();return}db.exp.push(e);map[e.id]=e.id;n++});
- db.exp.forEach(e=>{if(e.l&&map[e.l])e.l=map[e.l]});for(const k in o.inc)if(!db.inc[k]){db.inc[k]=o.inc[k];m++}
- const old=new Set(was?db.cats:[]);db.cats=order([...old,...o.cats]);db.off=[...new Set([...db.off,...o.off.filter(c=>!old.has(c))])];if(!db.ui.bg&&!db.ui.hd)db.ui=o.ui;let xi='';if(o.inv)if(!db.inv){db.inv=o.inv;xi=_t(' Investimenti ripristinati: si aprono con il codice del backup.')}else if(db.inv.data.ct!==o.inv.data.ct)xi=_t(' Investimenti non importati: ne hai già qui.');$('xa').value=$('xb').value='';db.started=true;const last=o.exp.map(e=>e.d).sort().pop();if(last)ym=last.slice(0,7);save();showSel();toast(_L`${n} voci e ${m} mesi di entrate aggiunti.${extra}${xi}`,u)};
+ {const has=new Set(db.ent.map(e=>e.id)),mo=new Set(db.ent.map(e=>e.d.slice(0,7))),sig=new Set(db.ent.map(e=>[e.d,e.a,e.n].join('|')));o.ent.forEach(e=>{if(has.has(e.id)||e.id.startsWith('inc-')&&mo.has(e.d.slice(0,7))||sig.has([e.d,e.a,e.n].join('|')))return;db.ent.push(e);m++})}
+ if(o.wel){const k=e=>[e.d,e.a,e.n].join('|'),h=new Set((db.wel||[]).map(k));db.wel=[...(db.wel||[]),...o.wel.filter(e=>!h.has(k(e)))]}
+ const old=new Set(was?db.cats:[]);db.cats=order([...old,...o.cats]);db.off=[...new Set([...db.off,...o.off.filter(c=>!old.has(c))])];if(!db.ui.bg&&!db.ui.hd)db.ui=o.ui;let xi='';if(o.inv)if(!db.inv){db.inv=o.inv;xi=_t(' Investimenti ripristinati: si aprono con il codice del backup.')}else if(db.inv.data.ct!==o.inv.data.ct)xi=_t(' Investimenti non importati: ne hai già qui.');$('xa').value=$('xb').value='';db.started=true;const last=[...o.exp,...o.ent].map(e=>e.d).sort().pop();if(last)ym=last.slice(0,7);save();showSel();toast(_L`${n} spese e ${m} entrate aggiunte.${extra}${xi}`,u)};
 const restore=t=>{let o=null;try{o=clean(JSON.parse(t))}catch(e){}if(!o)return toast(_t('Questo testo non è un backup valido'));$('paste').value='';merge(o)};
 $('imp').onclick=()=>restore($('paste').value);
 // lettore minimo di .xlsx: apre lo zip e legge il foglio con le righe Data, Importo, Categoria, Descrizione
@@ -761,7 +774,6 @@ const xl=async buf=>{const get=await unzip(buf),T=(n,t)=>[...n.getElementsByTagN
   const exp=[];let bad=0,yy={};for(const c of new Set([...Object.keys(R.Data),...Object.keys(R.Importo)])){if(c==='A')continue;const d=R.Data[c],a=R.Importo[c],k=R.Categoria[c];if(d==null&&a==null)continue;const am=Math.round(+(a*100).toFixed(4));
    if(typeof d!=='number'||!(am>0)||typeof k!=='string'){bad++;continue}const day=new Date(Date.UTC(1899,11,30)+(Math.floor(d)+base)*864e5).toISOString().slice(0,10);yy[day.slice(0,4)]=(yy[day.slice(0,4)]||0)+1;exp.push({id:uid()+c,d:day,a:am,c:canon(k.trim()),n:String(R.Descrizione?.[c]??'').trim()})}
   if(!exp.length)throw 1;
-  exp.filter(e=>e.c===W).forEach(w=>{const e=exp.find(x=>x.c!==W&&x.d===w.d&&x.a===w.a&&!exp.some(z=>z.l===x.id));if(e)w.l=e.id});
   const inc={},y=Object.keys(yy).sort((a,b)=>yy[b]-yy[a])[0];if(R.Entrate&&R.Categorie)for(const c in R.Categorie){const i=MI.indexOf(String(R.Categorie[c]).toLowerCase()),v=R.Entrate[c];if(i>=0&&typeof v==='number'&&v)inc[y+'-'+p2(i+1)]=Math.round(v*100)}
   return{o:clean({v:2,exp,inc,cats:cats.length?cats:BASE}),bad}}throw 1};
 $('file').onchange=async()=>{const f=$('file').files[0];$('file').disabled=true;try{if(f){const b=await f.arrayBuffer(),h=new Uint8Array(b);if(h[0]===80&&h[1]===75){toast(_t('Leggo il file…'));const r=await xl(b);merge(r.o,r.bad?_L` ${r.bad} voci incomplete saltate.`:'')}else restore(new TextDecoder().decode(b))}}catch(e){toast(e===1?_t('Nel file non trovo le righe Data, Importo e Categoria'):_t('Non riesco a leggere questo file'))}$('file').disabled=false;$('file').value=''};
@@ -862,9 +874,9 @@ $('rd').innerHTML=Array.from({length:28},(_,i)=>`<option>${i+1}</option>`).join(
 $('rg').onclick=()=>{const d=+$('rd').value,t=/^\d\d:\d\d$/.test($('rt').value)?$('rt').value:'09:00',n=new Date,at=new Date(n.getFullYear(),n.getMonth(),d,+t.slice(0,2),+t.slice(3));if(at<=n)at.setMonth(at.getMonth()+1);const f=x=>x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate())+'T'+p2(x.getHours())+p2(x.getMinutes())+'00',end=new Date(+at+9e5);
  dl(new Blob([['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Le mie spese//IT','BEGIN:VEVENT','UID:'+uid()+'@le-mie-spese','DTSTAMP:'+n.toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+f(at),'DTEND:'+f(end),`RRULE:FREQ=MONTHLY;BYMONTHDAY=${d}`,_t('SUMMARY:Inserisci i rendimenti degli investimenti'),_t('DESCRIPTION:Apri Le mie spese\\, sezione Investimenti\\, e inserisci il rendimento del mese appena finito.'),'BEGIN:VALARM','ACTION:DISPLAY',_t('DESCRIPTION:Inserisci i rendimenti degli investimenti'),'TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n')],{type:'text/calendar'}),'promemoria-rendimenti.ics')};
 
-const F=['a','d','c','nc','n','wa'],start=s=>{load();s=s||{};if(s.ym)ym=s.ym;if(s.tab)tab=s.tab;fm=s.fm||'';fcat=s.fcat||'';if(s.q)$('q').value=s.q;if(s.x)[$('xa').value,$('xb').value]=s.x;if(s.cn)$('cn').value=s.cn;render();showSel();
- if(s.v){open(db.exp.find(e=>e.id===s.edit));$('wk').checked=s.wk;F.forEach((k,i)=>$(k).value=s.v[i]);form()}else if(s.ia!=null){incOpen();$('ia').value=s.ia}};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({ym,tab,fm,fcat,q:$('q').value,x:[$('xa').value,$('xb').value],cn:$('cn').value,edit,wk:$('wk').checked,v:$('dlg').open?F.map(k=>$(k).value):null,ia:$('dli').open?$('ia').value:null}));
+const F=['a','d','c','nc','n'],start=s=>{load();s=s||{};if(s.ym)ym=s.ym;if(s.tab)tab=s.tab;fm=s.fm||'';fcat=s.fcat||'';if(s.q)$('q').value=s.q;if(s.x)[$('xa').value,$('xb').value]=s.x;if(s.cn)$('cn').value=s.cn;render();showSel();
+ if(s.v){open(byId(s.edit),false,s.kind);F.forEach((k,i)=>$(k).value=s.v[i]);form()}};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({ym,tab,fm,fcat,q:$('q').value,x:[$('xa').value,$('xb').value],cn:$('cn').value,edit,kind,v:$('dlg').open?F.map(k=>$(k).value):null}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script></body></html>
